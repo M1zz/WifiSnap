@@ -69,6 +69,7 @@ struct ContentView: View {
     @Environment(\.foldLayout) private var fold
     // 접힌 칸의 꺾쇠는 글 방향 쪽을 가리킨다 (아랍어에서는 왼쪽)
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var collapsedAngle: Double { layoutDirection == .rightToLeft ? 90 : -90 }
     /// 펼친 화면에서 목록으로 고른 와이파이. 없으면 지금 연결된 것, 그다음 가장 최근 것.
     @State private var foldSelectedID: UUID?
@@ -692,7 +693,10 @@ struct ContentView: View {
             .accessibilityValue(scanExpanded ? String(localized: "펼쳐짐") : String(localized: "접힘"))
 
             if scanExpanded {
-                HStack(spacing: 10) {
+                // 가장 큰 글자에서는 두 단추를 나란히 두면 '촬/영'처럼 한 글자씩 꺾이므로 위아래로 쌓는다.
+                let buttonStack = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+                buttonStack {
                     Button {
                         openCamera()
                     } label: {
@@ -967,8 +971,11 @@ struct ContentView: View {
 
     private var savedCard: some View {
         card {
-            // 섹션 헤더 — 제목/개수는 탭하면 접기, 오른쪽에 지도 버튼
-            HStack(spacing: 6) {
+            // 섹션 헤더 — 제목/개수는 탭하면 접기, 오른쪽에 지도 버튼.
+            // 가장 큰 글자에서는 지도 단추를 제목 아래로 내려 제목이 한 글자씩 꺾이지 않게 한다.
+            let headerStack = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 6))
+            headerStack {
                 Button {
                     withAnimation(.snappy) { savedExpanded.toggle() }
                 } label: {
@@ -992,7 +999,7 @@ struct ContentView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityValue(savedExpanded ? String(localized: "펼쳐짐") : String(localized: "접힘"))
 
-                Spacer()
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
 
                 // 지도에서 보기 (위치가 기록된 네트워크가 있을 때만)
                 if hasMappableNetworks {
