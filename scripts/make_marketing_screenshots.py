@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """App Store 마케팅 스크린샷: 시뮬레이터 원본 캡처 + 헤드라인 → HTML → 헤드리스 Chrome.
 
-사용법: python3 scripts/make_marketing_screenshots.py [언어 ...]   (없으면 전부)
+사용법: python3 scripts/make_marketing_screenshots.py [--mac] [언어 ...]   (없으면 전부, --mac 이면 맥 2880x1800 mac-NN-….png)
 
   원본  docs/screenshots/raw/<언어>/NN-….png         (iPhone 6.9" 시뮬레이터 캡처 1320x2868, 올라가지 않는다)
   제출  docs/screenshots/marketing/<스토어 로케일>/NN-….png   (1242x2688, DeployBar 가 그대로 올린다)
@@ -344,7 +344,7 @@ PHONE = '<div class="wrap"><div class="phone"><img src="{img}"></div></div>'
 HTML = '<!doctype html><html lang="{lang}" dir="{dir}"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
 
-def chrome_shot(html, png, tmp):
+def chrome_shot(html, png, tmp, w=W, h=H):
     """헤드리스 Chrome 으로 한 장 그린다.
 
     ⚠️ Chrome 은 그림을 다 쓰고도 끝나지 않고 멈추는 일이 잦다(여러 개가 동시에 돌 때 특히).
@@ -353,7 +353,7 @@ def chrome_shot(html, png, tmp):
     png.unlink(missing_ok=True)
     proc = subprocess.Popen([CHROME, "--headless=new", f"--user-data-dir={tmp}/chrome", "--no-first-run",
                              "--disable-component-update", "--no-default-browser-check", "--disable-extensions",
-                             f"--screenshot={png}", f"--window-size={W},{H}", "--force-device-scale-factor=1",
+                             f"--screenshot={png}", f"--window-size={w},{h}", "--force-device-scale-factor=1",
                              "--hide-scrollbars", "--allow-file-access-from-files", html.as_uri()],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     last, deadline = -1, time.time() + 180
@@ -378,7 +378,7 @@ def chrome_shot(html, png, tmp):
 def render(lang):
     out_dir = OUT / STORE[lang]
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("*.png"):
+    for old in out_dir.glob("[0-9]*.png"):   # 아이폰 그림만 — 맥 그림(mac-*)은 --mac 이 맡는다
         old.unlink()
     with tempfile.TemporaryDirectory() as tmp:
         for fname, layout, headline, sub in SHOTS[lang]:
@@ -397,6 +397,109 @@ def render(lang):
             print("rendered", png.relative_to(ROOT))
 
 
+# ── 맥 (2880x1800) ───────────────────────────────────────────────
+# 원본: scripts/capture_mac_screenshots.sh → raw/<언어>/mac-01-menu.png · mac-02-qr.png · mac-03-poster.png
+# 2 · 3 장은 아이폰 그림의 제목(02-qr · 04-poster-a4)을 그대로 쓰고, 메뉴 막대 장면만 맥 글이 따로 있다.
+MAC_W, MAC_H = 2880, 1800
+MAC_MENU = {
+    "ko": ("메뉴 막대에서<br>바로 꺼내는 와이파이", "지금 와이파이와 저장한 곳이 한눈에"),
+    "en": ("Your Wi-Fi,<br>right in the menu bar", "Current and saved networks at a glance"),
+    "en-GB": ("Your Wi-Fi,<br>right in the menu bar", "Current and saved networks at a glance"),
+    "zh-Hans": ("Wi-Fi 就在<br>菜单栏里", "当前网络和已保存的网络一目了然"),
+    "zh-Hant": ("Wi-Fi 就在<br>選單列裡", "目前網路與已儲存的網路一目瞭然"),
+    "ja": ("Wi-Fiは<br>メニューバーからすぐ", "接続中のWi-Fiも保存したWi-Fiもひと目で"),
+    "ru": ("Wi-Fi прямо<br>в строке меню", "Текущая и сохранённые сети с первого взгляда"),
+    "es": ("Tu Wi-Fi,<br>en la barra de menús", "La red actual y las guardadas de un vistazo"),
+    "de": ("Dein WLAN direkt<br>in der Menüleiste", "Aktuelles und gespeicherte Netze auf einen Blick"),
+    "fr": ("Votre Wi-Fi,<br>dans la barre des menus", "Réseau actuel et réseaux enregistrés d’un coup d’œil"),
+    "it": ("Il tuo Wi-Fi,<br>nella barra dei menu", "Rete attuale e reti salvate a colpo d’occhio"),
+    "pt-BR": ("Seu Wi-Fi<br>na barra de menus", "A rede atual e as salvas num relance"),
+    "th": ("Wi-Fi อยู่ที่<br>แถบเมนูเลย", "ดูเครือข่ายที่ต่ออยู่และที่บันทึกไว้ได้ทันที"),
+    "vi": ("Wi-Fi ngay trên<br>thanh menu", "Mạng đang dùng và mạng đã lưu trong tầm mắt"),
+    "cs": ("Wi-Fi přímo<br>v řádku nabídek", "Aktuální i uložené sítě na první pohled"),
+    "da": ("Dit Wi-Fi<br>lige i menulinjen", "Nuværende og gemte netværk med ét blik"),
+    "el": ("Το Wi-Fi σας<br>στη γραμμή μενού", "Τρέχον και αποθηκευμένα δίκτυα με μια ματιά"),
+    "fi": ("Wi-Fi suoraan<br>valikkoriviltä", "Nykyinen ja tallennetut verkot yhdellä silmäyksellä"),
+    "id": ("Wi-Fi langsung<br>dari bar menu", "Jaringan saat ini dan yang tersimpan sekilas"),
+    "nb": ("Wi-Fi rett<br>i menylinjen", "Nåværende og lagrede nettverk med ett blikk"),
+    "nl": ("Je wifi gewoon<br>in de menubalk", "Huidig en bewaarde netwerken in één oogopslag"),
+    "pl": ("Wi-Fi prosto<br>z paska menu", "Bieżąca i zapisane sieci w jednym miejscu"),
+    "sv": ("Ditt Wi-Fi direkt<br>i menyraden", "Nuvarande och sparade nätverk med en blick"),
+    "tr": ("Wi-Fi’ınız<br>menü çubuğunda", "Bağlı olduğunuz ve kayıtlı ağlar tek bakışta"),
+    "ar": ("شبكة Wi-Fi<br>في شريط القوائم", "الشبكة الحالية والشبكات المحفوظة في لمحة"),
+}
+
+MAC_CSS = f"""
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+html,body {{ width:{MAC_W}px; height:{MAC_H}px; overflow:hidden; }}
+body {{ background:{BG}; position:relative;
+  font-family:-apple-system, "SF Pro Display", "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", sans-serif; }}
+.row {{ display:flex; align-items:center; gap:140px; height:100%; padding:0 200px; }}
+.text {{ flex:1; }}
+.headline {{ font-size:120px; font-weight:800; color:{INK}; letter-spacing:-0.03em; line-height:1.15; }}
+.sub {{ font-size:56px; font-weight:500; color:{SUB}; line-height:1.35; margin-top:48px; }}
+:lang(ko) .headline, :lang(ko) .sub {{ word-break:keep-all; }}
+:lang(ar) .headline, :lang(ar) .sub {{ letter-spacing:0; font-family:"SF Arabic","Geeza Pro",sans-serif; }}
+.dot {{ display:inline-block; width:28px; height:28px; border-radius:50%; background:{ACCENT}; margin-bottom:56px; }}
+.shot {{ display:block; box-shadow: 0 40px 120px rgba(20,40,90,.28), 0 10px 34px rgba(0,0,0,.14); }}
+
+/* 1. 메뉴 막대 — 바탕화면 위에 메뉴 막대 판을 펼친 장면 */
+body.menu {{ background: radial-gradient(120% 120% at 85% 0%, #9fd0ff 0%, #4d8ff5 45%, #2a4fb8 100%); }}
+body.menu .headline {{ color:#fff; }} body.menu .sub {{ color:rgba(255,255,255,.82); }} body.menu .dot {{ background:#fff; }}
+.menubar {{ position:absolute; top:0; left:0; right:0; height:72px; display:flex; justify-content:flex-end; align-items:center;
+  gap:44px; padding:0 64px; background:rgba(255,255,255,.28); backdrop-filter:blur(30px); color:#111; font-size:34px; font-weight:600; }}
+.qrbtn {{ width:72px; height:56px; border-radius:14px; background:rgba(255,255,255,.55); display:flex; align-items:center; justify-content:center; }}
+.qrglyph {{ width:34px; height:34px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }}
+.qrglyph i {{ border:5px solid #111; border-radius:4px; }}
+.menu .row {{ align-items:flex-start; padding-top:0; }}
+.menu .text {{ align-self:center; }}
+.panel {{ width:1060px; margin-top:96px; border-radius:30px; overflow:hidden; border:2px solid rgba(255,255,255,.6); }}
+
+/* 2. 큰 QR 창 */
+.qrwin {{ height:1560px; border-radius:30px; border:2px solid #d8d8de; }}
+
+/* 3. 인쇄되는 안내판 — 어두운 바탕 */
+body.dark {{ background:#131316; }}
+body.dark .headline {{ color:#f5f5f7; }} body.dark .sub {{ color:#8a8a90; }}
+.poster {{ height:1500px; border-radius:24px; transform:rotate(3deg);
+  box-shadow: 0 0 180px rgba(80,140,255,.22), 40px 70px 110px rgba(0,0,0,.55); }}
+[dir=rtl] .poster {{ transform:rotate(-3deg); }}
+"""
+
+MAC_MENUBAR = '<div class="menubar"><div class="qrbtn"><div class="qrglyph"><i></i><i></i><i></i><i></i></div></div><div>9:41</div></div>'
+
+
+def render_mac(lang):
+    out_dir = OUT / STORE[lang]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    phone = {f: (h, s) for f, _, h, s in SHOTS[lang]}
+    scenes = [
+        ("mac-01-menu.png", "menu", MAC_MENU[lang], "mac-01-menu.png", "panel"),
+        ("mac-02-qr.png", "light", phone["02-qr.png"], "mac-02-qr.png", "qrwin"),
+        ("mac-03-poster.png", "dark", phone["04-poster-a4.png"], "mac-03-poster.png", "poster"),
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        for fname, tone, (headline, sub), raw, cls in scenes:
+            src = RAW / lang / raw
+            assert src.exists(), f"원본이 없다: {src}"
+            text = f'<div class="text"><div class="dot"></div><div class="headline">{headline}</div><div class="sub">{sub}</div></div>'
+            body = (MAC_MENUBAR if tone == "menu" else "") + \
+                f'<div class="row">{text}<img class="shot {cls}" src="{src.as_uri()}"></div>'
+            html = pathlib.Path(tmp) / f"{lang}-{fname}.html"
+            doc = HTML.format(lang=lang, dir="rtl" if lang in RTL else "ltr", css=MAC_CSS, body=body)
+            html.write_text(doc.replace("<body>", f'<body class="{tone}">'), encoding="utf-8")
+            png = out_dir / fname
+            if not any(chrome_shot(html, png, tmp, MAC_W, MAC_H) for _ in range(3)):
+                raise SystemExit(f"그리지 못했다: {png}")
+            print("rendered", png.relative_to(ROOT))
+
+
 if __name__ == "__main__":
-    for lang in (sys.argv[1:] or list(SHOTS)):
-        render(lang)
+    args = sys.argv[1:]
+    if "--mac" in args:
+        args.remove("--mac")
+        for lang in (args or list(SHOTS)):
+            render_mac(lang)
+    else:
+        for lang in (args or list(SHOTS)):
+            render(lang)
