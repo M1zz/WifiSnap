@@ -679,10 +679,7 @@ struct ContentView: View {
                         .frame(width: 34, height: 34)
                         .background(.blue, in: RoundedRectangle(cornerRadius: 9))
                         .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("와이파이 추가").font(.subheadline.weight(.bold))
-                        Text("촬영·앨범·직접 입력").font(.caption).foregroundStyle(.secondary)
-                    }
+                    Text("와이파이 추가").font(.subheadline.weight(.bold))
                     Spacer()
                     Image(systemName: "chevron.down")
                         .font(.caption.weight(.semibold))
