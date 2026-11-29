@@ -1260,7 +1260,6 @@ struct ContentView: View {
         TextRecognizer.decodeWifiQR(in: image) { qr in
             if let qr {
                 applyWifiQR(qr)
-                statusMessage = StatusMessage(text: String(localized: "사진 속 QR에서 읽었어요."), isError: false)
                 return
             }
             TextRecognizer.recognizeLines(in: image, completion: applyLines)

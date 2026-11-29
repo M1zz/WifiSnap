@@ -124,8 +124,6 @@ struct SettingsSheet: View {
                     LeeoTipJarLink<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar)
                 } header: {
                     Text("의견 · 리뷰")
-                } footer: {
-                    Text("보내 주신 의견은 개발자가 하나하나 직접 읽어요.")
                 }
             }
             .navigationTitle("설정")

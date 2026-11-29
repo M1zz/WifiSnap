@@ -91,10 +91,6 @@ struct PaywallView: View {
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("찍어서 연결하고 QR로 나누는 일은 계속 무료예요.")
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

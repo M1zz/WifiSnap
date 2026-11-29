@@ -62,9 +62,6 @@ struct WifiListImportSheet: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("아이폰 '설정 > Wi-Fi' 화면을 캡처한 뒤 그 사진을 고르면, 목록에 있는 이름을 읽어옵니다.")
                     .font(.subheadline)
-                Text("iOS는 저장된 와이파이 목록을 앱에 알려주지 않아서, 캡처가 유일한 방법이에요.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
 
                 Button {
                     showPicker = true

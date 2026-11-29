@@ -68,14 +68,14 @@ struct MacMenuBarPanel: View {
         if addingManually {
             MacAddNetworkForm(fixedSSID: nil, canAdd: canAdd) { addingManually = false }
         }
-        Text("저장한 와이파이")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
         if others.isEmpty {
             Text("아직 저장한 와이파이가 없어요")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         } else {
+            Text("저장한 와이파이")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
             ScrollView {
                 VStack(spacing: 2) {
                     ForEach(others) { row($0, isCurrent: false) }
@@ -109,7 +109,6 @@ struct MacMenuBarPanel: View {
         .buttonStyle(.plain)
         .help(String(localized: "QR 크게 보기"))
         .contextMenu {
-            Button("QR 크게 보기") { showQR(network) }
             Button("삭제", role: .destructive) { store.delete(ids: [network.id]) }
         }
     }
