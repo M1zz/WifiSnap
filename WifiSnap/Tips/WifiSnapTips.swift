@@ -3,7 +3,8 @@ import TipKit
 
 /// 앱 기능을 사용자에게 순차적으로 알려주는 TipKit 팁 모음.
 ///
-/// 흐름: 사진 스캔 → (연결되면) 연결 카드 사용법 → (저장되면) 목록 조작법 → (써 보면) 근처 추천.
+/// 흐름: (연결되면) 연결 카드 사용법 → (저장되면) 목록 조작법 → (써 보면) 근처 추천.
+/// 사진 스캔은 처음 안내(온보딩)가 말하므로 팁으로 되풀이하지 않는다.
 /// 실제 사용 흐름을 따라가며 필요한 순간에만 하나씩 노출한다.
 enum WifiSnapTips {
     /// 네트워크가 저장(연결)됐을 때 도네이션 — 목록에 다룰 대상이 생김
@@ -12,16 +13,7 @@ enum WifiSnapTips {
     static let usedSavedRow = Tips.Event(id: "wifisnap.usedSavedRow")
 }
 
-/// 1) 안내판·영수증을 촬영해 ID/PW 자동 인식 — 새 사용자가 가장 먼저 할 일이라 조건 없이 노출
-struct ScanWifiTip: Tip {
-    var title: Text { Text("사진으로 자동 입력") }
-    var message: Text? {
-        Text("카페·숙소의 와이파이 안내문을 촬영하거나 앨범에서 고르면, ID와 비밀번호를 알아서 읽어 연결해요.")
-    }
-    var image: Image? { Image(systemName: "camera.viewfinder") }
-}
-
-/// 2) 지금 연결된 와이파이 카드 사용법 — 보여주기만 하면 연결, 밀면 안내판
+/// 1) 지금 연결된 와이파이 카드 사용법 — 보여주기만 하면 연결, 밀면 안내판
 struct ConnectedCardTip: Tip {
     var title: Text { Text("이 카드를 보여주세요") }
     var message: Text? {
@@ -30,7 +22,7 @@ struct ConnectedCardTip: Tip {
     var image: Image? { Image(systemName: "qrcode") }
 }
 
-/// 2-1) 스캔 결과 편집 — 조각을 끌어다 놓는 방식은 알려주지 않으면 모른다
+/// 1-1) 스캔 결과 편집 — 조각을 끌어다 놓는 방식은 알려주지 않으면 모른다
 struct CredentialPuzzleTip: Tip {
     var title: Text { Text("조각을 탭해서 채우기") }
     var message: Text? {
@@ -39,7 +31,7 @@ struct CredentialPuzzleTip: Tip {
     var image: Image? { Image(systemName: "hand.tap") }
 }
 
-/// 3) 저장 목록 행 조작법 — 탭·스와이프는 눈에 보이지 않아 안내가 필요하다
+/// 2) 저장 목록 행 조작법 — 탭·스와이프는 눈에 보이지 않아 안내가 필요하다
 struct SavedRowActionsTip: Tip {
     var title: Text { Text("목록에서 바로 쓰기") }
     var message: Text? {
@@ -53,7 +45,7 @@ struct SavedRowActionsTip: Tip {
     }
 }
 
-/// 4) 위치 기반 근처 와이파이 자동 추천
+/// 3) 위치 기반 근처 와이파이 자동 추천
 struct NearbyWifiTip: Tip {
     var title: Text { Text("근처 와이파이 먼저") }
     var message: Text? {

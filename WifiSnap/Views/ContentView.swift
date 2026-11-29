@@ -13,7 +13,6 @@ struct ContentView: View {
     @StateObject private var posterStore = PosterDesignStore()
 
     // 기능 안내 팁
-    private let scanTip = ScanWifiTip()
     private let connectedTip = ConnectedCardTip()
     private let rowActionsTip = SavedRowActionsTip()
     private let nearbyTip = NearbyWifiTip()
@@ -702,7 +701,6 @@ struct ContentView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(!ImagePicker.isCameraAvailable)
-                    .popoverTip(scanTip)
 
                     Button {
                         activeSheet = .picker(.library)
@@ -738,7 +736,6 @@ struct ContentView: View {
         card {
             cardHeader(icon: manualEntry ? "keyboard" : "camera.viewfinder",
                        title: manualEntry ? String(localized: "직접 입력한 와이파이") : String(localized: "스캔한 와이파이"),
-                       subtitle: String(localized: "이 폰을 연결하거나, 연결 없이 QR만 만들어요"),
                        color: .orange)
 
             if isRecognizing {
@@ -1222,7 +1219,7 @@ struct ContentView: View {
 
     /// 카드 상단 제목 — 아이콘/색으로 카드의 용도를 한눈에 구분
     @ViewBuilder
-    private func cardHeader(icon: String, title: String, subtitle: String, color: Color) -> some View {
+    private func cardHeader(icon: String, title: String, color: Color) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.title3)
@@ -1230,11 +1227,8 @@ struct ContentView: View {
                 .frame(width: 34, height: 34)
                 .background(color, in: RoundedRectangle(cornerRadius: 9))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.subheadline.weight(.bold))
-                    .accessibilityAddTraits(.isHeader)
-                Text(subtitle).font(.caption).foregroundStyle(.secondary)
-            }
+            Text(title).font(.subheadline.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
             Spacer()
         }
     }
@@ -1384,12 +1378,13 @@ struct ContentView: View {
                     store.upsert(ssid: joined.ssid, password: password,
                                  latitude: here?.latitude, longitude: here?.longitude,
                                  verifiedName: true)
-                    statusMessage = StatusMessage(
-                        text: joined.verified
-                            ? String(localized: "'\(joined.ssid)'에 연결했어요.")
-                            : String(localized: "'\(joined.ssid)' 연결을 설정했어요.\n연결됐는지 확인하려면 위치 권한이 필요해요. (설정 > 마이파이 > 위치)"),
-                        isError: false
-                    )
+                    // 붙은 것이 확인되면 맨 위 '지금 연결됨' 카드가 결과를 말한다. 확인하지 못한 때만 알린다.
+                    if !joined.verified {
+                        statusMessage = StatusMessage(
+                            text: String(localized: "'\(joined.ssid)' 연결을 설정했어요.\n연결됐는지 확인하려면 위치 권한이 필요해요. (설정 > 마이파이 > 위치)"),
+                            isError: false
+                        )
+                    }
                 }
                 // 연결됐으니 입력 카드는 닫고 필드를 비운다
                 showScanResult = false

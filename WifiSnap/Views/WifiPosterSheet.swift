@@ -50,14 +50,6 @@ struct WifiPosterSheet: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("닫기", systemImage: "xmark") { dismiss() }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        exportPoster()
-                    } label: {
-                        Label("공유", systemImage: "square.and.arrow.up")
-                    }
-                    .disabled(qrImage == nil)
-                }
             }
             .safeAreaInset(edge: .bottom) {
                 shareButton
