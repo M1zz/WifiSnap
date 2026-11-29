@@ -21,6 +21,14 @@ final class MacWifiReader: NSObject, ObservableObject {
     }
 
     func refresh() {
+        #if DEBUG
+        // 스크린샷 장면에서는 예시 카페 와이파이에 붙어 있는 것으로 (→ Shared/ScreenshotMode.swift)
+        if ScreenshotMode.isActive {
+            needsPermission = false
+            ssid = ScreenshotMode.loungeSSID
+            return
+        }
+        #endif
         switch location.authorizationStatus {
         case .notDetermined, .denied, .restricted:
             needsPermission = true
@@ -45,3 +53,29 @@ extension MacWifiReader: CLLocationManagerDelegate {
         Task { @MainActor in self.refresh() }
     }
 }
+
+#if DEBUG
+/// 스크린샷 장면(`-ScreenshotScene mac-menu | mac-qr | mac-print`)을 앱을 켜자마자 연다.
+/// 메뉴 막대 앱은 켤 때 창이 없어서, 늘 그려지는 메뉴 막대 아이콘에 걸어 둔다 (→ WifiSnapApp).
+struct MacScreenshotScene: ViewModifier {
+    static let panelID = "screenshot-panel"
+    let store: NetworkStore
+    @Environment(\.openWindow) private var openWindow
+
+    func body(content: Content) -> some View {
+        content.task {
+            switch ScreenshotMode.scene {
+            case "mac-menu":
+                openWindow(id: Self.panelID)
+            case "mac-qr", "mac-print":
+                if let lounge = store.network(for: ScreenshotMode.loungeSSID) {
+                    openWindow(id: MacQRWindow.id, value: lounge.id)
+                }
+            default:
+                return
+            }
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
+}
+#endif

@@ -52,7 +52,6 @@ targets:
           - Services/WifiListParser.swift
           - Services/WifiQRPayload.swift
           - Shared/QRBrightness.swift
-          - Shared/ScreenshotMode.swift
           - WifiSnapMac.entitlements
       # 아이폰 전용
       - path: WifiSnap/Views
@@ -80,8 +79,6 @@ targets:
       - path: WifiSnap/Services/WifiQRPayload.swift
         destinationFilters: [iOS]
       - path: WifiSnap/Shared/QRBrightness.swift
-        destinationFilters: [iOS]
-      - path: WifiSnap/Shared/ScreenshotMode.swift
         destinationFilters: [iOS]
       # 맥 전용 — 메뉴 막대 · 큰 QR 창 · 안내판 인쇄
       - path: WifiSnap/Mac

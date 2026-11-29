@@ -17,7 +17,7 @@ struct WifiSnapApp: App {
         // 그 iCloud 컨테이너 권한은 WifiSnap.entitlements 에 있다.
         // flags: 원격 킬스위치(→ WifiSnapFlags.swift)도 함께 갱신한다 (백그라운드 · 6시간 쓰로틀).
         LeeoKit.bootstrap(WifiSnapSpec.self, flags: WifiSnapFlag.self)
-        #if DEBUG && os(iOS)
+        #if DEBUG
         // App Store 스크린샷 장면 — 저장소가 읽기 전에 예시 데이터를 심는다 (→ Shared/ScreenshotMode.swift)
         ScreenshotMode.seedIfNeeded()
         if ScreenshotMode.isActive { Tips.hideAllTipsForTesting() }
@@ -41,8 +41,22 @@ struct WifiSnapApp: App {
                 .task { await PurchaseManager.shared.refresh() }
         } label: {
             Image(systemName: "qrcode")
+                #if DEBUG
+                .modifier(MacScreenshotScene(store: store))
+                #endif
         }
         .menuBarExtraStyle(.window)
+
+        #if DEBUG
+        // 스크린샷 장면에서 메뉴 막대 판을 보통 창에 띄워 찍는다 (→ scripts/capture_mac_screenshots.sh)
+        Window(Text(verbatim: "마이파이"), id: MacScreenshotScene.panelID) {
+            MacMenuBarPanel()
+                .environmentObject(store)
+                .environmentObject(reader)
+                .environment(\.locale, .app)
+        }
+        .windowResizability(.contentSize)
+        #endif
 
         WindowGroup(id: MacQRWindow.id, for: UUID.self) { $networkID in
             MacQRWindow(networkID: networkID)

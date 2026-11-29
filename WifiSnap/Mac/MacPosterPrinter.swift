@@ -5,12 +5,8 @@ import AppKit
 @MainActor
 enum MacPosterPrinter {
     static func print(_ poster: WifiPosterView, title: String) {
-        let renderer = ImageRenderer(content: poster
-            .environment(\.layoutDirection, Locale.app.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
-            .environment(\.locale, .app))
         // 종이 폭에 맞춰 키워도 QR 이 흐려지지 않게 넉넉한 해상도로 그린다
-        renderer.scale = 6
-        guard let image = renderer.nsImage else { return }
+        guard let image = renderer(poster, scale: 6).nsImage else { return }
 
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.orientation = .portrait
@@ -34,4 +30,21 @@ enum MacPosterPrinter {
         NSApp.activate(ignoringOtherApps: true)
         operation.run()
     }
+
+    private static func renderer(_ poster: WifiPosterView, scale: CGFloat) -> ImageRenderer<some View> {
+        let renderer = ImageRenderer(content: poster
+            .environment(\.layoutDirection, Locale.app.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
+            .environment(\.locale, .app))
+        renderer.scale = scale
+        return renderer
+    }
+
+    #if DEBUG
+    /// 스크린샷용 — 인쇄될 안내판을 앱 임시 폴더의 `screenshot-poster.png` 로 남긴다.
+    static func saveForScreenshot(_ poster: WifiPosterView) {
+        guard let cg = renderer(poster, scale: 3).cgImage,
+              let png = NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:]) else { return }
+        try? png.write(to: FileManager.default.temporaryDirectory.appending(path: "screenshot-poster.png"))
+    }
+    #endif
 }

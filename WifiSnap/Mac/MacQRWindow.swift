@@ -38,6 +38,10 @@ struct MacQRWindow: View {
             qrImage = await Task.detached(priority: .userInitiated) {
                 QRCodeGenerator.wifiQRImage(ssid: network.ssid, password: network.password)
             }.value
+            #if DEBUG
+            // 스크린샷 장면: 인쇄될 안내판을 그림으로 남긴다 (→ scripts/capture_mac_screenshots.sh)
+            if ScreenshotMode.scene == "mac-print" { MacPosterPrinter.saveForScreenshot(poster(for: network)) }
+            #endif
         }
     }
 
@@ -97,12 +101,13 @@ struct MacQRWindow: View {
 
     /// 아이폰 안내판과 같은 기본 문구로 인쇄한다. A4 는 Plus, 아니면 카드형을 종이에 맞춰 키운다.
     private func printPoster(_ network: SavedNetwork) {
+        MacPosterPrinter.print(poster(for: network), title: network.ssid)
+    }
+
+    private func poster(for network: SavedNetwork) -> WifiPosterView {
         var design = PosterDesign()
         design.themeID = themes.contains { $0.id == themeID } ? themeID : PosterTheme.all[0].id
         design.layoutID = (purchases.allows(.a4Poster) ? PosterLayout.a4 : .card).rawValue
-        MacPosterPrinter.print(
-            WifiPosterView(ssid: network.ssid, password: network.password,
-                           design: design, qrImage: qrImage),
-            title: network.ssid)
+        return WifiPosterView(ssid: network.ssid, password: network.password, design: design, qrImage: qrImage)
     }
 }

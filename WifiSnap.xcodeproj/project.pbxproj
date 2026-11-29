@@ -70,7 +70,7 @@
 		D12A1510825FE14597080C9A /* WifiQRPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 132B88B58A6A5FD0CD8B9DA4 /* WifiQRPayload.swift */; };
 		E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 335D7DD59A232680C72798A2 /* Localizable.xcstrings */; };
 		E259D21978489D5195653321 /* SelectWifiIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 203683BB7B8241D518E47E44 /* SelectWifiIntent.swift */; };
-		E34E6F5FD8793509E5CEF604 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887938A1146B70D6FEC6B257 /* ScreenshotMode.swift */; platformFilters = (ios, ); };
+		E34E6F5FD8793509E5CEF604 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887938A1146B70D6FEC6B257 /* ScreenshotMode.swift */; };
 		E5C5E087807A2D5A7EC8AE35 /* WifiListImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07956BF286428D17B641827E /* WifiListImportSheet.swift */; platformFilters = (ios, ); };
 		E707A21DCA4B0BA34DE45E3E /* MacPosterPrinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755575CE1C017DDDAC17B99F /* MacPosterPrinter.swift */; platformFilters = (macos, ); };
 		EF905C3B074A0649E423A878 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 786B020EA14A70200DBF8B17 /* ContentView.swift */; platformFilters = (ios, ); };
