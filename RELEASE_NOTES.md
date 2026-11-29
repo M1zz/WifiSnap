@@ -3,6 +3,208 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.48.1
+
+### 앱스토어 (한국어, ko)
+
+이제 Mac에서도 쓸 수 있어요
+메뉴 막대에서 와이파이 QR을 바로 띄워요
+QR을 큰 창으로 보여 손님이 쉽게 찍어요
+Mac에서 와이파이 안내판을 인쇄할 수 있어요
+와이파이 추가 화면이 더 깔끔해졌어요
+
+### App Store (영어, en)
+
+Now available on Mac
+Open your Wi-Fi QR from the menu bar
+A big QR window makes it easy for guests
+Print a Wi-Fi sign right from your Mac
+A cleaner screen for adding Wi-Fi
+
+### App Store (영어(영국), en-GB)
+
+Now available on Mac
+Open your Wi-Fi QR from the menu bar
+A big QR window makes it easy for guests
+Print a Wi-Fi sign right from your Mac
+A cleaner screen for adding Wi-Fi
+
+### 앱스토어 (중국어 간체, zh-Hans)
+
+现已支持 Mac
+从菜单栏直接打开 Wi-Fi 二维码
+大尺寸二维码，访客扫码更方便
+在 Mac 上打印 Wi-Fi 指引牌
+添加 Wi-Fi 的页面更简洁了
+
+### 앱스토어 (중국어 번체, zh-Hant)
+
+現已支援 Mac
+從選單列直接打開 Wi-Fi QR 碼
+大尺寸 QR 碼，訪客掃描更方便
+在 Mac 上列印 Wi-Fi 說明牌
+新增 Wi-Fi 的畫面更簡潔了
+
+### 앱스토어 (일본어, ja)
+
+Macでも使えるようになりました
+メニューバーからWi-FiのQRをすぐ表示
+大きなQRでゲストも簡単に読み取れます
+MacからWi-Fiの案内ポスターを印刷できます
+Wi-Fi追加画面がすっきりしました
+
+### 앱스토어 (러시아어, ru)
+
+Теперь и на Mac
+QR-код Wi-Fi прямо из строки меню
+Большой QR-код легко отсканировать
+Печатайте табличку с Wi-Fi на Mac
+Добавлять Wi-Fi стало проще
+
+### 앱스토어 (스페인어, es)
+
+Ya disponible en Mac
+Tu QR del wifi desde la barra de menús
+Un QR grande, fácil de escanear
+Imprime un cartel del wifi desde tu Mac
+Añadir una red wifi es ahora más claro
+
+### 앱스토어 (독일어, de)
+
+Jetzt auch für den Mac
+WLAN-QR-Code direkt aus der Menüleiste
+Großer QR-Code, leicht zu scannen
+WLAN-Schild direkt vom Mac drucken
+Übersichtlicheres Hinzufügen von WLANs
+
+### 앱스토어 (프랑스어, fr)
+
+Désormais disponible sur Mac
+Votre QR Wi-Fi depuis la barre des menus
+Un grand QR, facile à scanner
+Imprimez une affiche Wi-Fi sur Mac
+Ajout d'un réseau Wi-Fi plus clair
+
+### 앱스토어 (이탈리아어, it)
+
+Ora disponibile anche su Mac
+Il QR del Wi-Fi dalla barra dei menu
+Un QR grande, facile da inquadrare
+Stampa un cartello Wi-Fi dal Mac
+Aggiungere un Wi-Fi è più semplice
+
+### 앱스토어 (포르투갈어(브라질), pt-BR)
+
+Agora disponível no Mac
+Seu QR do Wi-Fi direto da barra de menus
+Um QR grande, fácil de escanear
+Imprima um aviso de Wi-Fi no Mac
+Adicionar Wi-Fi ficou mais simples
+
+### 앱스토어 (태국어, th)
+
+ใช้งานบน Mac ได้แล้ว
+เปิด QR Wi-Fi จากแถบเมนูได้ทันที
+QR ขนาดใหญ่ แขกสแกนได้ง่าย
+พิมพ์ป้าย Wi-Fi จาก Mac ได้เลย
+หน้าเพิ่ม Wi-Fi ดูเรียบง่ายขึ้น
+
+### 앱스토어 (베트남어, vi)
+
+Đã có trên Mac
+Mở mã QR Wi-Fi ngay từ thanh menu
+Mã QR lớn, khách quét dễ dàng
+In bảng Wi-Fi ngay trên Mac
+Màn hình thêm Wi-Fi gọn gàng hơn
+
+### 앱스토어 (체코어, cs)
+
+Nově i na Macu
+QR kód Wi-Fi přímo z řádku nabídek
+Velký QR kód, který hosté snadno načtou
+Tiskněte cedulku s Wi-Fi z Macu
+Přidání Wi-Fi je přehlednější
+
+### 앱스토어 (덴마크어, da)
+
+Nu også på Mac
+Din wi-fi-QR direkte fra menulinjen
+En stor QR-kode, som gæster let scanner
+Udskriv et wi-fi-skilt fra din Mac
+Det er blevet enklere at tilføje wi-fi
+
+### 앱스토어 (그리스어, el)
+
+Τώρα και σε Mac
+Το QR του Wi-Fi από τη γραμμή μενού
+Μεγάλο QR που σκανάρεται εύκολα
+Εκτυπώστε πινακίδα Wi-Fi από το Mac
+Πιο απλή προσθήκη Wi-Fi
+
+### 앱스토어 (핀란드어, fi)
+
+Nyt myös Macille
+Wi-Fi-QR suoraan valikkoriviltä
+Iso QR-koodi on vieraille helppo lukea
+Tulosta Wi-Fi-kyltti Macilta
+Wi-Fin lisääminen on selkeämpää
+
+### 앱스토어 (인도네시아어, id)
+
+Kini tersedia di Mac
+Buka QR Wi-Fi langsung dari bar menu
+QR besar, mudah dipindai tamu
+Cetak papan info Wi-Fi dari Mac
+Layar tambah Wi-Fi kini lebih rapi
+
+### 앱스토어 (노르웨이어, nb)
+
+Nå også på Mac
+Wi-Fi-QR rett fra menylinjen
+Stor QR-kode som gjester lett skanner
+Skriv ut et Wi-Fi-skilt fra Mac
+Enklere å legge til Wi-Fi
+
+### 앱스토어 (네덜란드어, nl)
+
+Nu ook op de Mac
+Je wifi-QR direct vanuit de menubalk
+Grote QR-code, makkelijk te scannen
+Print een wifibord vanaf je Mac
+Wifi toevoegen is overzichtelijker
+
+### 앱스토어 (폴란드어, pl)
+
+Teraz także na Macu
+Kod QR Wi-Fi prosto z paska menu
+Duży kod QR łatwy do zeskanowania
+Drukuj tabliczkę z Wi-Fi na Macu
+Dodawanie Wi-Fi jest prostsze
+
+### 앱스토어 (스웨덴어, sv)
+
+Nu även för Mac
+Din wifi-QR direkt från menyraden
+Stor QR-kod som gäster lätt skannar
+Skriv ut en wifi-skylt från din Mac
+Enklare att lägga till wifi
+
+### 앱스토어 (튀르키예어, tr)
+
+Artık Mac'te de
+Wi-Fi QR kodunu menü çubuğundan açın
+Büyük QR kodu misafirler kolayca okutur
+Mac'ten Wi-Fi tabelası yazdırın
+Wi-Fi eklemek artık daha sade
+
+### 앱스토어 (아랍어, ar)
+
+متوفر الآن على Mac
+افتح رمز QR للواي فاي من شريط القائمة
+رمز QR كبير يسهل على الضيوف مسحه
+اطبع لافتة الواي فاي من جهاز Mac
+إضافة شبكة واي فاي أصبحت أبسط
+
 ## 1.0.6
 
 ### 앱스토어 (한국어)
