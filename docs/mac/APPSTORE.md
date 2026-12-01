@@ -16,7 +16,7 @@
 
 ### 키워드
 
-비번공유,무선인터넷,와이파이공유,와이파이비번,큐알만들기,QR생성,와이파이스티커,매장와이파이,와이파이포스터,와이파이안내,손님와이파이,QR스캔,QR만들기
+비번공유,무선인터넷,와이파이공유,와이파이비번,큐알만들기,QR생성,와이파이스티커,매장와이파이,와이파이포스터,와이파이안내,손님와이파이,QR스캔,QR만들기,비밀번호,큐알코드,핫스팟
 
 ### 프로모션 텍스트
 
@@ -71,7 +71,7 @@ Snap to join, print signs
 
 ### 키워드
 
-host,welcome sign,qr generator,printable,qr code generator,network,guest,share,hostel,airprint,cafe
+host,welcome,generator,printable,code,network,guest,share,hostel,airprint,cafe,password,hotspot
 
 ### 프로모션 텍스트
 
@@ -291,7 +291,7 @@ MyFi：Wi-Fi QR Code
 
 ### 키워드
 
-無線網路,密碼,分享,掃描,訪客,熱點,咖啡廳,民宿,飯店,餐廳,店家,路由器,小工具,相機,海報,AirPrint,辨識,網路,門市,旅館,辦公室,教室,櫃檯,蹭網,上網,圖片辨識
+無線網路,密碼,分享,掃描,訪客,熱點,咖啡廳,民宿,飯店,餐廳,店家,路由器,小工具,相機,海報,AirPrint,辨識,網路,門市,旅館,辦公室,教室,櫃檯,蹭網,上網,圖片辨識,二維碼,無線
 
 ### 프로모션 텍스트
 
@@ -346,7 +346,7 @@ MyFi: Wi-Fi QR
 
 ### 키워드
 
-пароль,поделиться,гостевой,хотспот,кафе,хостел,отель,магазин,роутер,виджет,камера,скан,плакат
+пароль,поделиться,гостевой,хотспот,кафе,хостел,отель,магазин,роутер,виджет,камера,скан,плакат,вайфай
 
 ### 프로모션 텍스트
 
@@ -566,7 +566,7 @@ Scatta, connettiti e stampa
 
 ### 키워드
 
-password,condividere,ospiti,hotspot,bar,ostello,hotel,negozio,router,widget,fotocamera,scanner
+password,condividere,ospiti,hotspot,bar,ostello,hotel,negozio,router,widget,fotocamera,scanner,B&B
 
 ### 프로모션 텍스트
 
@@ -731,7 +731,7 @@ Chụp là kết nối, in bảng
 
 ### 키워드
 
-mật,khẩu,chia,sẻ,khách,sạn,quán,cafe,homestay,router,camera,quét,áp,phích,phát,sóng,cửa,hàng
+mật,khẩu,chia,sẻ,khách,sạn,quán,cafe,homestay,router,camera,quét,áp,phích,phát,sóng,cửa,hàng,mạng
 
 ### 프로모션 텍스트
 
@@ -951,7 +951,7 @@ Kuvaa, yhdistä ja tulosta
 
 ### 키워드
 
-salasana,jako,vieraat,hotspot,kahvila,hostelli,hotelli,kauppa,reititin,widget,kamera,skanneri
+salasana,jako,vieraat,hotspot,kahvila,hostelli,hotelli,kauppa,reititin,widget,kamera,skanneri,baari
 
 ### 프로모션 텍스트
 
@@ -1116,7 +1116,7 @@ Fotograferen en verbinden
 
 ### 키워드
 
-wachtwoord,delen,gasten,hotspot,café,hostel,hotel,winkel,router,widget,camera,scanner,AirPrint
+wachtwoord,delen,gasten,hotspot,café,hostel,hotel,winkel,router,widget,camera,scanner,AirPrint,b&b
 
 ### 프로모션 텍스트
 
