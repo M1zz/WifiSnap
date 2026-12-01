@@ -2,7 +2,7 @@
 
 <!-- 맥 바퀴에서만 읽는다 (deploy.env STORE_META_MACOS). 맥판은 메뉴 막대 · 큰 QR 창 · 안내판 인쇄만 한다 —
      카메라 스캔 · 연결 · 위젯 · 지도 · 단축어는 아이폰 전용이라 맥 글에 쓰지 않는다.
-     이름 · 부제 · 키워드 · URL · 개인정보 · 구독 단락은 ../../APPSTORE.md 와 같게 둔다. -->
+     이름 · 부제 · URL · 개인정보 · 구독 단락은 ../../APPSTORE.md 와 같게 둔다. 맥 키워드는 맥에서 되는 기능만 — 아이폰 키워드와 같게 두지 않는다. -->
 
 ## ko
 
@@ -16,7 +16,7 @@
 
 ### 키워드
 
-비번공유,무선인터넷,와이파이공유,와이파이비번,큐알만들기,QR생성,와이파이스티커,매장와이파이,와이파이포스터,와이파이안내,손님와이파이,QR스캔,QR만들기,비밀번호,큐알코드,핫스팟
+비번공유,무선인터넷,와이파이비번,와이파이공유,큐알만들기,QR생성,QR만들기,큐알코드,비밀번호,와이파이포스터,와이파이스티커,매장와이파이,손님와이파이,와이파이안내,메뉴막대,메뉴바,맥
 
 ### 프로모션 텍스트
 
@@ -71,7 +71,7 @@ Snap to join, print signs
 
 ### 키워드
 
-host,welcome,generator,printable,code,network,guest,share,hostel,airprint,cafe,password,hotspot
+menubar,mac,password,share,guest,generator,printable,code,network,host,welcome,cafe,hostel,poster
 
 ### 프로모션 텍스트
 
@@ -126,7 +126,7 @@ Snap to join, print signs
 
 ### 키워드
 
-wireless,password,share,guest,poster,hotspot,cafe,lettings,b&b,router,widget,camera,scan,airprint
+wireless,password,share,guest,poster,cafe,lettings,b&b,menubar,mac,printable,generator,code,network
 
 ### 프로모션 텍스트
 
@@ -181,7 +181,7 @@ MyFi:Wi-Fi QR
 
 ### 키워드
 
-ゲストWi-Fi,WiFiパスワード,おもてなし,Wi-Fi共有,看板,QRコード生成,QRコード作成,QR作成,WiFi接続,無線,ゲスト,ホットスポット,ルーター,民泊,カフェ,教室,ポスター,宿
+ゲストWi-Fi,WiFiパスワード,おもてなし,Wi-Fi共有,看板,QRコード生成,QRコード作成,QR作成,無線,ゲスト,民泊,カフェ,教室,ポスター,宿,メニューバー,Mac,パスワード共有
 
 ### 프로모션 텍스트
 
@@ -236,7 +236,7 @@ MyFi：Wi-Fi 二维码
 
 ### 키워드
 
-密码分享,访客网络,二维码制作,二维码生成,连网,wifi密码,共享wifi,无线密码,连wifi,wifi分享,访客,咖啡馆,扫码,蹭网,门店,AirPrint,密码,上网,教室,无线网络,分享
+密码分享,访客网络,二维码制作,二维码生成,wifi密码,共享wifi,无线密码,wifi分享,访客,咖啡馆,门店,密码,教室,无线网络,分享,菜单栏,Mac,海报,桌牌,民宿,酒店,办公室
 
 ### 프로모션 텍스트
 
@@ -291,7 +291,7 @@ MyFi：Wi-Fi QR Code
 
 ### 키워드
 
-無線網路,密碼,分享,掃描,訪客,熱點,咖啡廳,民宿,飯店,餐廳,店家,路由器,小工具,相機,海報,AirPrint,辨識,網路,門市,旅館,辦公室,教室,櫃檯,蹭網,上網,圖片辨識,二維碼,無線
+無線網路,密碼,分享,訪客,咖啡廳,民宿,飯店,餐廳,店家,海報,網路,門市,旅館,辦公室,教室,櫃檯,二維碼,無線,選單列,Mac,密碼分享,桌牌,產生器,QR碼,訪客網路,貼紙,房東,會議室,共享
 
 ### 프로모션 텍스트
 
@@ -346,7 +346,7 @@ MyFi: Wi-Fi QR
 
 ### 키워드
 
-пароль,поделиться,гостевой,хотспот,кафе,хостел,отель,магазин,роутер,виджет,камера,скан,плакат,вайфай
+пароль,поделиться,гостевой,кафе,хостел,отель,магазин,плакат,вайфай,меню,Mac,печать,код,генератор
 
 ### 프로모션 텍스트
 
@@ -401,7 +401,7 @@ Haz una foto y conéctate
 
 ### 키워드
 
-contraseña,compartir,invitados,hotspot,cafetería,hostal,hotel,tienda,router,widget,cámara,escáner
+contraseña,compartir,invitados,cafetería,hostal,hotel,tienda,cartel,imprimir,Mac,menú,generador,red
 
 ### 프로모션 텍스트
 
@@ -456,7 +456,7 @@ Abfotografieren und verbinden
 
 ### 키워드
 
-Passwort,teilen,Gäste,Hotspot,Café,Hostel,Hotel,Laden,Router,Widget,Kamera,Scanner,Poster,AirPrint
+Passwort,teilen,Gäste,Café,Hostel,Hotel,Laden,Poster,drucken,Menüleiste,Mac,Generator,Schild,Aushang
 
 ### 프로모션 텍스트
 
@@ -511,7 +511,7 @@ Une photo, et c’est connecté
 
 ### 키워드
 
-partage,invités,hotspot,café,gîte,hôtel,boutique,box,widget,scanner,affiche,AirPrint,restaurant,bar
+partage,invités,café,gîte,hôtel,boutique,affiche,restaurant,bar,mot,passe,imprimer,Mac,menu,code
 
 ### 프로모션 텍스트
 
@@ -566,7 +566,7 @@ Scatta, connettiti e stampa
 
 ### 키워드
 
-password,condividere,ospiti,hotspot,bar,ostello,hotel,negozio,router,widget,fotocamera,scanner,B&B
+password,condividere,ospiti,bar,ostello,hotel,negozio,B&B,stampa,Mac,menu,generatore,codice,rete
 
 ### 프로모션 텍스트
 
@@ -621,7 +621,7 @@ Fotografe, conecte e imprima
 
 ### 키워드
 
-senha,compartilhar,visitantes,hotspot,cafeteria,pousada,hotel,loja,roteador,widget,câmera,scanner
+senha,compartilhar,visitantes,cafeteria,pousada,hotel,loja,imprimir,Mac,menu,gerador,código,rede
 
 ### 프로모션 텍스트
 
@@ -676,7 +676,7 @@ MyFi: Wi-Fi QR
 
 ### 키워드
 
-รหัสผ่าน,แชร์,แขก,ฮอตสปอต,คาเฟ่,โฮสเทล,โรงแรม,ร้านค้า,เราเตอร์,วิดเจ็ต,กล้อง,สแกน,โปสเตอร์,ป้าย
+รหัสผ่าน,แชร์,แขก,คาเฟ่,โฮสเทล,โรงแรม,ร้านค้า,โปสเตอร์,ป้าย,พิมพ์,Mac,เมนูบาร์,สร้างคิวอาร์,ไวไฟ
 
 ### 프로모션 텍스트
 
@@ -731,7 +731,7 @@ Chụp là kết nối, in bảng
 
 ### 키워드
 
-mật,khẩu,chia,sẻ,khách,sạn,quán,cafe,homestay,router,camera,quét,áp,phích,phát,sóng,cửa,hàng,mạng
+mật,khẩu,chia,sẻ,khách,sạn,quán,cafe,homestay,áp,phích,cửa,hàng,mạng,Mac,menu,tạo,wifi,văn,phòng,nhà
 
 ### 프로모션 텍스트
 
@@ -786,7 +786,7 @@ Vyfoťte, připojte, vytiskněte
 
 ### 키워드
 
-heslo,sdílení,hosté,hotspot,kavárna,hostel,hotel,obchod,router,widget,fotoaparát,skener,AirPrint
+heslo,sdílení,hosté,kavárna,hostel,hotel,obchod,tisk,Mac,lišta,generátor,kód,síť,plakát,kancelář
 
 ### 프로모션 텍스트
 
@@ -841,7 +841,7 @@ Tag et billede og forbind
 
 ### 키워드
 
-adgangskode,del,gæster,hotspot,café,hostel,hotel,butik,router,widget,kamera,scanner,plakat,AirPrint
+adgangskode,del,gæster,café,hostel,hotel,butik,plakat,print,Mac,menulinje,generator,kode,netværk
 
 ### 프로모션 텍스트
 
@@ -896,7 +896,7 @@ MyFi: QR Wi-Fi
 
 ### 키워드
 
-κωδικός,κοινοποίηση,επισκέπτες,hotspot,καφέ,ξενώνας,ξενοδοχείο,κατάστημα,ρούτερ,κάμερα,σάρωση,αφίσα
+κωδικός,κοινοποίηση,επισκέπτες,καφέ,ξενώνας,ξενοδοχείο,κατάστημα,αφίσα,εκτύπωση,Mac,μενού,δίκτυο
 
 ### 프로모션 텍스트
 
@@ -951,7 +951,7 @@ Kuvaa, yhdistä ja tulosta
 
 ### 키워드
 
-salasana,jako,vieraat,hotspot,kahvila,hostelli,hotelli,kauppa,reititin,widget,kamera,skanneri,baari
+salasana,jako,vieraat,kahvila,hostelli,hotelli,kauppa,baari,Mac,valikkorivi,juliste,kyltti,koodi
 
 ### 프로모션 텍스트
 
@@ -1006,7 +1006,7 @@ Foto, sambung, lalu cetak
 
 ### 키워드
 
-password,sandi,bagikan,tamu,hotspot,kafe,hostel,hotel,toko,router,widget,kamera,pindai,AirPrint
+password,sandi,bagikan,tamu,kafe,hostel,hotel,toko,Mac,menu,bar,poster,pembuat,kode,jaringan,kantor
 
 ### 프로모션 텍스트
 
@@ -1061,7 +1061,7 @@ Ta bilde, koble til, skriv ut
 
 ### 키워드
 
-passord,del,gjester,hotspot,kafé,hostel,hotell,butikk,ruter,widget,kamera,skanner,plakat,AirPrint
+passord,del,gjester,kafé,hostel,hotell,butikk,plakat,Mac,menylinje,generator,kode,nettverk,kontor
 
 ### 프로모션 텍스트
 
@@ -1116,7 +1116,7 @@ Fotograferen en verbinden
 
 ### 키워드
 
-wachtwoord,delen,gasten,hotspot,café,hostel,hotel,winkel,router,widget,camera,scanner,AirPrint,b&b
+wachtwoord,delen,gasten,café,hostel,hotel,winkel,b&b,printen,Mac,menubalk,generator,code,netwerk
 
 ### 프로모션 텍스트
 
@@ -1171,7 +1171,7 @@ Zrób zdjęcie i połącz się
 
 ### 키워드
 
-hasło,udostępnianie,goście,hotspot,kawiarnia,hostel,hotel,sklep,router,widżet,aparat,skaner,AirPrint
+hasło,udostępnianie,goście,kawiarnia,hostel,hotel,sklep,drukuj,Mac,menu,generator,kod,sieć,plakat
 
 ### 프로모션 텍스트
 
@@ -1226,7 +1226,7 @@ Ta en bild, anslut, skriv ut
 
 ### 키워드
 
-lösenord,dela,gäster,hotspot,kafé,vandrarhem,hotell,butik,router,widget,kamera,skanner,AirPrint
+lösenord,dela,gäster,kafé,vandrarhem,hotell,butik,Mac,menyrad,generator,kod,nätverk,kontor,skylt
 
 ### 프로모션 텍스트
 
@@ -1281,7 +1281,7 @@ Fotoğrafla bağlan, yazdır
 
 ### 키워드
 
-şifre,paylaş,misafir,hotspot,kafe,pansiyon,otel,dükkân,modem,widget,kamera,tarama,poster,AirPrint
+şifre,paylaş,misafir,kafe,pansiyon,otel,dükkân,poster,Mac,menü,çubuğu,oluşturucu,kod,ağ,ofis,tabela
 
 ### 프로모션 텍스트
 
@@ -1336,7 +1336,7 @@ MyFi: رمز QR للواي فاي
 
 ### 키워드
 
-وايفاي,باركود,باسورد,شبكة,انترنت,مشاركة,كافيه,مقهى,فندق,شاليه,ملصق,طباعة,هوتسبوت,ماسح,مولد,كاميرا
+وايفاي,باركود,باسورد,شبكة,انترنت,مشاركة,كافيه,مقهى,فندق,شاليه,ملصق,طباعة,ماك,شريط,القوائم,مولد,مكتب
 
 ### 프로모션 텍스트
 
