@@ -44,7 +44,7 @@ for LANG_ in "$@"; do
   for PAIR in 01-scan:scan 02-qr:qr 03-poster-card:poster-card 04-poster-a4:poster-a4 05-saved:saved; do
     FILE="${PAIR%%:*}"; SCENE="${PAIR#*:}"
     t 30 xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
-    t 60 xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($LANG_)" -AppleLocale "$LOC" -ScreenshotScene "$SCENE" >/dev/null
+    t 60 xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($LANG_)" -AppleLocale "$LOC" -ScreenshotScene "$SCENE" -LeeoSaleOff YES >/dev/null
     # 시트가 열리고 QR·안내판이 다 그려질 때까지 기다린다
     case "$SCENE" in poster-*) sleep 6;; qr) sleep 5;; *) sleep 4;; esac
     # simctl 은 있는 파일을 덮어쓰지 않고, 한글 경로에는 느리다 — 임시 파일로 찍고 옮긴다

@@ -20,8 +20,8 @@ W, H = 1242, 2688   # 이 계정의 iPhone 제출 규격
 # ── 앱마다 고치는 곳 ──────────────────────────────────────────────
 # 앱 언어 → App Store 로케일 (스토어 폴더 이름)
 STORE = {"ko": "ko"}
-# 바탕 · 포인트 색 (헤더·검색 결과 그림과 맞춘다)
-BG, ACCENT, INK, SUB = "#F2F2F7", "#0A7CFF", "#111114", "#6E6E76"
+# 바탕 · 포인트 색 (헤더·검색 결과 그림과 맞춘다) — 앱 Palette: Paper · Signboard(안내판 노랑) · Ink · SubInk
+BG, ACCENT, INK, SUB = "#FBF7EA", "#FFD60A", "#17140A", "#6B6450"
 # 언어 → [(원본 파일, 레이아웃, 헤드라인, 서브카피)]
 SHOTS = {
     "ko": [
@@ -286,7 +286,7 @@ body {{ background:{BG}; position:relative;
 .sub {{ font-size:48px; font-weight:500; color:{SUB}; letter-spacing:-0.01em; line-height:1.35; }}
 :lang(ko) .headline, :lang(ko) .sub {{ word-break:keep-all; }}
 .phone {{ background:#17171a; border-radius:112px; border:3px solid #3a3a3e; padding:24px;
-  box-shadow: 50px 80px 120px rgba(20,40,90,.25), 16px 26px 46px rgba(0,0,0,.16); }}
+  box-shadow: 50px 80px 120px rgba(70,52,0,.22), 16px 26px 46px rgba(0,0,0,.16); }}
 .phone img {{ width:100%; display:block; border-radius:90px; }}
 .dot {{ display:inline-block; width:22px; height:22px; border-radius:50%; background:{ACCENT}; margin-bottom:46px; }}
 """
@@ -317,13 +317,13 @@ LAYOUTS = {
 .phone { width:960px; transform:rotate(-6deg); }
 """,
     "dark": f"""
-body {{ background:#131316; }}
-.headline {{ color:#f5f5f7; }} .sub {{ color:#8a8a90; }}
+body {{ background:#14120B; }}
+.headline {{ color:#F7F3E4; }} .sub {{ color:#B8B09A; }}
 .text {{ text-align:center; padding:250px 80px 0; }}
 .sub {{ margin-top:44px; }}
 .wrap {{ display:flex; justify-content:center; margin-top:120px; }}
 .phone {{ width:900px; border-color:#48484e;
-  box-shadow: 0 0 160px rgba(80,140,255,.22), 40px 70px 110px rgba(0,0,0,.55); }}
+  box-shadow: 0 0 160px rgba(255,214,10,.20), 40px 70px 110px rgba(0,0,0,.55); }}
 """,
 }
 

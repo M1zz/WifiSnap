@@ -193,23 +193,23 @@ HEADER["ar"] = ("شارك الواي فاي", "لا تُملِ كلمة السر
 
 
 
-# 바탕 · 글자색은 앱의 색이다: 밝은 시스템 그룹 배경 + iOS 파랑 포인트(앱의 주 버튼 색).
+# 바탕 · 글자색은 앱의 색이다: 앱 Palette 의 Paper 바탕 + 안내판 노랑(Signboard), 글 포인트는 AccentColor.
 BASE_CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
 html,body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; }
-body { background:#F2F2F7; position:relative;
+body { background:#FBF7EA; position:relative;
   font-family:-apple-system, "SF Pro Display", "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", sans-serif; }
 .glow { position:absolute; border-radius:50%%; filter:blur(160px); pointer-events:none; }
 .text { position:absolute; display:flex; flex-direction:column; justify-content:center; }
-.eyebrow { font-weight:700; color:#0A7CFF; letter-spacing:-0.01em; line-height:1.15; }
-.headline { font-weight:800; color:#111114; letter-spacing:-0.03em; line-height:1.12; text-wrap:balance; }
-.sub { font-weight:500; color:#6E6E76; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
+.eyebrow { font-weight:700; color:#7A5C00; letter-spacing:-0.01em; line-height:1.15; }
+.headline { font-weight:800; color:#17140A; letter-spacing:-0.03em; line-height:1.12; text-wrap:balance; }
+.sub { font-weight:500; color:#6B6450; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
 /* 한국어는 낱말 중간에서 끊지 않는다. */
 :lang(ko) .headline, :lang(ko) .sub, :lang(ko) .eyebrow { word-break:keep-all; }
 .phone { position:absolute; background:#1c1c1f; border:6px solid #3a3a3e; padding:40px; border-radius:190px;
-  box-shadow: 0 60px 160px rgba(20,40,90,.28), 0 0 0 2px #232327 inset; }
+  box-shadow: 0 60px 160px rgba(70,52,0,.24), 0 0 0 2px #232327 inset; }
 .phone img { width:100%%; display:block; border-radius:152px; }
-.star { position:absolute; border-radius:50%%; background:#0A7CFF; }
+.star { position:absolute; border-radius:50%%; background:#FFD60A; }
 """
 
 # 글이 상자를 넘지 않을 때까지 줄인다. 잘리는 글은 없다 - 끝까지 안 맞으면 표시하고 멈춘다.
@@ -279,8 +279,8 @@ def search_html(lang):
     ph_left = l + col + int(sw * 0.04)
     x = (lambda left, width: W - left - width) if lang in RTL else (lambda left, width: left)
     return f"""
-<div class="glow" style="left:{x(ph_left - 300, 1700)}px;top:500px;width:1700px;height:1700px;background:rgba(10,124,255,.16)"></div>
-<div class="glow" style="left:{x(l - 700, 1400)}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(124,77,255,.07)"></div>
+<div class="glow" style="left:{x(ph_left - 300, 1700)}px;top:500px;width:1700px;height:1700px;background:rgba(255,214,10,.30)"></div>
+<div class="glow" style="left:{x(l - 700, 1400)}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(255,214,10,.12)"></div>
 {stars(W, H, 7, 0)}
 {phone(shot(lang, "02-poster.png"), x(ph_left, ph_w), t - 360, ph_w, 0)}
 <div class="text" style="left:{x(l, col)}px;top:{t}px;width:{col}px;height:{sh}px">
@@ -296,7 +296,7 @@ def header_html(lang):
     sw, sh = r - l, b - t
     dots = ""
     return f"""
-<div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(10,124,255,.12)"></div>
+<div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(255,214,10,.22)"></div>
 {dots}
 {phone(shot(lang, "01-qr.png"), 300, 360, 640, -9)}
 {phone(shot(lang, "03-poster-teal.png"), 2900, 360, 640, 9)}
