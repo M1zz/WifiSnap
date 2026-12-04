@@ -19,7 +19,7 @@ struct QRCodeSheet: View {
                             .controlSize(.large)
                         Text("QR 만드는 중…")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                     }
                     .frame(maxWidth: .infinity, minHeight: 320)
                 } else if let uiImage = qrImage {
@@ -38,7 +38,7 @@ struct QRCodeSheet: View {
                         Text(ssid.bidiIsolated).font(.headline)
                         Text("카메라로 비추면 바로 연결돼요")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                     }
 
                     ShareLink(
@@ -46,9 +46,8 @@ struct QRCodeSheet: View {
                         preview: SharePreview("\(ssid) 와이파이 QR", image: Image(uiImage: uiImage))
                     ) {
                         Label("QR 이미지 공유", systemImage: "square.and.arrow.up")
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.signboard)
                     .padding(.horizontal)
                 } else {
                     ContentUnavailableView("QR 생성 실패",

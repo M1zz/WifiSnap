@@ -38,13 +38,16 @@ struct PosterListSheet: View {
                                 } label: {
                                     Label("복제", systemImage: "doc.on.doc")
                                 }
-                                .tint(.indigo)
+                                .tint(Color.swipeShare)
                             }
                     }
                 } footer: {
-                    Text("메인 화면 카드에는 가장 최근에 고친 안내판이 보여요. 왼쪽으로 밀면 복제·삭제할 수 있어요.")
+                    Text("왼쪽으로 밀면 복제·삭제할 수 있어요.")
                 }
+                .listRowBackground(Color.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.paper.ignoresSafeArea())
             .navigationTitle("내 안내판")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -93,7 +96,7 @@ struct PosterListSheet: View {
                 if !design.summary.isEmpty {
                     Text(design.summary)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .lineLimit(1)
                 }
                 HStack(spacing: 6) {

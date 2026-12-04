@@ -67,10 +67,8 @@ struct WifiListImportSheet: View {
                     showPicker = true
                 } label: {
                     Label(didScan ? String(localized: "다른 캡처 고르기") : String(localized: "캡처 고르기"), systemImage: "photo.on.rectangle")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 40)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.signboard)
             }
             .padding(.vertical, 4)
         }
@@ -79,14 +77,14 @@ struct WifiListImportSheet: View {
     private var recognizingRow: some View {
         HStack(spacing: 10) {
             ProgressView()
-            Text("이름 읽는 중…").foregroundStyle(.secondary)
+            Text("이름 읽는 중…").foregroundStyle(Color.subInk)
         }
     }
 
     private var emptyResultRow: some View {
         Text("이름을 찾지 못했어요. 목록이 잘 보이게 다시 캡처하거나, 아래에서 직접 적어 주세요.")
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.subInk)
     }
 
     private var candidateSection: some View {
@@ -98,7 +96,7 @@ struct WifiListImportSheet: View {
                     } label: {
                         Image(systemName: candidate.isSelected ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
-                            .foregroundStyle(candidate.isSelected ? Color.accentColor : .secondary)
+                            .foregroundStyle(candidate.isSelected ? Color.signText : .secondary)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("가져오기에 포함")

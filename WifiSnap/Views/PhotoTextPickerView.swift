@@ -31,7 +31,7 @@ struct PhotoTextPickerView: View {
             VStack(spacing: 12) {
                 Text("값 위를 손가락으로 문질러 고르세요")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
 
                 photo
                     .frame(maxHeight: .infinity)
@@ -39,6 +39,7 @@ struct PhotoTextPickerView: View {
                 panel
             }
             .padding()
+            .background(Color.paper.ignoresSafeArea())
             .navigationTitle("사진에서 고르기")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -66,10 +67,10 @@ struct PhotoTextPickerView: View {
                             let rect = viewRect(words[index].box, in: size)
                             let isOn = selected.contains(index)
                             RoundedRectangle(cornerRadius: 3)
-                                .fill(isOn ? Color.orange.opacity(0.4) : Color.white.opacity(0.12))
+                                .fill(isOn ? Color.signboard.opacity(0.45) : Color.white.opacity(0.12))
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 3)
-                                        .strokeBorder(isOn ? Color.orange : Color.white.opacity(0.6), lineWidth: isOn ? 2 : 1)
+                                        .strokeBorder(isOn ? Color.signboard : Color.white.opacity(0.6), lineWidth: isOn ? 2 : 1)
                                 }
                                 .frame(width: rect.width, height: rect.height)
                                 .offset(x: rect.minX, y: rect.minY)
@@ -138,24 +139,25 @@ struct PhotoTextPickerView: View {
                 .lineLimit(2)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
+                .background(Color.chip, in: RoundedRectangle(cornerRadius: 10))
 
             HStack(spacing: 10) {
                 Button {
                     ssid = value
                     selected = []
                 } label: {
-                    Label("아이디로 넣기", systemImage: "wifi").frame(maxWidth: .infinity, minHeight: 40)
+                    Label("아이디로 넣기", systemImage: "wifi")
                 }
                 Button {
                     password = value
                     selected = []
                 } label: {
-                    Label("비밀번호로 넣기", systemImage: "key.fill").frame(maxWidth: .infinity, minHeight: 40)
+                    Label("비밀번호로 넣기", systemImage: "key.fill")
                 }
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.orange)
+            // 둘 다 같은 무게의 선택이라 노란 단추 대신 칩 둘로 둔다
+            .buttonStyle(.chip)
+            .labelStyle(CompactAtLargeTypeLabelStyle())
             .disabled(value.isEmpty)
 
             current(icon: "wifi", label: String(localized: "아이디"), value: ssid)
@@ -167,12 +169,12 @@ struct PhotoTextPickerView: View {
         HStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(value.isEmpty ? Color.secondary : .orange)
+                .foregroundStyle(value.isEmpty ? Color.subInk : Color.signText)
                 .frame(width: 20)
                 .accessibilityHidden(true)
             Text(label)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             Text(value.isEmpty ? "…" : value.bidiIsolated)
                 .font(.callout.weight(.medium))
                 .lineLimit(1)

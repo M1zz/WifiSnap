@@ -52,14 +52,14 @@ struct LiveScanView: View {
             Button {
                 finish(.lines(lines))
             } label: {
-                Text("이대로 쓰기").frame(maxWidth: .infinity, minHeight: 40)
+                Text("이대로 쓰기")
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.orange)
+            .buttonStyle(.signboard)
             .disabled(lines.isEmpty)
         }
         .padding(14)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        // 카메라 화면 위에서도 글자가 흐려지지 않게 불투명한 카드에 올린다
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .padding()
     }
 
@@ -67,14 +67,15 @@ struct LiveScanView: View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(value.isEmpty ? Color.secondary : .orange)
+                .foregroundStyle(value.isEmpty ? Color.subInk : Color.signText)
                 .frame(width: 20)
                 .accessibilityHidden(true)
             Text(label)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             Text(value.isEmpty ? "…" : value.bidiIsolated)
                 .font(.body.weight(.medium))
+                .foregroundStyle(Color.ink)
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 0)

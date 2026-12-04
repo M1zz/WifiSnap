@@ -43,7 +43,7 @@ struct WifiPosterSheet: View {
                 }
                 .padding(16)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color.paper)
             .navigationTitle(design.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -122,7 +122,7 @@ struct WifiPosterSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("디자인")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(PosterTheme.all) { item in
@@ -141,7 +141,7 @@ struct WifiPosterSheet: View {
                                     .frame(width: 52, height: 52)
                                     .overlay {
                                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                            .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 3)
+                                            .strokeBorder(isSelected ? Color.signText : .clear, lineWidth: 3)
                                     }
                                     .overlay(alignment: .bottomTrailing) {
                                         if isLocked {
@@ -208,7 +208,7 @@ struct WifiPosterSheet: View {
             HStack {
                 Text("고치는 즉시 저장돼요")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                 Spacer(minLength: 8)
                 Button("글자 되돌리기") {
                     withAnimation(.snappy) { resetText() }
@@ -219,7 +219,7 @@ struct WifiPosterSheet: View {
             }
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground),
+        .background(Color.card,
                     in: RoundedRectangle(cornerRadius: 16))
     }
 
@@ -234,9 +234,9 @@ struct WifiPosterSheet: View {
                 } else {
                     Image(systemName: "storefront")
                         .font(.title3)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Color(.tertiarySystemFill))
+                        .background(Color.chip)
                 }
             }
             .frame(width: 44, height: 44)
@@ -247,7 +247,7 @@ struct WifiPosterSheet: View {
                     .font(.subheadline.weight(.semibold))
                 Text(logoImage == nil ? String(localized: "선택 사항 — 상단에 표시") : String(localized: "적용됨"))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
 
             Spacer()
@@ -258,7 +258,7 @@ struct WifiPosterSheet: View {
                     logoPickerItem = nil
                 }
                 .font(.subheadline)
-                .tint(.red)
+                .tint(Color.warn)
             }
 
             PhotosPicker(selection: $logoPickerItem, matching: .images) {
@@ -287,7 +287,7 @@ struct WifiPosterSheet: View {
                 .font(.subheadline.weight(.semibold))
             Text("영업시간, 인스타 계정, 매장 안내처럼 원하는 문구를 줄 단위로 넣으세요.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(design.extraLines.indices, id: \.self) { index in
@@ -303,7 +303,9 @@ struct WifiPosterSheet: View {
                         design.extraLines.remove(at: index)
                     } label: {
                         Image(systemName: "minus.circle.fill")
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Color.warn)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("이 줄 삭제")
@@ -341,7 +343,7 @@ struct WifiPosterSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             if let feature, !purchases.allows(feature) {
                 Button {
                     paywall = feature
@@ -355,7 +357,7 @@ struct WifiPosterSheet: View {
                     }
                     .padding(.horizontal, 8)
                     .padding(.vertical, 7)
-                    .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 6))
+                    .background(Color.chip, in: RoundedRectangle(cornerRadius: 6))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -374,13 +376,12 @@ struct WifiPosterSheet: View {
             exportPoster()
         } label: {
             Label("안내판 이미지 공유·인쇄", systemImage: "printer.fill")
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 46)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.signboard)
         .disabled(qrImage == nil)
-        .padding(16)
-        .background(.bar)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Color.paper)
     }
 
     // MARK: 내보내기

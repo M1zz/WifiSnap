@@ -29,13 +29,15 @@ struct PasswordField: View {
                 isFocused = true
             } label: {
                 Image(systemName: isRevealed ? "eye.slash" : "eye")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(isRevealed ? String(localized: "비밀번호 숨기기") : String(localized: "비밀번호 표시"))
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+        .padding(.leading, 12)
+        .frame(minHeight: 52)
+        .background(Color.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }

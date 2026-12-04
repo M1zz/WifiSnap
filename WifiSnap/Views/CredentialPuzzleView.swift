@@ -56,14 +56,14 @@ struct CredentialPuzzleView: View {
         HStack(spacing: 10) {
             Image(systemName: slot == .ssid ? "wifi" : "key.fill")
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(isTargeted ? Color.orange : .secondary)
+                .foregroundStyle(isTargeted ? Color.signText : Color.subInk)
                 .frame(width: 20)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(slot == .ssid ? String(localized: "아이디") : String(localized: "비밀번호"))
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                 // 직접 고칠 수도 있어야 하지만, 입력칸은 끌어 온 글을 놓은 자리에 끼워 넣어
                 // 칸 전체를 바꾸는 드롭을 가로챈다. 그래서 탭해서 고칠 때만 입력칸으로 바꾼다.
                 if editing == slot {
@@ -79,7 +79,7 @@ struct CredentialPuzzleView: View {
                          ? String(localized: "아래 조각을 탭하거나 직접 입력")
                          : value.wrappedValue.bidiIsolated)
                         .font(.body.weight(.medium))
-                        .foregroundStyle(value.wrappedValue.isEmpty ? Color(.placeholderText) : .primary)
+                        .foregroundStyle(value.wrappedValue.isEmpty ? Color.subInk : Color.ink)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -93,19 +93,21 @@ struct CredentialPuzzleView: View {
                     value.wrappedValue = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(slot == .ssid ? String(localized: "아이디 지우기") : String(localized: "비밀번호 지우기"))
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(isTargeted ? Color.orange.opacity(0.14) : Color(.tertiarySystemFill),
-                    in: RoundedRectangle(cornerRadius: 10))
+        .padding(.leading, 12)
+        .padding(.trailing, value.wrappedValue.isEmpty ? 12 : 0)
+        .frame(minHeight: 56)
+        .background(Color.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(isTargeted ? Color.orange : .clear, lineWidth: 2)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(isTargeted ? Color.signText : .clear, lineWidth: 2)
         }
         .animation(.snappy(duration: 0.15), value: isTargeted)
         // 칸에 있는 값도 다른 칸으로 끌어 옮길 수 있게 (아이디↔비밀번호 뒤바뀜 교정)
@@ -145,7 +147,7 @@ struct CredentialPuzzleView: View {
         VStack(alignment: .leading, spacing: 6) {
             Label(group.title, systemImage: group.icon)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .accessibilityAddTraits(.isHeader)
 
             FlowLayout(spacing: 6) {
@@ -171,14 +173,12 @@ struct CredentialPuzzleView: View {
                 if isUsed { Image(systemName: "checkmark").accessibilityHidden(true) }
                 Text(token.bidiIsolated).lineLimit(1)
             }
-            .font(.caption.weight(.medium))
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7)
-            .background(isUsed ? Color.orange.opacity(0.2) : Color(.tertiarySystemFill), in: Capsule())
-            .foregroundStyle(isUsed ? Color.orange : .primary)
-            .overlay {
-                Capsule().strokeBorder(isUsed ? Color.orange.opacity(0.5) : .clear, lineWidth: 1)
-            }
+            // 넣은 조각은 먹색으로 뒤집는다. 노랑은 주요 단추에만 쓴다.
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 12)
+            .frame(minHeight: 40)
+            .background(isUsed ? Color.ink : Color.chip, in: Capsule())
+            .foregroundStyle(isUsed ? Color.paper : Color.ink)
         }
         .buttonStyle(.plain)
         .contextMenu {

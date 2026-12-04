@@ -11,6 +11,8 @@ struct NetworkDetailSheet: View {
     var onSetHotspot: (Bool) -> Void
     /// 아이폰 듀오를 폈을 때 결과 쪽 판에 늘 서 있는가. 그때는 닫을 것이 없다.
     var isPane = false
+    /// 이 폰이 지금 이 와이파이에 붙어 있는가. 그러면 '이 폰 연결'은 할 일이 아니다.
+    var isConnected = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var qrImage: UIImage?
@@ -23,10 +25,12 @@ struct NetworkDetailSheet: View {
     init(network: SavedNetwork,
          posterStore: PosterDesignStore,
          isPane: Bool = false,
+         isConnected: Bool = false,
          onSetHotspot: @escaping (Bool) -> Void,
          onConnect: @escaping () -> Void) {
         self.network = network
         self.isPane = isPane
+        self.isConnected = isConnected
         self.posterStore = posterStore
         self.onSetHotspot = onSetHotspot
         self.onConnect = onConnect
@@ -36,20 +40,33 @@ struct NetworkDetailSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 16) {
+                    // 이름이 먼저다. 어느 와이파이의 QR 인지 알고 내밀어야 한다.
+                    VStack(spacing: 4) {
+                        if isConnected {
+                            Text("지금 연결됨")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(Color.signText)
+                        }
+                        // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
+                        Text(network.ssid.bidiIsolated)
+                            .font(.title2.weight(.bold))
+                            .foregroundStyle(Color.ink)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .combine)
                     qrArea
-                    // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
-                    Text(network.ssid.bidiIsolated)
-                        .font(.title3.weight(.bold))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
                     passwordRow
                     hotspotRow
-                    actionButtons
+                    secondaryButtons
                 }
                 .padding(16)
             }
+            .background(Color.paper.ignoresSafeArea())
+            // 주요 단추는 엄지가 닿는 맨 아래에 붙여 둔다
+            .safeAreaInset(edge: .bottom, spacing: 0) { connectBar }
             .navigationTitle("와이파이 상세")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -87,7 +104,7 @@ struct NetworkDetailSheet: View {
                 ProgressView().controlSize(.large)
                 Text("QR 만드는 중…")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
             .frame(maxWidth: .infinity, minHeight: 300)
         } else if let qrImage {
@@ -98,13 +115,13 @@ struct NetworkDetailSheet: View {
                     .scaledToFit()
                     .frame(maxWidth: 260)
                     .padding(14)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 16))
-                    .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
+                    // QR 은 어두운 화면에서도 흰 종이 위 검은 잉크 그대로 (읽히는 것이 먼저다)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .accessibilityLabel(String(localized: "\(network.ssid) 연결용 QR 코드"))
 
                 Text("카메라로 비추면 바로 연결돼요")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
         } else {
             ContentUnavailableView("QR 생성 실패",
@@ -119,7 +136,7 @@ struct NetworkDetailSheet: View {
             HStack(spacing: 10) {
                 Image(systemName: "key.fill")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .accessibilityHidden(true)
                 Text(revealPassword ? network.password.bidiIsolated : String(repeating: "•", count: min(network.password.count, 12)))
                     .font(.body.monospaced())
@@ -133,9 +150,11 @@ struct NetworkDetailSheet: View {
                     revealPassword.toggle()
                 } label: {
                     Image(systemName: revealPassword ? "eye.slash" : "eye")
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .accessibilityLabel(revealPassword ? String(localized: "비밀번호 숨기기") : String(localized: "비밀번호 보기"))
 
                 Button {
@@ -143,14 +162,17 @@ struct NetworkDetailSheet: View {
                     withAnimation { copied = true }
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(copied ? .green : .secondary)
+                .foregroundStyle(copied ? Color.signText : Color.subInk)
                 .accessibilityLabel(copied ? String(localized: "비밀번호 복사됨") : String(localized: "비밀번호 복사"))
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+            .padding(.leading, 14)
+            .padding(.trailing, 2)
+            .frame(minHeight: 52)
+            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 
@@ -164,46 +186,29 @@ struct NetworkDetailSheet: View {
                 Label("내 핫스팟", systemImage: "personalhotspot")
                     .font(.subheadline.weight(.semibold))
             }
-            .tint(.orange)
+            .tint(Color.signText)
             .onChange(of: isHotspot) { _, value in onSetHotspot(value) }
 
             if isHotspot {
                 Text("보여주기 전에 설정 > 개인용 핫스팟에서 ‘다른 사람의 연결 허용’을 켜 주세요. 꺼져 있으면 QR을 찍어도 네트워크를 찾지 못해요.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private var actionButtons: some View {
-        VStack(spacing: 10) {
-            // 내 핫스팟에는 이 폰이 붙을 수 없다 — 누르면 반드시 실패하는 버튼은 아예 두지 않는다
-            if !isHotspot {
-                Button {
-                    dismiss()
-                    onConnect()
-                } label: {
-                    Label("이 폰 연결", systemImage: "wifi")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(.orange)
-            }
-
+    /// 덜 쓰는 두 길 — 안내판과 QR 그림 보내기
+    private var secondaryButtons: some View {
+        VStack(spacing: 8) {
             Button {
                 showPoster = true
             } label: {
                 Label("손님용 안내판 인쇄·공유", systemImage: "printer.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 42)
             }
-            .buttonStyle(.bordered)
-            .tint(.indigo)
 
             if let qrImage {
                 ShareLink(
@@ -211,11 +216,27 @@ struct NetworkDetailSheet: View {
                     preview: SharePreview("\(network.ssid) 와이파이 QR", image: Image(uiImage: qrImage))
                 ) {
                     Label("QR 이미지 공유", systemImage: "square.and.arrow.up")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 42)
                 }
-                .buttonStyle(.bordered)
             }
+        }
+        .buttonStyle(.chip)
+    }
+
+    /// 이 폰을 붙이는 단추. 이미 붙어 있거나(할 일이 없다) 내 핫스팟이면(붙을 수 없다) 두지 않는다 —
+    /// 누르면 반드시 헛도는 단추는 아예 그리지 않는다.
+    @ViewBuilder
+    private var connectBar: some View {
+        if !isHotspot && !isConnected {
+            Button {
+                dismiss()
+                onConnect()
+            } label: {
+                Label("이 폰 연결", systemImage: "wifi")
+            }
+            .buttonStyle(.signboard)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(Color.paper)
         }
     }
 }

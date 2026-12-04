@@ -4,7 +4,7 @@ import CoreLocation
 
 /// App Store 스크린샷용 장면 (DEBUG 빌드 전용 — 출시 빌드에는 들어가지 않는다).
 ///
-/// 시뮬레이터에서 `-ScreenshotScene <scan|qr|poster-card|poster-a4|saved>` 로 띄우면
+/// 시뮬레이터에서 `-ScreenshotScene <scan|qr|poster-card|poster-a4|saved|empty|offline|unsaved|noperm|settings|paywall|onboarding|photopick>` 로 띄우면
 /// 그 언어에 맞는 예시 데이터를 채우고 해당 화면을 바로 연다.
 /// 캡처 스크립트: scripts/capture_screenshots.sh
 enum ScreenshotMode {
@@ -90,7 +90,8 @@ enum ScreenshotMode {
             network("Seaside_Stay", "oceanview88", minutesAgo: 9000,
                     coordinate: CLLocationCoordinate2D(latitude: 35.16, longitude: 129.16)),
         ]
-        if let data = try? JSONEncoder().encode(networks) {
+        // "empty" 장면은 처음 연 사람의 빈 화면
+        if let data = try? JSONEncoder().encode(scene == "empty" ? [] : networks) {
             SharedDefaults.store.set(data, forKey: SharedDefaults.savedNetworksKey)
         }
 

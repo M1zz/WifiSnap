@@ -41,9 +41,10 @@ struct SettingsSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(planTitle)
                     .font(.headline)
+                    .foregroundStyle(Color.ink)
                 Text(planNote)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
             .padding(.vertical, 2)
             .accessibilityElement(children: .combine)
@@ -89,11 +90,12 @@ struct SettingsSheet: View {
             if let message = restoreMessage {
                 Text(message)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
         } header: {
             Text("내 버전")
         }
+        .listRowBackground(Color.card)
     }
 
     var body: some View {
@@ -113,6 +115,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("도움말")
                 }
+                .listRowBackground(Color.card)
 
                 Section {
                     LeeoSupportSection<WifiSnapSpec>()
@@ -125,7 +128,10 @@ struct SettingsSheet: View {
                 } header: {
                     Text("의견 · 리뷰")
                 }
+                .listRowBackground(Color.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.paper.ignoresSafeArea())
             .navigationTitle("설정")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

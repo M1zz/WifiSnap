@@ -92,7 +92,7 @@ struct MacMenuBarPanel: View {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: isCurrent ? "wifi" : "qrcode")
-                    .foregroundStyle(isCurrent ? Color.accentColor : .secondary)
+                    .foregroundStyle(isCurrent ? Color.signText : Color.subInk)
                     .frame(width: 18)
                 Text(network.ssid.bidiIsolated)
                     .lineLimit(1)
@@ -149,12 +149,12 @@ struct MacAddNetworkForm: View {
                 .fixedSize(horizontal: false, vertical: true)
             if canAdd {
                 Button("저장하고 QR 보기", action: save)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(MacSignboardButtonStyle())
                     .disabled(name.isEmpty)
             } else {
                 Text("무료로 저장할 수 있는 와이파이를 다 채웠어요.")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.warn)
             }
         }
     }

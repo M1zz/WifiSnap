@@ -46,7 +46,7 @@ struct MapSheet: View {
             UserAnnotation()
             ForEach(located) { net in
                 Marker(net.ssid, systemImage: "wifi", coordinate: net.coordinate!)
-                    .tint(.green)
+                    .tint(Color.swipeConnect)
                     .tag(net.id)
             }
         }
@@ -69,9 +69,10 @@ struct MapSheet: View {
         HStack(spacing: 12) {
             Image(systemName: "wifi")
                 .font(.title3)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.signInk)
                 .frame(width: 40, height: 40)
-                .background(.green, in: RoundedRectangle(cornerRadius: 10))
+                .background(Color.signboard, in: RoundedRectangle(cornerRadius: 10))
+                .accessibilityHidden(true)
             Text(net.ssid.bidiIsolated)
                 .font(.headline)
                 .lineLimit(1)
@@ -83,12 +84,11 @@ struct MapSheet: View {
                 Label("QR", systemImage: "qrcode")
                     .font(.subheadline.weight(.semibold))
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.green)
+            .buttonStyle(.chipCompact)
             .fixedSize()
         }
         .padding(14)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
     }
 

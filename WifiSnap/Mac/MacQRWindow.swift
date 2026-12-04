@@ -91,7 +91,7 @@ struct MacQRWindow: View {
                 } label: {
                     Label("안내판 인쇄", systemImage: "printer")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(MacSignboardButtonStyle())
                 .keyboardShortcut("p")
                 .disabled(qrImage == nil)
             }

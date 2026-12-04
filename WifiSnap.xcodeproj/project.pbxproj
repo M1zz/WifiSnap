@@ -14,6 +14,7 @@
 		0F40443EB9E44134A095BC16 /* NetworkDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E158994AEEFA280D3BF6ED87 /* NetworkDetailSheet.swift */; platformFilters = (ios, ); };
 		15E4BF7595D72F8AA07BDBDF /* KnownSSIDStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F78F915405B51535DF6F39C /* KnownSSIDStore.swift */; platformFilters = (ios, ); };
 		1F431CABF4DFE02A3D6A4C57 /* SSIDMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AA4934AD2587CE38EBE090 /* SSIDMatcher.swift */; };
+		278D56094F45B8CBCE0E793F /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2C810C057B22AD16EAE8DD79 /* Palette.xcassets */; };
 		2BB1866A9EA8D12B596C7E79 /* WifiCredentialParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290AF647E0AFA134C217C115 /* WifiCredentialParser.swift */; };
 		2DA6929398B07B1BD33DFF6B /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6032FD5DE1A701813EF03248 /* QRCodeGenerator.swift */; };
 		2E3FAB7DEF3A41CA15C0B10B /* WifiSnapShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EAB9AEBC5A15C63051D403B /* WifiSnapShortcuts.swift */; platformFilters = (ios, ); };
@@ -66,8 +67,11 @@
 		BE3B0D159F309BD8808276EF /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 25F0DDC848F958DB5D553E97 /* LeeoKit */; };
 		C4FDA8F9C8FC19D31856FC49 /* PosterListSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF98E1930134324BDE3C926C /* PosterListSheet.swift */; platformFilters = (ios, ); };
 		C57BDEC51E0A255EA42B07E5 /* MacWifiReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A497C24B81EB52B744698238 /* MacWifiReader.swift */; platformFilters = (macos, ); };
+		C7F6B8D70653871BEB1C8ADC /* SignPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29171FFC20328DFC4BB9689C /* SignPalette.swift */; };
 		CF5A3581BBFEDEED8D576C6B /* WifiSnapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495D1CA0E6D09DCA4E677F87 /* WifiSnapApp.swift */; };
 		D12A1510825FE14597080C9A /* WifiQRPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 132B88B58A6A5FD0CD8B9DA4 /* WifiQRPayload.swift */; };
+		D7550D0DF05298AE5B90FBE8 /* SignPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29171FFC20328DFC4BB9689C /* SignPalette.swift */; };
+		D7FD7CCA70C42BABE91E4837 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2C810C057B22AD16EAE8DD79 /* Palette.xcassets */; };
 		E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 335D7DD59A232680C72798A2 /* Localizable.xcstrings */; };
 		E259D21978489D5195653321 /* SelectWifiIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 203683BB7B8241D518E47E44 /* SelectWifiIntent.swift */; };
 		E34E6F5FD8793509E5CEF604 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887938A1146B70D6FEC6B257 /* ScreenshotMode.swift */; };
@@ -113,6 +117,8 @@
 		203683BB7B8241D518E47E44 /* SelectWifiIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWifiIntent.swift; sourceTree = "<group>"; };
 		2779EAD7DCC0561EB24D0958 /* WifiSnapFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapFlags.swift; sourceTree = "<group>"; };
 		290AF647E0AFA134C217C115 /* WifiCredentialParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiCredentialParser.swift; sourceTree = "<group>"; };
+		29171FFC20328DFC4BB9689C /* SignPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignPalette.swift; sourceTree = "<group>"; };
+		2C810C057B22AD16EAE8DD79 /* Palette.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Palette.xcassets; sourceTree = "<group>"; };
 		2DE56FE7F30BFEDC5F769082 /* MacQRWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacQRWindow.swift; sourceTree = "<group>"; };
 		2EAB9AEBC5A15C63051D403B /* WifiSnapShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapShortcuts.swift; sourceTree = "<group>"; };
 		2FE688CEF6948C86D529BC38 /* WifiSnapSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapSpec.swift; sourceTree = "<group>"; };
@@ -340,9 +346,11 @@
 		E2905443D56F85C347977C59 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				2C810C057B22AD16EAE8DD79 /* Palette.xcassets */,
 				631BAEE8EC1B0BBB605BF3BF /* QRBrightness.swift */,
 				887938A1146B70D6FEC6B257 /* ScreenshotMode.swift */,
 				4AEE5630304711D20F84BB83 /* SharedDefaults.swift */,
+				29171FFC20328DFC4BB9689C /* SignPalette.swift */,
 				68A96F079A72393610C5AA19 /* WifiPosterView.swift */,
 			);
 			path = Shared;
@@ -492,6 +500,7 @@
 			files = (
 				99F4963A1152D7D8D4AEBDE6 /* InfoPlist.xcstrings in Resources */,
 				3FEE61DEF4E6121AD5832FC4 /* Localizable.xcstrings in Resources */,
+				D7FD7CCA70C42BABE91E4837 /* Palette.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -503,6 +512,7 @@
 				4B937F4FAF6850881D76A40A /* Assets.xcassets in Resources */,
 				021A0075DAE3D21FE3F1B1DF /* InfoPlist.xcstrings in Resources */,
 				E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */,
+				278D56094F45B8CBCE0E793F /* Palette.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,6 +576,7 @@
 				E34E6F5FD8793509E5CEF604 /* ScreenshotMode.swift in Sources */,
 				7CC25B663807EB53B43E8D46 /* SettingsSheet.swift in Sources */,
 				A1C15DD23C986C6CEA2D197C /* SharedDefaults.swift in Sources */,
+				D7550D0DF05298AE5B90FBE8 /* SignPalette.swift in Sources */,
 				32E0B9E6A19A5022003ECC86 /* TextRecognizer.swift in Sources */,
 				04E02F6DD4022F49B5F548C5 /* WifiConnector.swift in Sources */,
 				AC9DBCC645648A7877CF70A0 /* WifiCredentialParser.swift in Sources */,
@@ -592,6 +603,7 @@
 				A73213C94412C1C3776E5219 /* SavedNetwork.swift in Sources */,
 				E259D21978489D5195653321 /* SelectWifiIntent.swift in Sources */,
 				B020590FF25F8A92E8D69B1D /* SharedDefaults.swift in Sources */,
+				C7F6B8D70653871BEB1C8ADC /* SignPalette.swift in Sources */,
 				BC8CCF5D1BCF6C4CBDA063CB /* WifiSnapWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -716,6 +728,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = WifiSnap/WifiSnap.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = WifiSnap/WifiSnapMac.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -819,6 +832,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = WifiSnap/WifiSnap.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = WifiSnap/WifiSnapMac.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -924,7 +938,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.60.0;
+				minimumVersion = 3.63.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

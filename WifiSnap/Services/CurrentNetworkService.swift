@@ -31,6 +31,13 @@ final class CurrentNetworkService: NSObject, ObservableObject {
     /// 위치 권한이 있어 SSID를 읽을 수 있는 상태인지 — 연결 후 검증 가능 여부와 직결
     @Published var canReadSSID = false
 
+    #if DEBUG
+    /// 스크린샷 장면에서 '지금 연결됨'을 흉내 낸다 (시뮬레이터는 와이파이 이름을 주지 않는다)
+    var debugSSID: String?
+    /// 스크린샷 장면에서 위치 권한을 거절한 상태를 흉내 낸다
+    var debugDenied = false
+    #endif
+
     private let locationManager = CLLocationManager()
     private var fetchAfterAuthorization = false
 
@@ -46,6 +53,16 @@ final class CurrentNetworkService: NSObject, ObservableObject {
     func refresh() {
         // 설정해 둔 SSID 조회는 위치 권한과 무관하므로 항상 갱신
         loadConfiguredSSIDs()
+
+        #if DEBUG
+        if debugDenied {
+            permissionDenied = true
+            canReadSSID = false
+            currentSSID = nil
+            ssidResolved = true
+            return
+        }
+        #endif
 
         switch locationManager.authorizationStatus {
         case .notDetermined:
@@ -94,8 +111,19 @@ final class CurrentNetworkService: NSObject, ObservableObject {
     }
 
     private func fetchSSID() {
+        #if DEBUG
+        if let debugSSID {
+            currentSSID = debugSSID
+            ssidResolved = true
+            return
+        }
+        #endif
         NEHotspotNetwork.fetchCurrent { [weak self] network in
             Task { @MainActor in
+                #if DEBUG
+                // 장면을 정하기 전에 떠난 조회가 늦게 돌아와 흉내 낸 이름을 지우지 않게 한다
+                if self?.debugSSID != nil { return }
+                #endif
                 self?.currentSSID = network?.ssid
                 self?.ssidResolved = true
             }

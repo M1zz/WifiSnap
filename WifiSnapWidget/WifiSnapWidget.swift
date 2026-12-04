@@ -82,7 +82,7 @@ struct WifiQRWidgetView: View {
             // 잠금화면에서는 vibrant 변환 탓에 위젯의 QR이 스캔되지 않을 수 있어 이 경로가 중요하다.
             .widgetURL(entry.deepLink)
             .containerBackground(for: .widget) {
-                if !isAccessory { Color(.systemBackground) }
+                if !isAccessory { Color.paper }
             }
     }
 
@@ -115,13 +115,13 @@ struct WifiQRWidgetView: View {
             VStack(spacing: 6) {
                 Image(systemName: "lock.fill")
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                 Text("QR 위젯은 Pro")
                     .font(.caption.weight(.semibold))
                     .multilineTextAlignment(.center)
                 Text("탭해서 알아보기")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .multilineTextAlignment(.center)
             }
             .padding(4)
@@ -173,13 +173,13 @@ struct WifiQRWidgetView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Label(entry.isCurrent ? String(localized: "지금 연결됨") : String(localized: "와이파이"), systemImage: "wifi")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(entry.isCurrent ? Color.green : .secondary)
+                            .foregroundStyle(entry.isCurrent ? Color.signText : Color.subInk)
                         Text(entry.ssid.bidiIsolated)
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
                         Text("카메라로 비추면 바로 연결")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                     }
                     Spacer(minLength: 0)
                 }
@@ -219,7 +219,7 @@ struct WifiQRWidgetView: View {
                 .overlay {
                     Image(systemName: "qrcode")
                         .font(.title)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                 }
         }
     }
@@ -242,13 +242,13 @@ struct WifiQRWidgetView: View {
         VStack(spacing: 6) {
             Image(systemName: "wifi.slash")
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             Text("저장된 와이파이 없음")
                 .font(.caption2.weight(.semibold))
                 .multilineTextAlignment(.center)
             Text("앱에서 한 번 연결하면 여기에 QR이 떠요")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .multilineTextAlignment(.center)
         }
         .padding(4)

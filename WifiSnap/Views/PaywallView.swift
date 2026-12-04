@@ -48,13 +48,13 @@ struct PaywallView: View {
                     if let message = purchases.failureMessage, !purchases.products.isEmpty {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .font(.body)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.warn)
                     }
                     legal
                 }
                 .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color.paper)
             .navigationTitle("요금제")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -89,7 +89,7 @@ struct PaywallView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("손님 안내판부터 잠금 화면 QR까지. 연 구독이나 평생 중에 고르세요.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -109,7 +109,7 @@ struct PaywallView: View {
     private func reasonLine(_ text: String) -> some View {
         Label(text, systemImage: "info.circle.fill")
             .font(.body)
-            .foregroundStyle(Color.accentColor)
+            .foregroundStyle(Color.signText)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -126,17 +126,17 @@ struct PaywallView: View {
                 if purchases.isKnown && purchases.tier == tier {
                     Text("지금 쓰는 칸")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.signText)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(Color.accentColor.opacity(0.12), in: Capsule())
+                        .background(Color.chip, in: Capsule())
                 }
                 Spacer(minLength: 0)
             }
             Text(tier == .plus ? String(localized: "매장마다 자리마다, 우리 가게답게")
                                : String(localized: "찾기 전에 먼저 나타나게"))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             // 이미 이 칸 이상이면 살 것이 없다. 구독을 평생으로 바꾸는 길은 설정에 있다.
             if purchases.tier < tier && !purchases.products.isEmpty {
                 terms(for: tier)
@@ -146,8 +146,8 @@ struct PaywallView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
-            shape.fill(Color(.secondarySystemGroupedBackground))
-            shape.strokeBorder(highlighted ? Color.accentColor : .clear, lineWidth: 2)
+            shape.fill(Color.card)
+            shape.strokeBorder(highlighted ? Color.signText : .clear, lineWidth: 2)
         }
     }
 
@@ -175,7 +175,7 @@ struct PaywallView: View {
                         .font(.body)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             }
         }
     }
@@ -190,7 +190,7 @@ struct PaywallView: View {
             } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: selected ? "largecircle.fill.circle" : "circle")
-                        .foregroundStyle(selected ? Color.accentColor : .secondary)
+                        .foregroundStyle(selected ? Color.signText : .secondary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title(value))
@@ -198,7 +198,7 @@ struct PaywallView: View {
                         if let note = note(tier, value, product) {
                             Text(note)
                                 .font(.body)
-                                .foregroundStyle(Color.accentColor)
+                                .foregroundStyle(Color.signText)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -212,11 +212,11 @@ struct PaywallView: View {
                 .frame(minHeight: 44)
                 .background {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(selected ? Color.accentColor.opacity(0.12) : Color(.tertiarySystemFill))
+                        .fill(Color.chip)
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
+                        .strokeBorder(selected ? Color.signText : .clear, lineWidth: 2)
                 }
                 .contentShape(Rectangle())
             }
@@ -279,15 +279,13 @@ struct PaywallView: View {
         } label: {
             Group {
                 if purchases.isWorking {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(Color.signInk)
                 } else {
-                    Text(title).font(.headline)
+                    Text(title)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 30)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.signboard)
         .disabled(purchases.isWorking || product == nil)
     }
 
@@ -300,7 +298,7 @@ struct PaywallView: View {
                 ProgressView()
                 Text("값을 불러오는 중…")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                 Spacer()
             }
         } else if purchases.products.isEmpty {
@@ -308,15 +306,14 @@ struct PaywallView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("요금제를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Button {
                     Task { await loadPlans() }
                 } label: {
                     Label("다시 불러오기", systemImage: "arrow.clockwise")
-                        .font(.body.weight(.semibold))
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.chipCompact)
             }
         }
     }
@@ -348,7 +345,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 요금으로 자동 갱신되며, Apple 계정으로 결제됩니다. 해지와 관리는 App Store 계정 설정에서 합니다. 평생은 구독이 아니라 한 번 결제입니다.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 16) {
                 if let terms = WifiSnapSpec.monetization.subscriptionTermsURL {
@@ -421,14 +418,14 @@ struct PlanComparisonTable: View {
             }
         }
         .padding(.vertical, 4)
-        .background(Color(.secondarySystemGroupedBackground),
+        .background(Color.card,
                     in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private func columnHeader(_ title: String) -> some View {
         Text(title)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.subInk)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
             .frame(width: columnWidth)
@@ -464,7 +461,7 @@ struct PlanComparisonTable: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(highlighted ? Color.accentColor.opacity(0.12) : .clear)
+        .background(highlighted ? Color.chip : .clear)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(row.title)
         .accessibilityValue(Text(verbatim: "\(ProTier.free.title): \(spoken(row.free)), Plus: \(spoken(row.plus)), Pro: \(spoken(row.pro))"))
@@ -475,11 +472,11 @@ struct PlanComparisonTable: View {
         Group {
             switch value {
             case .yes:
-                Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
+                Image(systemName: "checkmark").foregroundStyle(Color.signText)
             case .no:
                 Text(verbatim: "–").foregroundStyle(.tertiary)
             case .unlimited:
-                Image(systemName: "infinity").foregroundStyle(Color.accentColor)
+                Image(systemName: "infinity").foregroundStyle(Color.signText)
             case .count(let n):
                 Text(n, format: .number).monospacedDigit()
             }
@@ -507,7 +504,7 @@ struct ProLockBadge: View {
     var body: some View {
         Image(systemName: "lock.fill")
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.subInk)
             .accessibilityLabel(Self.spoken(feature))
     }
 

@@ -3,7 +3,7 @@ import TipKit
 
 /// 앱 기능을 사용자에게 순차적으로 알려주는 TipKit 팁 모음.
 ///
-/// 흐름: (연결되면) 연결 카드 사용법 → (저장되면) 목록 조작법 → (써 보면) 근처 추천.
+/// 흐름: (찍으면) 조각 채우기 → (저장되면) 목록 조작법 → (써 보면) 근처 추천.
 /// 사진 스캔은 처음 안내(온보딩)가 말하므로 팁으로 되풀이하지 않는다.
 /// 실제 사용 흐름을 따라가며 필요한 순간에만 하나씩 노출한다.
 enum WifiSnapTips {
@@ -13,16 +13,7 @@ enum WifiSnapTips {
     static let usedSavedRow = Tips.Event(id: "wifisnap.usedSavedRow")
 }
 
-/// 1) 지금 연결된 와이파이 카드 사용법 — 보여주기만 하면 연결, 밀면 안내판
-struct ConnectedCardTip: Tip {
-    var title: Text { Text("이 카드를 보여주세요") }
-    var message: Text? {
-        Text("친구가 QR을 카메라로 비추면 비밀번호 없이 바로 연결돼요. 카드를 밀거나 탭하면 손님용 안내판 미리보기로 뒤집혀요.")
-    }
-    var image: Image? { Image(systemName: "qrcode") }
-}
-
-/// 1-1) 스캔 결과 편집 — 조각을 끌어다 놓는 방식은 알려주지 않으면 모른다
+/// 1) 스캔 결과 편집 — 조각을 끌어다 놓는 방식은 알려주지 않으면 모른다
 struct CredentialPuzzleTip: Tip {
     var title: Text { Text("조각을 탭해서 채우기") }
     var message: Text? {

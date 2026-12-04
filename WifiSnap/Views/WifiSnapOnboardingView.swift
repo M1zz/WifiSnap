@@ -10,22 +10,18 @@ struct WifiSnapOnboardingView: View {
 
     private struct Page {
         let symbol: String
-        let tint: Color
         let title: String
         let message: String
     }
 
     private let pages: [Page] = [
-        Page(symbol: "qrcode",
-             tint: .green,
-             title: String(localized: "보여주기만 하면 연결"),
-             message: String(localized: "지금 연결된 와이파이를 QR로 보여 주세요.\n친구가 카메라로 비추면 비밀번호를 몰라도 바로 연결돼요.")),
         Page(symbol: "camera.viewfinder",
-             tint: .blue,
              title: String(localized: "사진 한 장으로 연결"),
              message: String(localized: "카페·숙소의 와이파이 안내문을 찍거나 앨범에서 고르세요.\n이름과 비밀번호를 읽어 이 폰을 연결해 줘요.")),
+        Page(symbol: "qrcode",
+             title: String(localized: "보여주기만 하면 연결"),
+             message: String(localized: "지금 연결된 와이파이를 QR로 보여 주세요.\n친구가 카메라로 비추면 비밀번호를 몰라도 바로 연결돼요.")),
         Page(symbol: "doc.text.image",
-             tint: .indigo,
              title: String(localized: "손님용 안내판 만들기"),
              message: String(localized: "매장이나 집에 둘 와이파이 안내판을 만들어\n인쇄하거나 이미지로 공유할 수 있어요."))
     ]
@@ -38,7 +34,8 @@ struct WifiSnapOnboardingView: View {
                 Spacer()
                 Button("건너뛰기") { onFinish(true) }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
+                    .frame(minHeight: 44)
                     .opacity(isLastPage ? 0 : 1)
                     .disabled(isLastPage)
             }
@@ -62,32 +59,36 @@ struct WifiSnapOnboardingView: View {
                 }
             } label: {
                 Text(isLastPage ? String(localized: "시작하기") : String(localized: "다음"))
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 50)
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
+            .buttonStyle(.signboard)
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
     }
 
     private func pageView(_ page: Page) -> some View {
         VStack(spacing: 24) {
             Spacer()
             Image(systemName: page.symbol)
-                .font(.system(size: 64, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 120, height: 120)
-                .background(page.tint, in: RoundedRectangle(cornerRadius: 28))
+                .font(.system(size: 52, weight: .semibold))
+                .foregroundStyle(Color.signInk)
+                .frame(width: 132, height: 132)
+                // 앱 아이콘과 같은 노란 안내판: 노란 판, 안쪽에 먹색 테두리
+                .background(Color.signboard, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .strokeBorder(Color.signInk, lineWidth: 5)
+                        .padding(12)
+                }
                 .accessibilityHidden(true)
             Text(page.title)
                 .font(.title2.weight(.bold))
+                .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.center)
             Text(page.message)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 32)
