@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 저장된 네트워크 상세 — 연결용 QR을 크게 보여주고, 연결·안내판 인쇄·QR 공유를 한 곳에서 처리.
 /// 목록 행에서는 이름이 잘리지 않는 것이 중요하므로 부가 정보는 모두 이 화면으로 모았다.
@@ -13,6 +14,9 @@ struct NetworkDetailSheet: View {
     var isPane = false
     /// 이 폰이 지금 이 와이파이에 붙어 있는가. 그러면 '이 폰 연결'은 할 일이 아니다.
     var isConnected = false
+
+    /// 새 디자인을 미리 써 보는가 (설정 ▸ 앞으로 만들 기능의 스위치). 꺼져 있으면 지금 짜임을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var qrImage: UIImage?
@@ -40,27 +44,53 @@ struct NetworkDetailSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
-                    // 이름이 먼저다. 어느 와이파이의 QR 인지 알고 내밀어야 한다.
-                    VStack(spacing: 4) {
-                        if isConnected {
-                            Text("지금 연결됨")
-                                .font(.footnote.weight(.bold))
-                                .foregroundStyle(Color.signText)
+                VStack(spacing: newDesign ? 16 : 20) {
+                    if newDesign {
+                        // 이름이 먼저다. 어느 와이파이의 QR 인지 알고 내밀어야 한다.
+                        VStack(spacing: 4) {
+                            if isConnected {
+                                Text("지금 연결됨")
+                                    .font(.footnote.weight(.bold))
+                                    .foregroundStyle(Color.signText)
+                            }
+                            // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
+                            Text(network.ssid.bidiIsolated)
+                                .font(.title2.weight(.bold))
+                                .foregroundStyle(Color.ink)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .combine)
+                        qrArea
+                        passwordRow
+                        hotspotRow
+                        secondaryButtons
+                    } else {
+                        // 지금 짜임 (새 디자인을 켜지 않았을 때): QR 이 먼저, 단추는 모두 아래에 쌓는다.
+                        // 새 디자인을 모두에게 내는 배포에서 이 갈래를 지운다.
+                        qrArea
                         // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
                         Text(network.ssid.bidiIsolated)
-                            .font(.title2.weight(.bold))
+                            .font(.title3.weight(.bold))
                             .foregroundStyle(Color.ink)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity)
+                        passwordRow
+                        hotspotRow
+                        // 내 핫스팟에는 이 폰이 붙을 수 없다 — 누르면 반드시 실패하는 버튼은 아예 두지 않는다
+                        if !isHotspot {
+                            Button {
+                                dismiss()
+                                onConnect()
+                            } label: {
+                                Label("이 폰 연결", systemImage: "wifi")
+                            }
+                            .buttonStyle(.signboard)
+                        }
+                        secondaryButtons
                     }
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .combine)
-                    qrArea
-                    passwordRow
-                    hotspotRow
-                    secondaryButtons
                 }
                 .padding(16)
             }
@@ -226,7 +256,7 @@ struct NetworkDetailSheet: View {
     /// 누르면 반드시 헛도는 단추는 아예 그리지 않는다.
     @ViewBuilder
     private var connectBar: some View {
-        if !isHotspot && !isConnected {
+        if newDesign && !isHotspot && !isConnected {
             Button {
                 dismiss()
                 onConnect()

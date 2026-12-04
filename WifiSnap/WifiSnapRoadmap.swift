@@ -16,6 +16,8 @@ import LeeoKit
 
 extension WifiSnapSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 디자인은 스위치를 켠 사람만 먼저 본다 (→ Views/ContentView.swift 의 newDesign)
+        .newDesign(),
         // MARK: 만들고 있어요
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: a11y.voiceover"),

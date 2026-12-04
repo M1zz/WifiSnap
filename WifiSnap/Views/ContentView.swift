@@ -12,6 +12,9 @@ struct ContentView: View {
     /// 만들어 둔 손님용 안내판들
     @StateObject private var posterStore = PosterDesignStore()
 
+    /// 새 디자인을 미리 써 보는가 (설정 ▸ 앞으로 만들 기능의 스위치). 꺼져 있으면 지금 홈을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+
     // 기능 안내 팁
     private let rowActionsTip = SavedRowActionsTip()
     private let nearbyTip = NearbyWifiTip()
@@ -48,6 +51,19 @@ struct ContentView: View {
     @State private var showNearbyTip = false
     // 직접 연결 시 SSID 입력 모드: false=목록에서 선택(기본), true=키보드 타이핑
     @State private var typingSSID = false
+
+    // 지금 홈(새 디자인을 켜지 않았을 때)만 쓰는 상태 — 아래 "지금 홈" 묶음과 함께 지운다
+    private let connectedTip = LegacyConnectedCardTip()
+    // 저장된 네트워크 목록 접기 — 기본 접힘. 사용자가 헤더를 탭할 때만 펼친다.
+    @State private var savedExpanded = false
+    // '와이파이 추가' 섹션 접기 — 연결돼 있으면 접고, 없으면 펼친다.
+    @State private var scanExpanded = true
+    /// 글자 크기 배율 — 저장 목록 높이를 큰 글자에 맞춰 키운다
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+    // 접힌 칸의 꺾쇠는 글 방향 쪽을 가리킨다 (아랍어에서는 왼쪽)
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    private var collapsedAngle: Double { layoutDirection == .rightToLeft ? 90 : -90 }
 
     // 첫 실행 안내 — 처음 연 사용자에게 한 번만 (설정에서 다시 볼 수 있다)
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
@@ -115,6 +131,7 @@ struct ContentView: View {
         }
         .onAppear {
             currentNetwork.refresh()
+            scanExpanded = (connectedSaved == nil)
             #if DEBUG
             applyScreenshotScene()
             #endif
@@ -133,7 +150,9 @@ struct ContentView: View {
                 }
             }
         }
-        .onChange(of: connectedSaved?.id) { _, _ in
+        .onChange(of: connectedSaved?.id) { _, id in
+            // 지금 홈: 연결되면 '와이파이 추가' 섹션을 접고, 끊기면 다시 펼친다
+            withAnimation(.snappy) { scanExpanded = (id == nil) }
             anchorConnectedLocation()
         }
         // 위치가 뒤늦게 잡히는 경우(권한 승인 직후 등)에도 앵커를 남긴다
@@ -176,6 +195,7 @@ struct ContentView: View {
     /// App Store 스크린샷 장면을 연다 (→ Shared/ScreenshotMode.swift)
     private func applyScreenshotScene() {
         guard let scene = ScreenshotMode.scene else { return }
+        savedExpanded = true
         // 시뮬레이터는 와이파이 이름을 주지 않는다. 장면에 맞춰 '지금 연결됨'을 흉내 낸다.
         switch scene {
         case "empty", "offline": break
@@ -184,6 +204,7 @@ struct ContentView: View {
         default: currentNetwork.debugSSID = ScreenshotMode.loungeSSID
         }
         currentNetwork.refresh()
+        scanExpanded = true
         let lounge = store.network(for: ScreenshotMode.loungeSSID)
         switch scene {
         case "scan":
@@ -266,8 +287,11 @@ struct ContentView: View {
         let latest = store.networks.max(by: { $0.savedAt < $1.savedAt })
         if let network = connectedSaved ?? latest {
             showDetail(network)
+        } else {
+            // 지금 홈: 보여 줄 QR이 아직 없다 — 와이파이를 추가하는 곳을 펼쳐 둔다
+            withAnimation(.snappy) { scanExpanded = true }
         }
-        // 보여 줄 QR이 아직 없으면 홈에 머문다. 맨 아래 단추가 와이파이를 더하는 길이다.
+        // 새 홈: 보여 줄 QR이 아직 없으면 홈에 머문다. 맨 아래 단추가 와이파이를 더하는 길이다.
     }
 
     /// 위젯 탭 → wifisnap://qr?id=… → 그 위젯에 고정된 와이파이의 QR 상세를 연다.
@@ -339,9 +363,15 @@ struct ContentView: View {
         isRecognizing || hasInput || showScanResult
     }
 
+    /// 새 디자인은 "미리 써 보기" 스위치를 켠 사람만 본다. 기본은 지금 홈이다.
+    @ViewBuilder
+    private var mainStack: some View {
+        if newDesign { newMainStack } else { legacyMainStack }
+    }
+
     /// 홈 — 위에는 지금 연결된 와이파이, 가운데는 저장한 목록, 맨 아래에는 주요 단추 하나.
     /// 안내판을 찍었거나 직접 입력하는 동안에는 그 카드만 남겨 할 일을 하나로 줄인다.
-    private var mainStack: some View {
+    private var newMainStack: some View {
         VStack(spacing: 0) {
             header
                 .padding(.horizontal, 16)
@@ -1278,6 +1308,281 @@ struct ContentView: View {
         Task { await WifiSnapTips.usedSavedRow.donate() }
     }
 
+    // MARK: - 지금 홈 (새 디자인을 켜지 않았을 때)
+    //
+    // 디자인을 다시 짜기 전의 화면 짜임이다 — 연결 카드(QR 이 늘 보이고 뒤집으면 안내판),
+    // 접는 '와이파이 추가', 접는 '저장된 네트워크'. 색 · 단추 모양은 새 것(안내판 노랑)을 쓴다.
+    // 새 디자인을 모두에게 내는 배포에서 이 묶음과 파일 끝의 Legacy… 타입, 위의 "지금 홈만 쓰는 상태"를 지운다.
+
+    private var legacyMainStack: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                header
+                legacyConnectedCard
+                if isEditing {
+                    resultCard
+                }
+                legacyScanCard
+                // 와이파이를 모아 둔 수가 문턱을 넘은 직후 — 목록 바로 위에 응원 부탁 한 장 (모달 아님)
+                // 응원 부탁은 이미 Pro 를 가진 사람에게만 한다.
+                if activeSheet == nil, purchases.tier == .pro {
+                    LeeoTipAskSlot<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar,
+                                                 reached: WifiSnapTipMoments.reached(savedCount: store.networks.count))
+                }
+                legacySavedCard
+            }
+            .padding(16)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    /// 지금 연결된(로그인 정보 보유) 와이파이를 크게 보여주는 메인 카드.
+    /// 카드 자체가 QR을 표시하므로 별도 '공유하기' 버튼은 없다 — 친구에게 화면만 보여주면 끝.
+    @ViewBuilder
+    private var legacyConnectedCard: some View {
+        switch connection {
+        case .saved(let network):
+            legacyCard {
+                HStack(spacing: 10) {
+                    Image(systemName: "wifi")
+                        .font(.title2)
+                        .foregroundStyle(Color.signInk)
+                        .frame(width: 44, height: 44)
+                        .background(Color.signboard, in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("📍 지금 연결됨")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.signText)
+                        Text(network.ssid.bidiIsolated)
+                            .font(.title3.weight(.bold))
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                    Spacer(minLength: 8)
+                }
+
+                LegacyConnectedFlipCard(network: network, design: posterStore.current) {
+                    // 카드를 뒤집어 봤으면 사용법을 익힌 것 — 팁을 거둔다
+                    connectedTip.invalidate(reason: .actionPerformed)
+                }
+
+                TipView(connectedTip)
+                    .tipBackground(Color.chip)
+
+                // 카페·매장용: 비치할 안내판을 여러 장 만들어 인쇄/공유.
+                // 가장 최근에 고친 안내판이 위 카드 뒷면에 보인다.
+                Button {
+                    activeSheet = .poster(network)
+                } label: {
+                    Label("내 안내판 (\(posterStore.designs.count))", systemImage: "doc.text.image")
+                }
+                .buttonStyle(.chip)
+            }
+        case .unsaved, .needsPermission:
+            // 연결돼 있지만 비밀번호를 모르거나, 위치 권한이 없어 이름을 못 읽는 때의 안내 (새로 더한 기능)
+            legacyCard { connectedCard }
+        case .unknown, .offline:
+            EmptyView()
+        }
+    }
+
+    private var legacyScanCard: some View {
+        legacyCard {
+            // 헤더 탭으로 접기/펼치기 (연결돼 있으면 기본 접힘)
+            Button {
+                withAnimation(.snappy) { scanExpanded.toggle() }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "plus")
+                        .font(.headline)
+                        .foregroundStyle(Color.ink)
+                        .frame(width: 34, height: 34)
+                        .background(Color.chip, in: RoundedRectangle(cornerRadius: 9))
+                        .accessibilityHidden(true)
+                    Text("와이파이 추가")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.ink)
+                    Spacer()
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.subInk)
+                        .rotationEffect(.degrees(scanExpanded ? 0 : collapsedAngle))
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(scanExpanded ? String(localized: "펼쳐짐") : String(localized: "접힘"))
+
+            if scanExpanded {
+                // 가장 큰 글자에서는 두 단추를 나란히 두면 '촬/영'처럼 한 글자씩 꺾이므로 위아래로 쌓는다.
+                let buttonStack = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+                buttonStack {
+                    legacyCameraButton
+
+                    Button {
+                        activeSheet = .picker(.library)
+                    } label: {
+                        // 옆의 노란 촬영 단추와 키를 맞춘다
+                        Label("앨범", systemImage: "photo.on.rectangle")
+                            .frame(minHeight: 38)
+                    }
+                    .buttonStyle(.chip)
+                }
+
+                // 스캔 없이 아이디·비밀번호를 손으로 쳐서 연결하거나, 연결 없이 QR만 만든다.
+                Button {
+                    startManualEntry()
+                } label: {
+                    Label("직접 입력", systemImage: "keyboard")
+                }
+                .buttonStyle(.chip)
+            }
+        }
+    }
+
+    /// 촬영 단추. 읽은 값을 고치는 카드가 떠 있으면 그 카드의 단추가 주인공이라 칩으로 물러난다
+    /// (노란 단추는 화면에 하나만).
+    @ViewBuilder
+    private var legacyCameraButton: some View {
+        let button = Button {
+            openCamera()
+        } label: {
+            Label("촬영", systemImage: "camera.fill")
+        }
+        .disabled(!ImagePicker.isCameraAvailable)
+
+        if isEditing {
+            button.buttonStyle(.chip)
+        } else {
+            button.buttonStyle(.signboard)
+        }
+    }
+
+    private var legacySavedCard: some View {
+        legacyCard {
+            // 섹션 헤더 — 제목/개수는 탭하면 접기, 오른쪽에 지도 버튼.
+            // 가장 큰 글자에서는 지도 단추를 제목 아래로 내려 제목이 한 글자씩 꺾이지 않게 한다.
+            let headerStack = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 6))
+            headerStack {
+                Button {
+                    withAnimation(.snappy) { savedExpanded.toggle() }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text("저장된 네트워크")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.ink)
+                        if !store.networks.isEmpty {
+                            Text("\(store.networks.count)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color.subInk)
+                        }
+                        Image(systemName: "chevron.down")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.subInk)
+                            .rotationEffect(.degrees(savedExpanded ? 0 : collapsedAngle))
+                            .accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityValue(savedExpanded ? String(localized: "펼쳐짐") : String(localized: "접힘"))
+
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+
+                // 지도에서 보기 (위치가 기록된 네트워크가 있을 때만)
+                if hasMappableNetworks {
+                    Button {
+                        if unlocked(.map) { activeSheet = .map }
+                    } label: {
+                        Label("지도", systemImage: purchases.allows(.map) ? "map" : "lock.fill")
+                    }
+                    .buttonStyle(.chipCompact)
+                }
+            }
+
+            if savedExpanded {
+                // 목록 조작법(탭·스와이프) → 써 보고 나면 근처 추천 안내로 넘어간다
+                Group {
+                    TipView(rowActionsTip)
+                    TipView(nearbyTip)
+                }
+                .tipBackground(Color.chip)
+
+                if store.networks.isEmpty {
+                    Text("저장된 네트워크 없음")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.subInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 8)
+                } else {
+                    // List로 구성해 스와이프 삭제 지원 (칩 디자인은 그대로 유지).
+                    // 바깥이 ScrollView이므로 높이를 제한해 내부에서만 스크롤되게 한다.
+                    List {
+                        ForEach(sortedNetworks) { network in
+                            savedRow(network)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 4)
+                                .background(Color.chip, in: RoundedRectangle(cornerRadius: 10))
+                                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                // 왼쪽으로 밀면 → QR 공유
+                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                    Button {
+                                        shareQR(network)
+                                    } label: {
+                                        Label("공유", systemImage: "square.and.arrow.up")
+                                    }
+                                    .tint(Color.swipeShare)
+                                }
+                                // 오른쪽으로 밀면 → 이 폰 연결
+                                .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                                    Button {
+                                        connect(network)
+                                    } label: {
+                                        Label("연결", systemImage: "wifi")
+                                    }
+                                    .tint(Color.swipeConnect)
+                                }
+                        }
+                    }
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
+                    .frame(height: legacySavedListHeight)
+                }
+            }
+        }
+    }
+
+    /// 목록 높이 — 바깥이 ScrollView라 List에 명시적 높이가 필요하다.
+    /// 이름이 길어 줄바꿈되는 행이 있으므로 글자 폭으로 줄 수를 어림한다. 넘치면 목록 안에서 스크롤.
+    private var legacySavedListHeight: CGFloat {
+        let nameWidth: CGFloat = 250   // 뱃지·화살표를 뺀 이름 영역의 대략적인 폭(pt)
+        let total = sortedNetworks.reduce(CGFloat(8)) { sum, network in
+            // 한글·CJK 한 글자는 라틴 문자의 약 두 배 폭을 차지한다
+            let width = network.ssid.reduce(CGFloat(0)) { $0 + ($1.isASCII ? 9.5 : 17) } * textScale
+            let lines = max(1, Int((width / nameWidth).rounded(.up)))
+            // 한 줄의 최소 높이 36 + 칩 여백 8 + 행 간격 8, 줄이 늘면 줄 높이만큼 더
+            return sum + (52 + CGFloat(lines - 1) * 21) * textScale
+        }
+        return min(total, 360 * textScale)
+    }
+
+    private func legacyCard<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            content()
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 16))
+    }
+
     // MARK: - Location helpers
 
     /// 근처로 볼 반경(m)
@@ -1499,6 +1804,161 @@ struct ContentView: View {
                 statusMessage = StatusMessage(text: error.localizedDescription, isError: true)
             }
         }
+    }
+}
+
+// MARK: - 지금 홈의 조각 (새 디자인을 모두에게 내는 배포에서 지운다)
+
+/// 지금 연결된 와이파이 카드 사용법 — 보여주기만 하면 연결, 밀면 안내판
+private struct LegacyConnectedCardTip: Tip {
+    /// 이름을 바꾸기 전의 팁과 같은 것 — 이미 닫은 사람에게 다시 뜨지 않게 한다
+    var id: String { "ConnectedCardTip" }
+    var title: Text { Text("이 카드를 보여주세요") }
+    var message: Text? {
+        Text("친구가 QR을 카메라로 비추면 비밀번호 없이 바로 연결돼요. 카드를 밀거나 탭하면 손님용 안내판 미리보기로 뒤집혀요.")
+    }
+    var image: Image? { Image(systemName: "qrcode") }
+}
+
+/// 지금 연결된 와이파이 — 앞면은 연결용 QR, 뒷면은 손님용 안내판 미리보기.
+/// 카드를 탭하거나 좌우로 밀면 뒤집힌다.
+private struct LegacyConnectedFlipCard: View {
+    let network: SavedNetwork
+    /// 뒷면에 보여줄 안내판 — 가장 최근에 고친 것
+    let design: PosterDesign
+    /// 카드를 처음 뒤집었을 때 — 사용법 팁을 거두는 데 쓴다
+    var onFlip: () -> Void = {}
+
+    @State private var qrImage: UIImage?
+    @State private var posterImage: UIImage?
+    @State private var flipped = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.locale) private var locale
+    /// 카드 실제 폭 — 뒷면 안내판을 축소 없이 보여주려면 필요하다
+    @State private var cardWidth: CGFloat = 330
+
+    /// 앞면(QR) 높이
+    private let frontHeight: CGFloat = 340
+
+    /// 뒷면 높이 — 안내판 원본 비율 그대로 잡는다.
+    /// 예전처럼 고정 높이에 밀어 넣으면 절반 크기로 축소돼 글자가 작아 보였다.
+    private var backHeight: CGFloat {
+        guard let posterImage, posterImage.size.width > 0 else { return frontHeight }
+        return cardWidth * posterImage.size.height / posterImage.size.width
+    }
+
+    /// 안내판 내용이 바뀌면 다시 렌더한다 (updatedAt이 편집 때마다 갱신됨)
+    private var renderKey: String {
+        "\(network.id)|\(design.id)|\(design.updatedAt.timeIntervalSince1970)"
+    }
+
+    var body: some View {
+        ZStack {
+            front.opacity(flipped ? 0 : 1)
+            back
+                .opacity(flipped ? 1 : 0)
+                .rotation3DEffect(.degrees(reduceMotion ? 0 : 180), axis: (x: 0, y: 1, z: 0))
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: flipped ? backHeight : frontHeight)
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear { cardWidth = proxy.size.width }
+                    .onChange(of: proxy.size.width) { _, width in cardWidth = width }
+            }
+        }
+        // 동작 줄이기: 뒤집는 회전 없이 겹쳐 바뀐다
+        .rotation3DEffect(.degrees(flipped && !reduceMotion ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.5, dampingFraction: 0.85), value: flipped)
+        .contentShape(Rectangle())
+        .onTapGesture { flip() }
+        // ScrollView 세로 스크롤을 막지 않도록 simultaneous, 가로가 우세할 때만 뒤집기
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 30)
+                .onEnded { value in
+                    if abs(value.translation.width) > abs(value.translation.height) {
+                        flip()
+                    }
+                }
+        )
+        .overlay(alignment: .bottomTrailing) {
+            Image(systemName: "arrow.triangle.2.circlepath")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(Color.subInk)
+                .padding(8)
+                .background(.ultraThinMaterial, in: Circle())
+                .padding(6)
+                .rotation3DEffect(.degrees(flipped && !reduceMotion ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+                .accessibilityHidden(true)
+        }
+        // VoiceOver: 카드 한 장으로 읽고, 두 번 탭하면 뒤집는다 (밀기 제스처는 VoiceOver 로 할 수 없다)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(flipped ? String(localized: "\(network.ssid) 손님용 안내판 미리보기") : String(localized: "\(network.ssid) 연결용 QR 코드"))
+        .accessibilityHint(flipped ? String(localized: "두 번 탭하면 QR 코드로 돌아갑니다.") : String(localized: "카메라로 비추면 비밀번호 없이 연결됩니다. 두 번 탭하면 안내판 미리보기로 뒤집습니다."))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { flip() }
+        .task(id: renderKey) { await generate() }
+    }
+
+    private func flip() {
+        flipped.toggle()
+        onFlip()
+    }
+
+    private var front: some View {
+        Group {
+            if let qrImage {
+                Image(uiImage: qrImage)
+                    .interpolation(.none)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 264, height: 264)
+                    .padding(14)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 18))
+            } else {
+                ProgressView().frame(width: 264, height: 264)
+            }
+        }
+    }
+
+    /// 뒷면 — 안내판을 카드 폭에 꽉 채워 원본 크기로 보여준다
+    private var back: some View {
+        Group {
+            if let posterImage {
+                Image(uiImage: posterImage)
+                    .resizable()
+                    .scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+            } else {
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+
+    /// 앞면 QR과 뒷면 안내판 이미지를 만든다. 안내판은 저장된 문구·테마로 렌더한다.
+    @MainActor
+    private func generate() async {
+        let ssid = network.ssid
+        let password = network.password
+        let qr = await Task.detached(priority: .userInitiated) {
+            QRCodeGenerator.wifiQRImage(ssid: ssid, password: password)
+        }.value
+        qrImage = qr
+
+        // 미리보기는 항상 카드 형태로 (A4로 만든 안내판도 카드 뒷면에는 카드로 보여준다)
+        var cardDesign = design
+        cardDesign.layoutID = PosterLayout.card.rawValue
+        let poster = WifiPosterView(ssid: ssid, password: password,
+                                    design: cardDesign, qrImage: qr)
+        // 렌더러는 화면의 환경을 물려받지 않는다 — 아랍어 안내판도 오른쪽에서 왼쪽으로 그리게 넘겨 준다
+        let renderer = ImageRenderer(content: poster
+            .environment(\.layoutDirection, layoutDirection)
+            .environment(\.locale, locale))
+        renderer.scale = 3
+        posterImage = renderer.uiImage
     }
 }
 
