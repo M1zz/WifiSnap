@@ -3,6 +3,183 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.49.1
+
+### 앱스토어 (한국어, ko)
+
+새 색과 새 아이콘으로 단장했어요
+위젯도 새 모습으로 바뀌었어요
+새 홈 화면을 먼저 써 볼 수 있어요
+설정에서 스위치로 켤 수 있어요
+
+### App Store (영어, en)
+
+A fresh look with new colors and a new icon
+Widgets match the new look
+Try the new home screen early
+Turn it on in Settings
+
+### App Store (영어(영국), en-GB)
+
+A fresh look with new colours and a new icon
+Widgets match the new look
+Try the new home screen early
+Turn it on in Settings
+
+### 앱스토어 (중국어 간체, zh-Hans)
+
+全新配色和图标
+小组件也换上了新外观
+可以抢先体验新的主屏幕
+在设置中打开开关即可
+
+### 앱스토어 (중국어 번체, zh-Hant)
+
+全新配色與圖像
+小工具也換上新外觀
+可以搶先體驗新的主畫面
+在設定中打開開關即可
+
+### 앱스토어 (일본어, ja)
+
+新しい色とアイコンになりました
+ウィジェットも新しいデザインに
+新しいホーム画面をひと足先に試せます
+設定でスイッチをオンにしてください
+
+### 앱스토어 (러시아어, ru)
+
+Новые цвета и новая иконка
+Виджеты тоже обновились
+Новый главный экран можно попробовать заранее
+Включите его в настройках
+
+### 앱스토어 (스페인어, es)
+
+Nuevos colores y nuevo icono
+Los widgets también estrenan diseño
+Prueba antes la nueva pantalla de inicio
+Actívala en Ajustes
+
+### 앱스토어 (독일어, de)
+
+Neue Farben und ein neues Icon
+Auch die Widgets im neuen Look
+Teste den neuen Startbildschirm vorab
+Aktiviere ihn in den Einstellungen
+
+### 앱스토어 (프랑스어, fr)
+
+Nouvelles couleurs et nouvelle icône
+Les widgets adoptent aussi le nouveau style
+Essayez le nouvel écran d'accueil en avance
+Activez-le dans les Réglages
+
+### 앱스토어 (이탈리아어, it)
+
+Nuovi colori e nuova icona
+Anche i widget hanno un nuovo look
+Prova in anteprima la nuova schermata iniziale
+Attivala nelle Impostazioni
+
+### 앱스토어 (포르투갈어(브라질), pt-BR)
+
+Novas cores e novo ícone
+Os widgets também ganharam novo visual
+Experimente antes a nova tela inicial
+Ative nos Ajustes
+
+### 앱스토어 (태국어, th)
+
+สีใหม่และไอคอนใหม่
+วิดเจ็ตก็เปลี่ยนโฉมใหม่ด้วย
+ลองใช้หน้าหลักแบบใหม่ได้ก่อนใคร
+เปิดใช้ได้ในการตั้งค่า
+
+### 앱스토어 (베트남어, vi)
+
+Màu sắc mới và biểu tượng mới
+Tiện ích cũng có diện mạo mới
+Dùng thử sớm màn hình chính mới
+Bật trong phần Cài đặt
+
+### 앱스토어 (체코어, cs)
+
+Nové barvy a nová ikona
+Widgety mají také nový vzhled
+Vyzkoušejte předem novou domovskou obrazovku
+Zapnete ji v Nastavení
+
+### 앱스토어 (덴마크어, da)
+
+Nye farver og nyt ikon
+Widgets har også fået nyt udseende
+Prøv den nye startskærm før alle andre
+Slå den til i Indstillinger
+
+### 앱스토어 (그리스어, el)
+
+Νέα χρώματα και νέο εικονίδιο
+Νέα εμφάνιση και στα widget
+Δοκιμάστε πρώτοι τη νέα αρχική οθόνη
+Ενεργοποιήστε τη στις Ρυθμίσεις
+
+### 앱스토어 (핀란드어, fi)
+
+Uudet värit ja uusi kuvake
+Myös widgetit saivat uuden ilmeen
+Kokeile uutta aloitusnäkymää etukäteen
+Ota se käyttöön Asetuksissa
+
+### 앱스토어 (인도네시아어, id)
+
+Warna baru dan ikon baru
+Widget juga tampil dengan gaya baru
+Coba layar utama baru lebih awal
+Aktifkan di Pengaturan
+
+### 앱스토어 (노르웨이어, nb)
+
+Nye farger og nytt ikon
+Widgetene har også fått nytt utseende
+Prøv den nye startskjermen tidlig
+Slå den på i Innstillinger
+
+### 앱스토어 (네덜란드어, nl)
+
+Nieuwe kleuren en een nieuw icoon
+Ook de widgets hebben een nieuwe look
+Probeer het nieuwe beginscherm alvast uit
+Zet het aan in Instellingen
+
+### 앱스토어 (폴란드어, pl)
+
+Nowe kolory i nowa ikona
+Widżety też mają nowy wygląd
+Wypróbuj wcześniej nowy ekran główny
+Włącz go w Ustawieniach
+
+### 앱스토어 (스웨덴어, sv)
+
+Nya färger och ny ikon
+Även widgetarna har fått nytt utseende
+Testa den nya startskärmen i förväg
+Slå på den i Inställningar
+
+### 앱스토어 (튀르키예어, tr)
+
+Yeni renkler ve yeni simge
+Araç takımları da yeni görünümde
+Yeni ana ekranı erkenden deneyin
+Ayarlar'dan açabilirsiniz
+
+### 앱스토어 (아랍어, ar)
+
+ألوان جديدة وأيقونة جديدة
+الأدوات أيضًا بمظهر جديد
+جرّب الشاشة الرئيسية الجديدة مبكرًا
+فعّلها من الإعدادات
+
 ## 2026.48.1
 
 ### 앱스토어 (한국어, ko)
