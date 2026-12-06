@@ -1,4 +1,5 @@
 import SwiftUI
+import ImageIO
 import UIKit
 import PhotosUI
 
@@ -271,10 +272,23 @@ struct WifiPosterSheet: View {
     }
 
     /// 선택한 사진을 로고 이미지로 로드
+    ///
+    /// 로고는 안내판에 많아야 72pt(A4 내보내기 6배 = 432px)로 찍힌다. 원본(수천만 화소)을 그대로 두면
+    /// 화면에서 풀 때 메인이 멈추고 메모리를 수백 MB 쓴다 — 메인 밖에서 512px 로 줄여 둔다.
     private func loadLogo(from item: PhotosPickerItem?) async {
         guard let item,
-              let data = try? await item.loadTransferable(type: Data.self),
-              let image = UIImage(data: data) else { return }
+              let data = try? await item.loadTransferable(type: Data.self) else { return }
+        let image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+            guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+                  let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                    kCGImageSourceCreateThumbnailFromImageAlways: true,
+                    kCGImageSourceCreateThumbnailWithTransform: true,
+                    kCGImageSourceShouldCacheImmediately: true,
+                    kCGImageSourceThumbnailMaxPixelSize: 512,
+                  ] as CFDictionary) else { return nil }
+            return UIImage(cgImage: cgImage)
+        }.value
+        guard let image else { return }
         logoImage = image
     }
 
