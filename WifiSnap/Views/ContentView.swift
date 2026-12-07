@@ -303,6 +303,11 @@ struct ContentView: View {
             activeSheet = .paywall(.widget)
             return
         }
+        // 제어 센터 · 잠금 화면의 '안내문 촬영' 단추 (→ WifiSnapWidget 의 WifiCameraControl). 단축어와 같은 길 · 같은 Pro 선.
+        if url.scheme == "wifisnap", url.host == "scan" {
+            handleRoute(.scanWifiPhoto)
+            return
+        }
         guard url.scheme == "wifisnap", url.host == "qr" else { return }
 
         let requestedID = URLComponents(url: url, resolvingAgainstBaseURL: false)?

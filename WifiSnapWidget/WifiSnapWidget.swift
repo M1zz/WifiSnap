@@ -272,9 +272,38 @@ struct WifiQRWidget: Widget {
     }
 }
 
+// MARK: - 제어 센터 · 잠금 화면 단추
+
+/// 한 번 누르면 마이파이가 안내문 카메라로 열린다. 앱의 단축어 길과 같아서 Pro 가 아니면 앱이 페이월을 보인다.
+@available(iOS 18.0, *)
+struct OpenWifiCameraIntent: AppIntent {
+    static var title: LocalizedStringResource = "와이파이 안내문 촬영"
+    static var isDiscoverable: Bool { false }
+
+    func perform() async throws -> some IntentResult & OpensIntent {
+        .result(opensIntent: OpenURLIntent(URL(string: "wifisnap://scan")!))
+    }
+}
+
+@available(iOS 18.0, *)
+struct WifiCameraControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.leeo.wifisnap.ScanSign") {
+            ControlWidgetButton(action: OpenWifiCameraIntent()) {
+                Label("안내문 촬영", systemImage: "camera.viewfinder")
+            }
+        }
+        .displayName("안내문 촬영")
+        .description("카메라를 열어 와이파이 안내문을 찍습니다.")
+    }
+}
+
 @main
 struct WifiSnapWidgetBundle: WidgetBundle {
     var body: some Widget {
         WifiQRWidget()
+        if #available(iOS 18.0, *) {
+            WifiCameraControl()
+        }
     }
 }
