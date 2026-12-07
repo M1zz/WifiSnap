@@ -398,13 +398,9 @@ struct ContentView: View {
         }
     }
 
-    /// 맨 위 한 줄 — 앱 이름과 설정 버튼
+    /// 맨 위 한 줄 — 설정 버튼 (앱 이름은 적지 않는다)
     private var header: some View {
         HStack {
-            Text("마이파이")
-                .font(.title.weight(.bold))
-                .foregroundStyle(Color.ink)
-                .accessibilityAddTraits(.isHeader)
             Spacer()
             Button {
                 activeSheet = .settings
