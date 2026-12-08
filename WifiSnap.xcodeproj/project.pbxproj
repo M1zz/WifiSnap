@@ -32,6 +32,7 @@
 		4B937F4FAF6850881D76A40A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C92FFFE2DCC7EBB3226E7F92 /* Assets.xcassets */; };
 		5322901EB8706FA3B819B135 /* WifiSnapFlags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779EAD7DCC0561EB24D0958 /* WifiSnapFlags.swift */; };
 		53C0B473635940E6315EE88D /* CredentialPuzzleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C61243AEDD3DDF44908D092 /* CredentialPuzzleView.swift */; platformFilters = (ios, ); };
+		56D516E80229F430DD8F67BA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A97FDE9D48A0F92CE36B5F3 /* PrivacyInfo.xcprivacy */; };
 		5D503CA55E9AEA8924C3476E /* WifiQRPayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B71A2C20B374F9DF121D030 /* WifiQRPayloadTests.swift */; };
 		5E8311BEAAB318504963A08A /* WifiListParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E5DE2DEA472DD1FB2E50F1 /* WifiListParser.swift */; platformFilters = (ios, ); };
 		5EFC22B033022EDAADD29192 /* WifiPosterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A96F079A72393610C5AA19 /* WifiPosterView.swift */; };
@@ -77,6 +78,7 @@
 		E34E6F5FD8793509E5CEF604 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887938A1146B70D6FEC6B257 /* ScreenshotMode.swift */; };
 		E5C5E087807A2D5A7EC8AE35 /* WifiListImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07956BF286428D17B641827E /* WifiListImportSheet.swift */; platformFilters = (ios, ); };
 		E707A21DCA4B0BA34DE45E3E /* MacPosterPrinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755575CE1C017DDDAC17B99F /* MacPosterPrinter.swift */; platformFilters = (macos, ); };
+		E760D664CEED3DA0E76D3343 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1F03A14114EE2B9473BFE5ED /* PrivacyInfo.xcprivacy */; };
 		EF905C3B074A0649E423A878 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 786B020EA14A70200DBF8B17 /* ContentView.swift */; platformFilters = (ios, ); };
 		F60F0D4098F3E1B752F6FDCD /* CurrentNetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A030840261208945F64C8855 /* CurrentNetworkService.swift */; platformFilters = (ios, ); };
 		F6D581CE4B712E22CE03BF9F /* WifiSnapWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E88946C99C33FA9A51702624 /* WifiSnapWidget.appex */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -114,6 +116,7 @@
 		0FA4B737FD388FE982E42F33 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115D13F3B1150B3C12CB9B6B /* PasswordField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordField.swift; sourceTree = "<group>"; };
 		132B88B58A6A5FD0CD8B9DA4 /* WifiQRPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiQRPayload.swift; sourceTree = "<group>"; };
+		1F03A14114EE2B9473BFE5ED /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		203683BB7B8241D518E47E44 /* SelectWifiIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectWifiIntent.swift; sourceTree = "<group>"; };
 		2779EAD7DCC0561EB24D0958 /* WifiSnapFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapFlags.swift; sourceTree = "<group>"; };
 		290AF647E0AFA134C217C115 /* WifiCredentialParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiCredentialParser.swift; sourceTree = "<group>"; };
@@ -130,6 +133,7 @@
 		495D1CA0E6D09DCA4E677F87 /* WifiSnapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapApp.swift; sourceTree = "<group>"; };
 		4AEE5630304711D20F84BB83 /* SharedDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDefaults.swift; sourceTree = "<group>"; };
 		51F9348D661C4F63234D03DE /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		5A97FDE9D48A0F92CE36B5F3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5FFC849312001FAA6D34337C /* WifiCredentialParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiCredentialParserTests.swift; sourceTree = "<group>"; };
 		6032FD5DE1A701813EF03248 /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeGenerator.swift; sourceTree = "<group>"; };
 		631BAEE8EC1B0BBB605BF3BF /* QRBrightness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRBrightness.swift; sourceTree = "<group>"; };
@@ -273,6 +277,7 @@
 				EB2875E1D2B8F22FFAAF9FE6 /* Localizable.xcstrings */,
 				203683BB7B8241D518E47E44 /* SelectWifiIntent.swift */,
 				933BBB3F3BCBE744A957F440 /* WifiSnapWidget.swift */,
+				1F03A14114EE2B9473BFE5ED /* PrivacyInfo.xcprivacy */,
 			);
 			path = WifiSnapWidget;
 			sourceTree = "<group>";
@@ -298,6 +303,7 @@
 				D2DB865C101BBD0A7FC46324 /* Store */,
 				EF4926268D1AC2BA9577AB35 /* Tips */,
 				61C2AB8FB6E4E08F9016D258 /* Views */,
+				5A97FDE9D48A0F92CE36B5F3 /* PrivacyInfo.xcprivacy */,
 			);
 			path = WifiSnap;
 			sourceTree = "<group>";
@@ -378,8 +384,6 @@
 			dependencies = (
 			);
 			name = WifiSnapTests;
-			packageProductDependencies = (
-			);
 			productName = WifiSnapTests;
 			productReference = CC6EB257DED6501FF8F4840D /* WifiSnapTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -396,8 +400,6 @@
 			dependencies = (
 			);
 			name = WifiSnapWidget;
-			packageProductDependencies = (
-			);
 			productName = WifiSnapWidget;
 			productReference = E88946C99C33FA9A51702624 /* WifiSnapWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -483,6 +485,7 @@
 				E5CB7C14525D5C608C96CAA3 /* XCRemoteSwiftPackageReference "LeeoKit" */,
 			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = C2358F32D813FD5426172309 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -501,6 +504,7 @@
 				99F4963A1152D7D8D4AEBDE6 /* InfoPlist.xcstrings in Resources */,
 				3FEE61DEF4E6121AD5832FC4 /* Localizable.xcstrings in Resources */,
 				D7FD7CCA70C42BABE91E4837 /* Palette.xcassets in Resources */,
+				E760D664CEED3DA0E76D3343 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -513,6 +517,7 @@
 				021A0075DAE3D21FE3F1B1DF /* InfoPlist.xcstrings in Resources */,
 				E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */,
 				278D56094F45B8CBCE0E793F /* Palette.xcassets in Resources */,
+				56D516E80229F430DD8F67BA /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
