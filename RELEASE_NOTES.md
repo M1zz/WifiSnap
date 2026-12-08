@@ -3,6 +3,183 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.50.1
+
+### 앱스토어 (한국어, ko)
+
+Siri로 와이파이 비밀번호를 바로 복사해요
+Siri에게 QR 이미지를 만들어 달라고 해요
+제어 센터에서 안내문 촬영을 바로 열어요
+큰 로고 사진을 넣어도 버벅이지 않아요
+
+### App Store (English, en)
+
+Ask Siri to copy your Wi-Fi password
+Ask Siri to make a Wi-Fi QR image
+Scan a Wi-Fi sign from Control Center
+Big logo photos no longer slow you down
+
+### App Store (en-GB)
+
+Ask Siri to copy your Wi-Fi password
+Ask Siri to make a Wi-Fi QR image
+Scan a Wi-Fi sign from Control Centre
+Big logo photos no longer slow you down
+
+### App Store (Chinese Simplified, zh-Hans)
+
+让 Siri 帮你拷贝 Wi-Fi 密码
+让 Siri 生成 Wi-Fi 二维码图片
+在控制中心直接拍摄 Wi-Fi 提示牌
+添加大尺寸标志照片也不再卡顿
+
+### App Store (Chinese Traditional, zh-Hant)
+
+請 Siri 幫你拷貝 Wi-Fi 密碼
+請 Siri 製作 Wi-Fi QR 碼圖片
+從控制中心直接拍攝 Wi-Fi 告示牌
+加入大尺寸標誌照片也不再卡頓
+
+### App Store (Japanese, ja)
+
+SiriでWi-Fiパスワードをコピーできます
+SiriにWi-FiのQR画像を作ってもらえます
+コントロールセンターから案内を撮影できます
+大きなロゴ写真でも動作が重くなりません
+
+### App Store (Russian, ru)
+
+Siri скопирует пароль от Wi-Fi
+Siri создаст QR-код для Wi-Fi
+Снимайте табличку из Пункта управления
+Большие фото логотипа больше не тормозят
+
+### App Store (Spanish, es)
+
+Pide a Siri que copie tu clave de Wi-Fi
+Pide a Siri una imagen QR de tu Wi-Fi
+Foto de carteles en Centro de control
+Los logos grandes ya no ralentizan
+
+### App Store (German, de)
+
+Siri kopiert dein WLAN-Passwort
+Siri erstellt ein QR-Bild für dein WLAN
+Aushang im Kontrollzentrum fotografieren
+Große Logofotos bremsen nicht mehr
+
+### App Store (French, fr)
+
+Siri copie votre mot de passe Wi-Fi
+Demandez à Siri une image QR du Wi-Fi
+Photographiez une affichette en un geste
+Les grands logos ne ralentissent plus
+
+### App Store (Italian, it)
+
+Siri copia la password del Wi-Fi
+Chiedi a Siri un’immagine QR del Wi-Fi
+Foto ai cartelli dal Centro di Controllo
+I loghi grandi non rallentano più l’app
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Peça à Siri para copiar a senha do Wi-Fi
+Peça à Siri uma imagem QR do Wi-Fi
+Fotografe placas na Central de Controle
+Fotos grandes de logo não travam mais
+
+### App Store (Thai, th)
+
+ให้ Siri คัดลอกรหัสผ่าน Wi-Fi ให้
+ให้ Siri สร้างรูป QR ของ Wi-Fi
+ถ่ายป้าย Wi-Fi ได้จากศูนย์ควบคุม
+ใส่รูปโลโก้ขนาดใหญ่ก็ไม่หน่วงแล้ว
+
+### App Store (Vietnamese, vi)
+
+Nhờ Siri sao chép mật khẩu Wi-Fi
+Nhờ Siri tạo ảnh mã QR cho Wi-Fi
+Chụp bảng Wi-Fi từ Trung tâm điều khiển
+Ảnh logo lớn không còn làm chậm ứng dụng
+
+### App Store (Czech, cs)
+
+Siri zkopíruje heslo k Wi-Fi
+Siri vytvoří QR obrázek vaší Wi-Fi
+Vyfoťte tabulku z Ovládacího centra
+Velké fotky loga už aplikaci nezpomalí
+
+### App Store (Danish, da)
+
+Bed Siri om at kopiere Wi-Fi-koden
+Bed Siri om et QR-billede til Wi-Fi
+Fotografér opslag fra Kontrolcenter
+Store logofotos gør ikke appen langsom
+
+### App Store (Greek, el)
+
+Ζητήστε από το Siri τον κωδικό Wi-Fi
+Ζητήστε από το Siri εικόνα QR για Wi-Fi
+Φωτογράφιση πινακίδας από Κέντρο ελέγχου
+Τα μεγάλα λογότυπα δεν καθυστερούν πια
+
+### App Store (Finnish, fi)
+
+Pyydä Siriä kopioimaan Wi-Fi-salasana
+Pyydä Siriltä Wi-Fin QR-kuva
+Kuvaa kyltti suoraan Ohjauskeskuksesta
+Isot logokuvat eivät enää hidasta appia
+
+### App Store (Indonesian, id)
+
+Minta Siri menyalin kata sandi Wi-Fi
+Minta Siri membuat gambar QR Wi-Fi
+Foto papan Wi-Fi dari Pusat Kontrol
+Foto logo besar tidak lagi bikin lambat
+
+### App Store (Norwegian, nb)
+
+Be Siri kopiere Wi-Fi-passordet
+Be Siri lage et QR-bilde for Wi-Fi
+Fotografer oppslag fra Kontrollsenter
+Store logobilder gjør ikke appen treg
+
+### App Store (Dutch, nl)
+
+Vraag Siri je wifiwachtwoord te kopiëren
+Vraag Siri om een QR-code van je wifi
+Bordje fotograferen via Bedieningspaneel
+Grote logo’s vertragen de app niet meer
+
+### App Store (Polish, pl)
+
+Poproś Siri o skopiowanie hasła Wi-Fi
+Poproś Siri o obraz QR do Wi-Fi
+Zdjęcie tabliczki z Centrum sterowania
+Duże logo nie spowalnia już aplikacji
+
+### App Store (Swedish, sv)
+
+Be Siri kopiera wifi-lösenordet
+Be Siri skapa en QR-bild för ditt wifi
+Fotografera en skylt från Kontrollcenter
+Stora logobilder gör inte appen seg
+
+### App Store (Turkish, tr)
+
+Siri Wi-Fi parolanızı kopyalasın
+Siri’den Wi-Fi için QR görseli isteyin
+Denetim Merkezi’nden tabela çekin
+Büyük logo fotoğrafları artık takılmıyor
+
+### App Store (Arabic, ar)
+
+اطلب من Siri نسخ كلمة سر الواي فاي
+اطلب من Siri إنشاء صورة QR للواي فاي
+صوّر لوحة الواي فاي من مركز التحكم
+صور الشعار الكبيرة لم تعد تبطئ التطبيق
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어, ko)
