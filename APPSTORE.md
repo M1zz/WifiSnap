@@ -1555,3 +1555,7 @@ com.leeo.wifisnap.pro.graduate (switch an active subscription to lifetime):
 4. Close the paywall and open Settings. Below "Manage subscription" a new row "Switch to Lifetime" appears. Tap it to see com.leeo.wifisnap.pro.graduate.
 
 If the Sandbox account already owns any Pro product, the Pro card no longer offers purchases and step 2 cannot be reached, so please start from an account with no purchases.
+
+## 연령 등급
+
+해당 없음
