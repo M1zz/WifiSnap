@@ -23,6 +23,9 @@ struct SavedNetwork: Identifiable, Codable, Equatable {
     /// 빈 비밀번호는 원래 '비밀번호 없이 쓰는 곳'을 뜻했다. 그런데 "여기 와이파이 된다"만 지도에 남기려는
     /// 사람은 비밀번호가 있는 곳도 비운 채 저장한다 — 그걸 개방형 QR로 내주면 찍은 사람이 연결에 실패한다.
     var passwordUnknown: Bool?
+    /// 사용자가 이 와이파이의 위치를 직접 지웠는지. 기존 저장분은 nil(=아님)로 호환됨.
+    /// 지운 위치를 연결할 때마다 저절로 다시 채우면 지우기가 헛일이 된다 — 직접 다시 남길 때만 풀린다.
+    var locationCleared: Bool?
 
     /// 비밀번호를 아는가 · 없는 곳인가 · 모르는가. 지도 핀 색과 QR을 내줄지를 여기서 가른다.
     enum PasswordState: Equatable {
@@ -101,7 +104,9 @@ final class NetworkStore: ObservableObject {
             // 이미 값이 있으면 사용자가 토글로 정한 것일 수 있으므로 건드리지 않는다.
             if networks[idx].isHotspot == nil { networks[idx].isHotspot = hotspot }
             // 핫스팟에는 위치를 남기지 않는다 — 나를 따라 움직이니 앵커가 곧 거짓이 된다
-            if let latitude, let longitude, networks[idx].isHotspot != true {
+            // 사용자가 지운 위치도 저절로 되살리지 않는다
+            if let latitude, let longitude, networks[idx].isHotspot != true,
+               networks[idx].locationCleared != true {
                 networks[idx].latitude = latitude
                 networks[idx].longitude = longitude
             }
@@ -146,8 +151,18 @@ final class NetworkStore: ObservableObject {
               networks[idx].isHotspot != true else { return false }
         networks[idx].latitude = location.coordinate.latitude
         networks[idx].longitude = location.coordinate.longitude
+        networks[idx].locationCleared = nil
         persist()
         return true
+    }
+
+    /// 사용자가 이 와이파이를 지도에서 뺀다. 다시 연결해도 저절로 돌아오지 않는다.
+    func clearLocation(id: UUID) {
+        guard let idx = networks.firstIndex(where: { $0.id == id }) else { return }
+        networks[idx].latitude = nil
+        networks[idx].longitude = nil
+        networks[idx].locationCleared = true
+        persist()
     }
 
     /// 이 와이파이에 위치가 아직 없으면 지금 위치를 앵커로 남긴다.
@@ -163,6 +178,8 @@ final class NetworkStore: ObservableObject {
               let idx = index(of: ssid),
               // 핫스팟은 나를 따라 움직인다 — 지금 위치를 앵커로 박으면 다음 자리에서 곧 거짓이 된다
               networks[idx].isHotspot != true,
+              // 사용자가 직접 지운 위치는 다시 채우지 않는다
+              networks[idx].locationCleared != true,
               networks[idx].latitude == nil || networks[idx].longitude == nil else { return }
         networks[idx].latitude = location.coordinate.latitude
         networks[idx].longitude = location.coordinate.longitude

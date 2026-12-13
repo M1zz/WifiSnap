@@ -26,5 +26,6 @@ final class SavedNetworkTests: XCTestCase {
         let json = #"[{"id":"7B0E5C3A-1D2F-4A6B-9C8D-0E1F2A3B4C5D","ssid":"Old","password":"","savedAt":0}]"#
         let decoded = try JSONDecoder().decode([SavedNetwork].self, from: Data(json.utf8))
         XCTAssertEqual(decoded.first?.passwordState, .open)
+        XCTAssertNil(decoded.first?.locationCleared)
     }
 }

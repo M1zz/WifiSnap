@@ -14,6 +14,8 @@ struct NetworkDetailSheet: View {
     var onSetPasswordUnknown: (Bool) -> Void
     /// '지금 여기를 위치로 남기기'. 위치를 알 수 없어 남기지 못했으면 false.
     var onPinHere: () -> Bool
+    /// 지도에서 빼기 (위치 지우기)
+    var onClearPin: () -> Void
     /// 비밀번호를 알게 돼 넣으려 할 때 — 이름을 채운 입력 카드를 연다
     var onEnterPassword: () -> Void
     /// 아이폰 듀오를 폈을 때 결과 쪽 판에 늘 서 있는가. 그때는 닫을 것이 없다.
@@ -45,6 +47,7 @@ struct NetworkDetailSheet: View {
          onSetHotspot: @escaping (Bool) -> Void,
          onSetPasswordUnknown: @escaping (Bool) -> Void,
          onPinHere: @escaping () -> Bool,
+         onClearPin: @escaping () -> Void,
          onEnterPassword: @escaping () -> Void,
          onConnect: @escaping () -> Void) {
         self.network = network
@@ -54,6 +57,7 @@ struct NetworkDetailSheet: View {
         self.onSetHotspot = onSetHotspot
         self.onSetPasswordUnknown = onSetPasswordUnknown
         self.onPinHere = onPinHere
+        self.onClearPin = onClearPin
         self.onEnterPassword = onEnterPassword
         self.onConnect = onConnect
         _isHotspot = State(initialValue: network.isHotspot == true)
@@ -279,6 +283,22 @@ struct NetworkDetailSheet: View {
                     }
                     .buttonStyle(.chipCompact)
                     .fixedSize()
+                    if hasLocation {
+                        Button {
+                            onClearPin()
+                            withAnimation {
+                                hasLocation = false
+                                pinFailed = false
+                            }
+                        } label: {
+                            Image(systemName: "trash")
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Color.subInk)
+                        .accessibilityLabel(String(localized: "위치 지우기"))
+                    }
                 }
                 if pinFailed {
                     Text("지금 위치를 알 수 없어요. 설정에서 위치 접근을 허용했는지 확인해 주세요.")

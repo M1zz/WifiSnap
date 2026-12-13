@@ -349,6 +349,7 @@ struct ContentView: View {
                                    onSetHotspot: { store.setHotspot(id: network.id, $0) },
                                    onSetPasswordUnknown: { store.setPasswordUnknown(id: network.id, $0) },
                                    onPinHere: { pinHere(network) },
+                                   onClearPin: { store.clearLocation(id: network.id) },
                                onEnterPassword: { startManualEntry(ssid: network.ssid) }) {
                     credentials = WifiCredentials(ssid: network.ssid, password: network.password)
                     connect()
@@ -587,6 +588,7 @@ struct ContentView: View {
                                onSetHotspot: { store.setHotspot(id: network.id, $0) },
                                onSetPasswordUnknown: { store.setPasswordUnknown(id: network.id, $0) },
                                onPinHere: { pinHere(network) },
+                               onClearPin: { store.clearLocation(id: network.id) },
                                onEnterPassword: { startManualEntry(ssid: network.ssid) }) {
                 credentials = WifiCredentials(ssid: network.ssid, password: network.password)
                 connect()
