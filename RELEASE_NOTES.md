@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.50.3
+
+### 앱스토어 (한국어)
+
+아이폰 지도에 비밀번호를 몰라도 남길 수 있어요
+지도 핀 색으로 비밀번호 유무를 알 수 있어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en, en)
+
+On iPhone, map Wi-Fi without a password
+Pin colors show if a password is needed
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+On iPhone, map Wi-Fi without a password
+Pin colours show if a password is needed
+Smoother and more reliable overall
+
+### App Store (zh-Hans, zh-Hans)
+
+在 iPhone 上，不知道密码也能标记到地图
+地图标记用颜色区分有无密码
+整体更稳定、更流畅
+
+### App Store (zh-Hant, zh-Hant)
+
+在 iPhone 上，不知道密碼也能標記到地圖
+地圖標記以顏色區分有無密碼
+整體更穩定、更流暢
+
+### App Store (ja, ja)
+
+iPhoneでパスワード不明でもマップに登録できます
+ピンの色でパスワードの有無がわかります
+全体の安定性と動きを改善しました
+
+### App Store (Russian, ru)
+
+На iPhone: Wi-Fi на карте и без пароля
+Цвет метки показывает, нужен ли пароль
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish, es)
+
+iPhone: Wi-Fi en el mapa sin contraseña
+El color del pin indica si tiene clave
+Más estable y fluida en general
+
+### App Store (German, de)
+
+iPhone: WLAN ohne Passwort auf die Karte
+Die Pin-Farbe zeigt den Passwortstatus
+Insgesamt stabiler und flüssiger
+
+### App Store (French, fr)
+
+iPhone : un Wi-Fi sur la carte sans code
+Repères colorés selon le mot de passe
+Plus stable et plus fluide
+
+### App Store (Italian, it)
+
+iPhone: Wi-Fi sulla mappa senza password
+Segnaposto a colori secondo la password
+Più stabile e fluida in generale
+
+### App Store (pt-BR, pt-BR)
+
+iPhone: Wi-Fi no mapa mesmo sem a senha
+A cor do marcador mostra se há senha
+Mais estável e fluido no geral
+
+### App Store (Thai, th)
+
+iPhone: ปักหมุด Wi-Fi ได้แม้ไม่รู้รหัส
+สีหมุดบอกว่ามีรหัสผ่านหรือไม่
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+iPhone: ghim Wi-Fi dù chưa biết mật khẩu
+Màu ghim cho biết có mật khẩu hay không
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+iPhone: Wi-Fi na mapě i bez hesla
+Barva špendlíku ukazuje stav hesla
+Celkově stabilnější a plynulejší
+
+### App Store (Danish, da)
+
+iPhone: Wi-Fi på kortet uden kode
+Nålens farve viser, om der er kode
+Generelt mere stabil og smidig
+
+### App Store (Greek, el)
+
+iPhone: Wi-Fi στον χάρτη χωρίς κωδικό
+Χρώμα πινέζας ανάλογα με τον κωδικό
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+iPhone: Wi-Fi kartalle ilman salasanaa
+Merkin väri kertoo, onko salasanaa
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (Indonesian, id)
+
+iPhone: Wi-Fi di peta tanpa kata sandi
+Warna pin menunjukkan ada tidaknya sandi
+Lebih stabil dan lancar
+
+### App Store (Norwegian, nb)
+
+iPhone: Wi-Fi på kartet uten passord
+Fargen på nålen viser om det er passord
+Mer stabil og jevnere i bruk
+
+### App Store (Dutch, nl)
+
+iPhone: wifi op de kaart zonder code
+Kleur van de pin toont of er een code is
+Stabieler en soepeler in gebruik
+
+### App Store (Polish, pl)
+
+iPhone: Wi-Fi na mapie nawet bez hasła
+Kolor pinezki pokazuje, czy jest hasło
+Stabilniejsze i płynniejsze działanie
+
+### App Store (Swedish, sv)
+
+iPhone: Wi-Fi på kartan utan lösenord
+Nålens färg visar om lösenord finns
+Stabilare och smidigare överlag
+
+### App Store (Turkish, tr)
+
+iPhone: şifreyi bilmeden haritaya ekle
+İğne rengi şifre durumunu gösterir
+Daha kararlı ve akıcı çalışma
+
+### App Store (Arabic, ar)
+
+iPhone: أضف الشبكة للخريطة بلا كلمة سر
+لون الدبوس يوضح حالة كلمة السر
+أداء أكثر استقرارًا وسلاسة
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
