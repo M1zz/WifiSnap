@@ -346,7 +346,10 @@ struct ContentView: View {
                                    posterStore: posterStore,
                                    isPane: true,
                                    isConnected: isConnected(network),
-                                   onSetHotspot: { store.setHotspot(id: network.id, $0) }) {
+                                   onSetHotspot: { store.setHotspot(id: network.id, $0) },
+                                   onSetPasswordUnknown: { store.setPasswordUnknown(id: network.id, $0) },
+                                   onPinHere: { pinHere(network) },
+                               onEnterPassword: { startManualEntry(ssid: network.ssid) }) {
                     credentials = WifiCredentials(ssid: network.ssid, password: network.password)
                     connect()
                 }
@@ -581,7 +584,10 @@ struct ContentView: View {
             NetworkDetailSheet(network: network,
                                posterStore: posterStore,
                                isConnected: isConnected(network),
-                               onSetHotspot: { store.setHotspot(id: network.id, $0) }) {
+                               onSetHotspot: { store.setHotspot(id: network.id, $0) },
+                               onSetPasswordUnknown: { store.setPasswordUnknown(id: network.id, $0) },
+                               onPinHere: { pinHere(network) },
+                               onEnterPassword: { startManualEntry(ssid: network.ssid) }) {
                 credentials = WifiCredentials(ssid: network.ssid, password: network.password)
                 connect()
             }
@@ -1287,6 +1293,8 @@ struct ContentView: View {
     /// 스와이프 공유 — 스와이프 액션 안에서는 ShareLink가 제대로 동작하지 않아
     /// QR을 만들어 시스템 공유 시트를 직접 띄운다.
     private func shareQR(_ network: SavedNetwork) {
+        // 비밀번호를 모르는 곳은 내줄 QR이 없다 — 상세를 열어 이유를 보여 준다
+        guard network.canMakeQR else { return showDetail(network) }
         guard let image = QRCodeGenerator.wifiQRImage(ssid: network.ssid,
                                                       password: network.password) else {
             statusMessage = StatusMessage(text: String(localized: "QR을 만들지 못했어요."), isError: true)
@@ -1697,6 +1705,15 @@ struct ContentView: View {
                 isError: true
             )
         }
+    }
+
+    /// 상세 화면의 '지금 여기를 위치로 남기기'. 위치를 모르면(권한 없음 · 아직 못 잡음) false.
+    private func pinHere(_ network: SavedNetwork) -> Bool {
+        guard let here = currentNetwork.currentLocation else {
+            currentNetwork.refresh()
+            return false
+        }
+        return store.setLocation(id: network.id, to: here)
     }
 
     /// 지금 연결된 와이파이가 저장돼 있는데 위치가 비어 있으면 현재 위치를 앵커로 남긴다.

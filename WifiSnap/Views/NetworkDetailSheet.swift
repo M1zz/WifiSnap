@@ -10,6 +10,12 @@ struct NetworkDetailSheet: View {
     var onConnect: () -> Void
     /// 핫스팟 여부를 사용자가 고쳤을 때 (이름만으로 한 짐작이 틀릴 수 있다)
     var onSetHotspot: (Bool) -> Void
+    /// 빈 비밀번호가 '없는 곳'인지 '모르는 곳'인지 사용자가 정했을 때
+    var onSetPasswordUnknown: (Bool) -> Void
+    /// '지금 여기를 위치로 남기기'. 위치를 알 수 없어 남기지 못했으면 false.
+    var onPinHere: () -> Bool
+    /// 비밀번호를 알게 돼 넣으려 할 때 — 이름을 채운 입력 카드를 연다
+    var onEnterPassword: () -> Void
     /// 아이폰 듀오를 폈을 때 결과 쪽 판에 늘 서 있는가. 그때는 닫을 것이 없다.
     var isPane = false
     /// 이 폰이 지금 이 와이파이에 붙어 있는가. 그러면 '이 폰 연결'은 할 일이 아니다.
@@ -25,20 +31,34 @@ struct NetworkDetailSheet: View {
     @State private var revealPassword = false
     @State private var copied = false
     @State private var isHotspot: Bool
+    @State private var passwordUnknown: Bool
+    @State private var hasLocation: Bool
+    @State private var pinFailed = false
+
+    /// 비밀번호를 모르는 채 자리만 표시해 둔 곳인가. 그러면 QR · 안내판 · 연결은 내줄 수 없다.
+    private var isUnknown: Bool { network.password.isEmpty && passwordUnknown }
 
     init(network: SavedNetwork,
          posterStore: PosterDesignStore,
          isPane: Bool = false,
          isConnected: Bool = false,
          onSetHotspot: @escaping (Bool) -> Void,
+         onSetPasswordUnknown: @escaping (Bool) -> Void,
+         onPinHere: @escaping () -> Bool,
+         onEnterPassword: @escaping () -> Void,
          onConnect: @escaping () -> Void) {
         self.network = network
         self.isPane = isPane
         self.isConnected = isConnected
         self.posterStore = posterStore
         self.onSetHotspot = onSetHotspot
+        self.onSetPasswordUnknown = onSetPasswordUnknown
+        self.onPinHere = onPinHere
+        self.onEnterPassword = onEnterPassword
         self.onConnect = onConnect
         _isHotspot = State(initialValue: network.isHotspot == true)
+        _passwordUnknown = State(initialValue: network.passwordUnknown == true)
+        _hasLocation = State(initialValue: network.coordinate != nil)
     }
 
     var body: some View {
@@ -65,6 +85,7 @@ struct NetworkDetailSheet: View {
                         qrArea
                         passwordRow
                         hotspotRow
+                        locationRow
                         secondaryButtons
                     } else {
                         // 지금 짜임 (새 디자인을 켜지 않았을 때): QR 이 먼저, 단추는 모두 아래에 쌓는다.
@@ -79,16 +100,9 @@ struct NetworkDetailSheet: View {
                             .frame(maxWidth: .infinity)
                         passwordRow
                         hotspotRow
+                        locationRow
                         // 내 핫스팟에는 이 폰이 붙을 수 없다 — 누르면 반드시 실패하는 버튼은 아예 두지 않는다
-                        if !isHotspot {
-                            Button {
-                                dismiss()
-                                onConnect()
-                            } label: {
-                                Label("이 폰 연결", systemImage: "wifi")
-                            }
-                            .buttonStyle(.signboard)
-                        }
+                        if !isHotspot { primaryButton }
                         secondaryButtons
                     }
                 }
@@ -129,7 +143,13 @@ struct NetworkDetailSheet: View {
 
     @ViewBuilder
     private var qrArea: some View {
-        if isGenerating {
+        if isUnknown {
+            // 비밀번호를 모르는 곳의 QR은 찍어도 연결되지 않는다 — 그리지 않고 이유를 말한다
+            ContentUnavailableView("비밀번호를 몰라 QR을 만들 수 없어요",
+                                   systemImage: "questionmark.circle",
+                                   description: Text("비밀번호를 알게 되면 넣어 주세요. 그때부터 QR로 나눌 수 있어요."))
+                .frame(minHeight: 220)
+        } else if isGenerating {
             VStack(spacing: 12) {
                 ProgressView().controlSize(.large)
                 Text("QR 만드는 중…")
@@ -162,7 +182,15 @@ struct NetworkDetailSheet: View {
 
     @ViewBuilder
     private var passwordRow: some View {
-        if !network.password.isEmpty {
+        if network.password.isEmpty {
+            // 빈 비밀번호의 두 뜻을 가른다. 지도 핀 색도 이 선택을 따른다.
+            Picker("비밀번호", selection: $passwordUnknown) {
+                Text("비밀번호 없음").tag(false)
+                Text("비밀번호 모름").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: passwordUnknown) { _, value in onSetPasswordUnknown(value) }
+        } else {
             HStack(spacing: 10) {
                 Image(systemName: "key.fill")
                     .font(.footnote)
@@ -231,8 +259,62 @@ struct NetworkDetailSheet: View {
         .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    /// 덜 쓰는 두 길 — 안내판과 QR 그림 보내기
+    /// 이 와이파이의 자리. 연결하지 않아도(비밀번호를 몰라도) 지금 서 있는 곳을 지도에 올릴 수 있다.
+    /// 핫스팟은 나를 따라 움직이니 자리가 없다.
+    @ViewBuilder
+    private var locationRow: some View {
+        if !isHotspot {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    Label(hasLocation ? String(localized: "지도에 표시됨") : String(localized: "지도에 없음"),
+                          systemImage: hasLocation ? "mappin.circle.fill" : "mappin.slash")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: 8)
+                    Button(hasLocation ? String(localized: "여기로 바꾸기") : String(localized: "지금 여기로 남기기")) {
+                        let pinned = onPinHere()
+                        withAnimation {
+                            if pinned { hasLocation = true }
+                            pinFailed = !pinned
+                        }
+                    }
+                    .buttonStyle(.chipCompact)
+                    .fixedSize()
+                }
+                if pinFailed {
+                    Text("지금 위치를 알 수 없어요. 설정에서 위치 접근을 허용했는지 확인해 주세요.")
+                        .font(.caption)
+                        .foregroundStyle(Color.subInk)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+    }
+
+    /// 맨 앞에 서는 단추 — 보통은 이 폰 연결, 비밀번호를 모르는 곳이면 비밀번호 넣기.
+    private var primaryButton: some View {
+        Button {
+            dismiss()
+            if isUnknown { onEnterPassword() } else { onConnect() }
+        } label: {
+            if isUnknown {
+                Label("비밀번호 넣기", systemImage: "key.fill")
+            } else {
+                Label("이 폰 연결", systemImage: "wifi")
+            }
+        }
+        .buttonStyle(.signboard)
+    }
+
+    /// 덜 쓰는 두 길 — 안내판과 QR 그림 보내기. 비밀번호를 모르는 곳에는 내줄 것이 없다.
+    @ViewBuilder
     private var secondaryButtons: some View {
+        if !isUnknown { secondaryButtonStack }
+    }
+
+    private var secondaryButtonStack: some View {
         VStack(spacing: 8) {
             Button {
                 showPoster = true
@@ -256,14 +338,8 @@ struct NetworkDetailSheet: View {
     /// 누르면 반드시 헛도는 단추는 아예 그리지 않는다.
     @ViewBuilder
     private var connectBar: some View {
-        if newDesign && !isHotspot && !isConnected {
-            Button {
-                dismiss()
-                onConnect()
-            } label: {
-                Label("이 폰 연결", systemImage: "wifi")
-            }
-            .buttonStyle(.signboard)
+        if newDesign && !isHotspot && (!isConnected || isUnknown) {
+            primaryButton
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .background(Color.paper)

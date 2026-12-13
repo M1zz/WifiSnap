@@ -51,6 +51,9 @@
 		A1C15DD23C986C6CEA2D197C /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AEE5630304711D20F84BB83 /* SharedDefaults.swift */; };
 		A25D845270D47B3E302FFF71 /* LiveScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3284A6A33396A5EF3C95CD54 /* LiveScanView.swift */; platformFilters = (ios, ); };
 		A361F8EA90D3E244BF695CF3 /* WifiSnapOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DA9084B767D5973D0DB153B /* WifiSnapOnboardingView.swift */; platformFilters = (ios, ); };
+		D1A2B3C4E5F60718293A4B60 /* SavedNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = F227DCF115FF7485AF3EA4AD /* SavedNetwork.swift */; };
+		D1A2B3C4E5F60718293A4B61 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AEE5630304711D20F84BB83 /* SharedDefaults.swift */; };
+		D1A2B3C4E5F60718293A4B5D /* SavedNetworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A2B3C4E5F60718293A4B5C /* SavedNetworkTests.swift */; };
 		A6A644EBF5E56A8A56A53311 /* SSIDMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3165DB8D18DCF7AFB1055E /* SSIDMatcherTests.swift */; };
 		A6BDAF72C9593A777050ADB1 /* PlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36CA14AB175967CCD54C00F /* PlanTests.swift */; };
 		A6F853BD294A9D596AAFF227 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6032FD5DE1A701813EF03248 /* QRCodeGenerator.swift */; };
@@ -145,6 +148,7 @@
 		786B020EA14A70200DBF8B17 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		79EA85AA7A49E29D48865CE1 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		7D3165DB8D18DCF7AFB1055E /* SSIDMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSIDMatcherTests.swift; sourceTree = "<group>"; };
+		D1A2B3C4E5F60718293A4B5C /* SavedNetworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedNetworkTests.swift; sourceTree = "<group>"; };
 		84151426502C4394964CE653 /* MacMenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMenuBarPanel.swift; sourceTree = "<group>"; };
 		85A97D70935FA49669309813 /* WifiSnapRoadmap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapRoadmap.swift; sourceTree = "<group>"; };
 		867582820A0DCF79550CF11B /* MapSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSheet.swift; sourceTree = "<group>"; };
@@ -241,6 +245,7 @@
 				E5B95FEF68EA25F2649DDA27 /* PasswordLookalikesTests.swift */,
 				B36CA14AB175967CCD54C00F /* PlanTests.swift */,
 				7D3165DB8D18DCF7AFB1055E /* SSIDMatcherTests.swift */,
+				D1A2B3C4E5F60718293A4B5C /* SavedNetworkTests.swift */,
 				5FFC849312001FAA6D34337C /* WifiCredentialParserTests.swift */,
 				6B71A2C20B374F9DF121D030 /* WifiQRPayloadTests.swift */,
 			);
@@ -624,6 +629,9 @@
 				A6F853BD294A9D596AAFF227 /* QRCodeGenerator.swift in Sources */,
 				1F431CABF4DFE02A3D6A4C57 /* SSIDMatcher.swift in Sources */,
 				A6A644EBF5E56A8A56A53311 /* SSIDMatcherTests.swift in Sources */,
+				D1A2B3C4E5F60718293A4B5D /* SavedNetworkTests.swift in Sources */,
+				D1A2B3C4E5F60718293A4B61 /* SharedDefaults.swift in Sources */,
+				D1A2B3C4E5F60718293A4B60 /* SavedNetwork.swift in Sources */,
 				2BB1866A9EA8D12B596C7E79 /* WifiCredentialParser.swift in Sources */,
 				3B6EFE959133F84601F588BF /* WifiCredentialParserTests.swift in Sources */,
 				D12A1510825FE14597080C9A /* WifiQRPayload.swift in Sources */,
@@ -943,7 +951,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.72.0;
+				minimumVersion = 3.73.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

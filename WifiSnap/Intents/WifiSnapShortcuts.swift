@@ -215,7 +215,8 @@ struct SavedWifiEntity: AppEntity {
         guard let data = SharedDefaults.store.data(forKey: SharedDefaults.savedNetworksKey),
               let networks = try? JSONDecoder().decode([SavedNetwork].self, from: data)
         else { return [] }
-        return networks.sorted { $0.savedAt > $1.savedAt }
+        // 비밀번호를 모르는 채 자리만 표시해 둔 곳은 뺀다 — 내줄 비밀번호도 QR도 없다
+        return networks.filter(\.canMakeQR).sorted { $0.savedAt > $1.savedAt }
     }
 
     static func all() -> [SavedWifiEntity] { networks().map(SavedWifiEntity.init) }

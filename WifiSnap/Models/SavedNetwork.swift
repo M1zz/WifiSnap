@@ -18,6 +18,25 @@ struct SavedNetwork: Identifiable, Codable, Equatable {
     /// (Bool?인 것은 호환 때문이다 — 합성된 Decodable은 프로퍼티 기본값을 쓰지 않아서
     ///  非옵셔널로 두면 키가 없는 기존 저장분의 디코딩이 통째로 실패한다)
     var isHotspot: Bool?
+    /// 비밀번호를 모르는 채로 자리만 표시해 둔 와이파이인지. 기존 저장분은 nil(=아님)로 호환됨.
+    ///
+    /// 빈 비밀번호는 원래 '비밀번호 없이 쓰는 곳'을 뜻했다. 그런데 "여기 와이파이 된다"만 지도에 남기려는
+    /// 사람은 비밀번호가 있는 곳도 비운 채 저장한다 — 그걸 개방형 QR로 내주면 찍은 사람이 연결에 실패한다.
+    var passwordUnknown: Bool?
+
+    /// 비밀번호를 아는가 · 없는 곳인가 · 모르는가. 지도 핀 색과 QR을 내줄지를 여기서 가른다.
+    enum PasswordState: Equatable {
+        case known, open, unknown
+    }
+
+    /// 비밀번호가 적혀 있으면 표시와 관계없이 '아는 것'이다 — 나중에 알게 돼 채우면 저절로 풀린다.
+    var passwordState: PasswordState {
+        if !password.isEmpty { return .known }
+        return passwordUnknown == true ? .unknown : .open
+    }
+
+    /// 찍으면 연결되는 QR을 만들 수 있는가. 비밀번호를 모르는 곳의 QR은 거짓말이 된다.
+    var canMakeQR: Bool { passwordState != .unknown }
 
     /// 저장된 위치에서 주어진 현재 위치까지의 거리(m). 위치가 없으면 nil.
     func distance(from location: CLLocation) -> CLLocationDistance? {
@@ -108,6 +127,27 @@ final class NetworkStore: ObservableObject {
             networks[idx].longitude = nil
         }
         persist()
+    }
+
+    /// 비밀번호가 없는 곳인지 모르는 곳인지를 사용자가 정한다 (빈 비밀번호로 저장한 것에만 뜻이 있다).
+    func setPasswordUnknown(id: UUID, _ unknown: Bool) {
+        guard let idx = networks.firstIndex(where: { $0.id == id }) else { return }
+        networks[idx].passwordUnknown = unknown
+        persist()
+    }
+
+    /// 사용자가 "지금 여기"를 이 와이파이의 자리로 정한다 — 연결하지 않아도 지도에 올릴 수 있게.
+    /// 자동으로 남기는 앵커와 달리 이미 있는 위치도 덮어쓴다(잘못 찍힌 핀을 바로잡는 길이기도 하다).
+    /// - Returns: 남겼는지. 핫스팟은 나를 따라 움직이므로 남기지 않는다.
+    @discardableResult
+    func setLocation(id: UUID, to location: CLLocation) -> Bool {
+        guard location.horizontalAccuracy >= 0,
+              let idx = networks.firstIndex(where: { $0.id == id }),
+              networks[idx].isHotspot != true else { return false }
+        networks[idx].latitude = location.coordinate.latitude
+        networks[idx].longitude = location.coordinate.longitude
+        persist()
+        return true
     }
 
     /// 이 와이파이에 위치가 아직 없으면 지금 위치를 앵커로 남긴다.
