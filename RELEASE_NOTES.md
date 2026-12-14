@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+저장한 와이파이의 위치를 지울 수 있어요
+지운 위치는 저절로 다시 생기지 않아요
+더 안정적으로 다듬었어요
+
+### App Store (en, en)
+
+Remove the location from a saved Wi-Fi
+A removed location stays removed
+Stability improvements
+
+### App Store (en-GB)
+
+Remove the location from a saved Wi-Fi
+A removed location stays removed
+Stability improvements
+
+### App Store (zh-Hans, zh-Hans)
+
+可以删除已保存 Wi-Fi 的位置
+删除的位置不会自动恢复
+运行更稳定
+
+### App Store (zh-Hant, zh-Hant)
+
+可以刪除已儲存 Wi-Fi 的位置
+刪除的位置不會自動恢復
+運作更穩定
+
+### App Store (ja, ja)
+
+保存したWi-Fiの位置を消せます
+消した位置は勝手に戻りません
+動作がより安定しました
+
+### App Store (Russian, ru)
+
+Можно удалить место у сохранённого Wi-Fi
+Удалённое место не возвращается само
+Приложение работает стабильнее
+
+### App Store (Spanish, es)
+
+Quita la ubicación de un Wi-Fi guardado
+La ubicación quitada no vuelve sola
+Mejoras de estabilidad
+
+### App Store (German, de)
+
+Standort eines gespeicherten WLANs entfernen
+Entfernte Standorte kommen nicht zurück
+Stabilität verbessert
+
+### App Store (French, fr)
+
+Retirez le lieu d'un Wi-Fi enregistré
+Un lieu retiré ne revient pas tout seul
+Améliorations de stabilité
+
+### App Store (Italian, it)
+
+Rimuovi la posizione da un Wi-Fi salvato
+La posizione rimossa non ritorna da sola
+Miglioramenti di stabilità
+
+### App Store (pt-BR, pt-BR)
+
+Remova o local de um Wi-Fi salvo
+O local removido não volta sozinho
+Melhorias de estabilidade
+
+### App Store (Thai, th)
+
+ลบตำแหน่งของ Wi-Fi ที่บันทึกไว้ได้
+ตำแหน่งที่ลบแล้วจะไม่กลับมาเอง
+ทำงานเสถียรขึ้น
+
+### App Store (Vietnamese, vi)
+
+Xóa vị trí của Wi-Fi đã lưu
+Vị trí đã xóa không tự quay lại
+Cải thiện độ ổn định
+
+### App Store (Czech, cs)
+
+U uložené Wi-Fi lze odebrat polohu
+Odebraná poloha se sama nevrátí
+Vylepšená stabilita
+
+### App Store (Danish, da)
+
+Fjern placeringen fra et gemt Wi-Fi
+En fjernet placering kommer ikke igen
+Forbedret stabilitet
+
+### App Store (Greek, el)
+
+Αφαιρέστε την τοποθεσία από αποθηκευμένο Wi-Fi
+Η τοποθεσία που αφαιρέσατε δεν επιστρέφει
+Βελτιώσεις σταθερότητας
+
+### App Store (Finnish, fi)
+
+Poista sijainti tallennetusta Wi-Fistä
+Poistettu sijainti ei palaa itsestään
+Vakautta parannettu
+
+### App Store (Indonesian, id)
+
+Hapus lokasi dari Wi-Fi tersimpan
+Lokasi yang dihapus tidak muncul lagi
+Peningkatan stabilitas
+
+### App Store (Norwegian, nb)
+
+Fjern posisjonen fra et lagret Wi-Fi
+En fjernet posisjon kommer ikke tilbake
+Bedre stabilitet
+
+### App Store (Dutch, nl)
+
+Verwijder de locatie van een bewaarde wifi
+Een verwijderde locatie komt niet terug
+Stabieler gemaakt
+
+### App Store (Polish, pl)
+
+Usuń lokalizację zapisanej sieci Wi-Fi
+Usunięta lokalizacja sama nie wraca
+Poprawki stabilności
+
+### App Store (Swedish, sv)
+
+Ta bort platsen från ett sparat wifi
+En borttagen plats kommer inte tillbaka
+Förbättrad stabilitet
+
+### App Store (Turkish, tr)
+
+Kayıtlı Wi-Fi'nin konumunu silebilirsiniz
+Silinen konum kendiliğinden geri gelmez
+Kararlılık iyileştirmeleri
+
+### App Store (Arabic, ar)
+
+يمكنك حذف موقع شبكة Wi-Fi المحفوظة
+الموقع المحذوف لا يعود تلقائياً
+تحسينات في الثبات
+
 ## 2026.50.3
 
 ### 앱스토어 (한국어)
