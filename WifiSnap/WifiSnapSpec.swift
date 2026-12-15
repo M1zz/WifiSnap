@@ -52,6 +52,18 @@ enum WifiSnapSpec: LeeoAppSpec {
                 proOnly: Set(ProFeature.allCases.map(\.rawValue))
                     .subtracting([ProFeature.unlimitedNetworks.rawValue, ProFeature.unlimitedSigns.rawValue])),
             // 개발자 응원 팁. ⚠️ 기능을 여는 상품이 아니다 — productIDs · entitlementIDs 에 넣지 않는다.
+            // 선물하기 — 칸(Plus · Pro) × 기간(1개월 · 1년) 구독 선물. 보내는 사람이 소모성 선물 상품을 사면
+            // 허브 공개 DB 의 오퍼 코드 묶음에서 한 장을 App Store 사용 링크로 보낸다. 여는 것은 App Store 다(지침 3.1.1).
+            moreGifts: [
+                (ProProduct.giftPlusMonthly, ProProduct.plusMonthly, "Plus", LeeoGiftTerm.month),
+                (ProProduct.giftPlusYearly, ProProduct.plusYearly, "Plus", .year),
+                (ProProduct.giftProMonthly, ProProduct.proMonthly, "Pro", .month),
+                (ProProduct.giftProYearly, ProProduct.proYearly, "Pro", .year),
+            ].map { gift, grants, tier, term in
+                LeeoGiftConfig(productID: gift, grantsProductID: grants,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: tier, term: term)
+            },
             tipJar: LeeoTipJarConfig(productIDs: ProProduct.tips)))
 
     /// 게이트 열쇠말 (무료 한도).
