@@ -29,6 +29,7 @@
 		46DDBA79F2695F532841EB2C /* WifiSnapSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE688CEF6948C86D529BC38 /* WifiSnapSpec.swift */; };
 		4701776BE6F9063DA0C315B1 /* PasswordLookalikes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A68723E55D306F54EFB2D5 /* PasswordLookalikes.swift */; platformFilters = (ios, ); };
 		492A9AA39F1A86E534383583 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD026F980125CDF3004A9E59 /* ImagePicker.swift */; platformFilters = (ios, ); };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		4B937F4FAF6850881D76A40A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C92FFFE2DCC7EBB3226E7F92 /* Assets.xcassets */; };
 		5322901EB8706FA3B819B135 /* WifiSnapFlags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779EAD7DCC0561EB24D0958 /* WifiSnapFlags.swift */; };
 		53C0B473635940E6315EE88D /* CredentialPuzzleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C61243AEDD3DDF44908D092 /* CredentialPuzzleView.swift */; platformFilters = (ios, ); };
@@ -169,6 +170,7 @@
 		B36CA14AB175967CCD54C00F /* PlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTests.swift; sourceTree = "<group>"; };
 		C8A68723E55D306F54EFB2D5 /* PasswordLookalikes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordLookalikes.swift; sourceTree = "<group>"; };
 		C92FFFE2DCC7EBB3226E7F92 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		CC6EB257DED6501FF8F4840D /* WifiSnapTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WifiSnapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF98E1930134324BDE3C926C /* PosterListSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosterListSheet.swift; sourceTree = "<group>"; };
 		E0AF960C8D20A84D5F5925AF /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
@@ -292,6 +294,7 @@
 			children = (
 				79EA85AA7A49E29D48865CE1 /* AppShortcuts.xcstrings */,
 				C92FFFE2DCC7EBB3226E7F92 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */,
 				B1AA0E8EF555D951AB012A72 /* Info.plist */,
 				433376EC557194608583C221 /* InfoPlist.xcstrings */,
 				335D7DD59A232680C72798A2 /* Localizable.xcstrings */,
@@ -519,6 +522,7 @@
 			files = (
 				BA3F749F7B0E61C1AF3973CB /* AppShortcuts.xcstrings in Resources */,
 				4B937F4FAF6850881D76A40A /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				021A0075DAE3D21FE3F1B1DF /* InfoPlist.xcstrings in Resources */,
 				E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */,
 				278D56094F45B8CBCE0E793F /* Palette.xcassets in Resources */,
