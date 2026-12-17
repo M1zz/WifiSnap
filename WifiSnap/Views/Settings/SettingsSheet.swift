@@ -36,75 +36,93 @@ struct SettingsSheet: View {
         }
     }
 
+    /// 요금제를 팔기 시작한 뒤에만(상품을 한 번이라도 불러온 기기) 요금제 줄이 선다. 산 것이 있으면 언제나.
+    private var showsPlan: Bool {
+        purchases.sellsPaid || purchases.tier > .free
+    }
+
+    /// 설정 맨 위 '요금제와 응원'. 내 버전 · 요금제 줄 → 개발자 응원하기 → 선물하기 → 구매 복원.
     private var planSection: some View {
         Section {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(planTitle)
-                    .font(.headline)
-                    .foregroundStyle(Color.ink)
-                Text(planNote)
-                    .font(.body)
-                    .foregroundStyle(Color.subInk)
+            if showsPlan { planRows }
+            // 개발자 응원하기(팁): 판매 중인 팁이 없으면 그리지 않는다
+            LeeoTipJarLink<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar)
+            if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
+                GiftLink(first: first, last: last, gifts: purchases.store.gifts)
             }
-            .padding(.vertical, 2)
-            .accessibilityElement(children: .combine)
-
-            if purchases.tier < .pro {
-                Button {
-                    showPaywall = true
-                } label: {
-                    Label("요금제 보기", systemImage: "sparkles")
-                }
-            }
-            // 구독 중이면 구독 관리 바로 아래에 평생으로 옮겨 가는 길을 늘 둔다.
-            if purchases.subscription != nil {
-                Button {
-                    managingSubscription = true
-                } label: {
-                    Label("구독 관리", systemImage: "creditcard")
-                }
-                Button {
-                    showGraduation = true
-                } label: {
-                    Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
-                }
-            }
-            Button {
-                Task {
-                    restoring = true
-                    restoreMessage = nil
-                    await purchases.restore()
-                    restoreMessage = purchases.tier == .free ? purchases.failureMessage : nil
-                    restoring = false
-                }
-            } label: {
-                HStack {
-                    Label("구매 복원", systemImage: "arrow.clockwise")
-                    if restoring {
-                        Spacer()
-                        ProgressView()
-                    }
-                }
-            }
-            .disabled(restoring)
-            if let message = restoreMessage {
-                Text(message)
-                    .font(.body)
-                    .foregroundStyle(Color.subInk)
-            }
+            if showsPlan { restoreRows }
         } header: {
-            Text("내 버전")
+            Text(LeeoTipText.planSection)
         }
         .listRowBackground(Color.card)
+    }
+
+    @ViewBuilder
+    private var planRows: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(planTitle)
+                .font(.headline)
+                .foregroundStyle(Color.ink)
+            Text(planNote)
+                .font(.body)
+                .foregroundStyle(Color.subInk)
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+
+        if purchases.tier < .pro {
+            Button {
+                showPaywall = true
+            } label: {
+                Label("요금제 보기", systemImage: "sparkles")
+            }
+        }
+        // 구독 중이면 구독 관리 바로 아래에 평생으로 옮겨 가는 길을 늘 둔다.
+        if purchases.subscription != nil {
+            Button {
+                managingSubscription = true
+            } label: {
+                Label("구독 관리", systemImage: "creditcard")
+            }
+            Button {
+                showGraduation = true
+            } label: {
+                Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var restoreRows: some View {
+        Button {
+            Task {
+                restoring = true
+                restoreMessage = nil
+                await purchases.restore()
+                restoreMessage = purchases.tier == .free ? purchases.failureMessage : nil
+                restoring = false
+            }
+        } label: {
+            HStack {
+                Label("구매 복원", systemImage: "arrow.clockwise")
+                if restoring {
+                    Spacer()
+                    ProgressView()
+                }
+            }
+        }
+        .disabled(restoring)
+        if let message = restoreMessage {
+            Text(message)
+                .font(.body)
+                .foregroundStyle(Color.subInk)
+        }
     }
 
     var body: some View {
         NavigationStack {
             List {
-                // 요금제를 팔기 시작한 뒤에만(상품을 한 번이라도 불러온 기기) 선다. 산 것이 있으면 언제나.
-                if purchases.sellsPaid || purchases.tier > .free {
-                    planSection
-                }
+                planSection
 
                 Section {
                     Button {
@@ -123,11 +141,6 @@ struct SettingsSheet: View {
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                     // 친구에게 소개하기 — App Store ID 가 없으면 그리지 않는다
                     LeeoShareAppLink<WifiSnapSpec>()
-                    // 개발자 응원하기(팁) — 판매 중인 팁이 없으면 그리지 않는다
-                    LeeoTipJarLink<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar)
-                    if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
-                        GiftLink(first: first, last: last, gifts: purchases.store.gifts)
-                    }
                 } header: {
                     Text("의견 · 리뷰")
                 }
