@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>마이파이: 찍으면 연결되고 QR로 나누는 와이파이</title>
-  <meta name="description" content="와이파이 안내판을 찍으면 바로 연결되고, 내 와이파이는 QR 한 장으로 나눠요. 손님용 안내판도 만들어 인쇄할 수 있어요. 찍어서 연결하고 QR로 나누는 일은 무료예요.">
+  <title>MyFi: snap a Wi-Fi sign to join, share yours with a QR code</title>
+  <meta name="description" content="Snap a Wi-Fi sign and your iPhone joins. Share your own network with one QR code, and print a guest sign for your café. Connecting and sharing are free.">
   <meta name="theme-color" content="#1E6FD9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d0f" media="(prefers-color-scheme: dark)">
   <meta name="apple-itunes-app" content="app-id=6793472383">
-  <link rel="canonical" href="https://m1zz.github.io/WifiSnap/">
-  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/WifiSnap/">
+  <link rel="canonical" href="https://m1zz.github.io/WifiSnap/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/WifiSnap/ko/">
   <link rel="alternate" hreflang="en" href="https://m1zz.github.io/WifiSnap/en/">
   <link rel="alternate" hreflang="en-GB" href="https://m1zz.github.io/WifiSnap/en-GB/">
   <link rel="alternate" hreflang="zh-Hans" href="https://m1zz.github.io/WifiSnap/zh-Hans/">
@@ -34,12 +34,12 @@
   <link rel="alternate" hreflang="sv" href="https://m1zz.github.io/WifiSnap/sv/">
   <link rel="alternate" hreflang="tr" href="https://m1zz.github.io/WifiSnap/tr/">
   <link rel="alternate" hreflang="ar" href="https://m1zz.github.io/WifiSnap/ar/">
-  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/WifiSnap/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/WifiSnap/en/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="마이파이: 찍으면 연결되고 QR로 나누는 와이파이">
-  <meta property="og:description" content="와이파이 안내판을 찍으면 바로 연결되고, 내 와이파이는 QR 한 장으로 나눠요. 손님용 안내판도 만들어 인쇄할 수 있어요. 찍어서 연결하고 QR로 나누는 일은 무료예요.">
-  <meta property="og:url" content="https://m1zz.github.io/WifiSnap/">
-  <meta property="og:image" content="https://m1zz.github.io/WifiSnap/img/ko/og.jpg">
+  <meta property="og:title" content="MyFi: snap a Wi-Fi sign to join, share yours with a QR code">
+  <meta property="og:description" content="Snap a Wi-Fi sign and your iPhone joins. Share your own network with one QR code, and print a guest sign for your café. Connecting and sharing are free.">
+  <meta property="og:url" content="https://m1zz.github.io/WifiSnap/en/">
+  <meta property="og:image" content="https://m1zz.github.io/WifiSnap/img/en/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -48,7 +48,7 @@
   <style>:root{--accent:#1E6FD9}@media (prefers-color-scheme:dark){:root{--accent:#5AB8F5}}</style>
   <script>document.documentElement.classList.add("js")</script>
   <script>(function () {
-    var P = {"ko": "", "en": "en/", "en-GB": "en-GB/", "zh-Hans": "zh-Hans/", "zh-Hant": "zh-Hant/", "ja": "ja/", "ru": "ru/", "es": "es/", "de": "de/", "fr": "fr/", "it": "it/", "pt-BR": "pt-BR/", "th": "th/", "vi": "vi/", "cs": "cs/", "da": "da/", "el": "el/", "fi": "fi/", "id": "id/", "nb": "nb/", "nl": "nl/", "pl": "pl/", "sv": "sv/", "tr": "tr/", "ar": "ar/"}, here = "ko", want;
+    var P = {"ko": "ko/", "en": "en/", "en-GB": "en-GB/", "zh-Hans": "zh-Hans/", "zh-Hant": "zh-Hant/", "ja": "ja/", "ru": "ru/", "es": "es/", "de": "de/", "fr": "fr/", "it": "it/", "pt-BR": "pt-BR/", "th": "th/", "vi": "vi/", "cs": "cs/", "da": "da/", "el": "el/", "fi": "fi/", "id": "id/", "nb": "nb/", "nl": "nl/", "pl": "pl/", "sv": "sv/", "tr": "tr/", "ar": "ar/"}, here = "en", want;
     try { want = localStorage.getItem("sitegen-lang"); } catch (e) {}
     function match(tag) {
       var t = (tag || "").toLowerCase(), b = t.split("-")[0], ks = Object.keys(P), i;
@@ -68,115 +68,115 @@
   })();</script>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="brand" href=""><img src="icon.png" alt="" width="32" height="32">마이파이</a>
-    <a class="lang-link" href="#languages">언어</a>
+    <a class="brand" href="en/"><img src="icon.png" alt="" width="32" height="32">MyFi</a>
+    <a class="lang-link" href="#languages">Language</a>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="copy">
-        <h1>비밀번호 대신<br>QR 한 장이면 돼요</h1>
-        <p class="lead">친구는 카메라로 비추기만 하면 연결돼요. 카페 벽의 안내판은 사진 한 장 찍으면 이 폰이 연결되고요. 받아 적다 틀리는 일이 사라져요.</p>
-        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6793472383?pt=121139664&ct=web-landing">App Store에서 무료로 받기</a><a class="try" href="#try">내 와이파이 QR을 만들어 보세요 ↓</a></div>
-        <p class="muted small">연결과 QR 공유는 무료예요. iPhone, iOS 17 이상.</p>
+        <h1>Stop spelling out passwords.<br>Show a QR code.</h1>
+        <p class="lead">Friends just point their camera and they're on. Snap the sign on a café wall and this iPhone connects. No more typos from copying it by hand.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6793472383?pt=121139664&ct=web-landing">Get it free on the App Store</a><a class="try" href="#try">Make your Wi-Fi QR code ↓</a></div>
+        <p class="muted small">Connecting and sharing are free. iPhone with iOS 17 or later.</p>
       </div>
-      <div class="phone"><img src="img/ko/02-qr.jpg" alt="비밀번호 대신 QR 한 장이면 돼요" width="600" height="1303" decoding="async"></div>
+      <div class="phone"><img src="img/en/02-qr.jpg" alt="Stop spelling out passwords. Show a QR code." width="600" height="1303" decoding="async"></div>
     </section>
 
 
     <section class="reveal" id="try">
-      <h2>내 와이파이 QR을 만들어 보세요</h2>
-      <p class="muted">이름과 비밀번호를 바꾸면 안내판이 바로 바뀌어요. 휴대폰 카메라로 비추면 진짜로 연결 제안이 떠요.</p>
-      <div id="demo" class="card demo-card" data-text="{&quot;title&quot;: &quot;내 와이파이 QR을 만들어 보세요&quot;, &quot;lead&quot;: &quot;이름과 비밀번호를 바꾸면 안내판이 바로 바뀌어요. 휴대폰 카메라로 비추면 진짜로 연결 제안이 떠요.&quot;, &quot;ssidLabel&quot;: &quot;와이파이 이름&quot;, &quot;pwLabel&quot;: &quot;비밀번호 (없으면 비워 두세요)&quot;, &quot;themeLabel&quot;: &quot;디자인&quot;, &quot;scan&quot;: &quot;휴대폰 기본 카메라로 왼쪽 QR을 비춰 보세요.&quot;, &quot;note&quot;: &quot;입력한 내용은 이 브라우저 안에서만 쓰이고 어디로도 보내지 않아요. 앱에서는 매장 이름과 로고, 영업시간 같은 문구를 더하고 A4 포스터로 인쇄할 수 있어요.&quot;, &quot;heading&quot;: &quot;무료 와이파이&quot;, &quot;subtitle&quot;: &quot;편하게 이용하세요&quot;, &quot;network&quot;: &quot;네트워크&quot;, &quot;password&quot;: &quot;비밀번호&quot;, &quot;footer&quot;: &quot;카메라로 QR을 비추면 자동 연결&quot;, &quot;open&quot;: &quot;없음 (개방)&quot;, &quot;themes&quot;: [&quot;미드나잇&quot;, &quot;선셋&quot;, &quot;민트&quot;, &quot;오션&quot;, &quot;포레스트&quot;, &quot;카페&quot;, &quot;모노&quot;]}"></div>
+      <h2>Make your Wi-Fi QR code</h2>
+      <p class="muted">Change the name or password and the sign updates as you type. Point a phone camera at it and you'll get a real prompt to join.</p>
+      <div id="demo" class="card demo-card" data-text="{&quot;title&quot;: &quot;Make your Wi-Fi QR code&quot;, &quot;lead&quot;: &quot;Change the name or password and the sign updates as you type. Point a phone camera at it and you&#x27;ll get a real prompt to join.&quot;, &quot;ssidLabel&quot;: &quot;Network name&quot;, &quot;pwLabel&quot;: &quot;Password (leave empty for an open network)&quot;, &quot;themeLabel&quot;: &quot;Design&quot;, &quot;scan&quot;: &quot;Point your phone&#x27;s Camera app at the QR code.&quot;, &quot;note&quot;: &quot;What you type stays in this browser and is never sent anywhere. In the app you can add your shop name, logo and opening hours, and print it as an A4 poster.&quot;, &quot;heading&quot;: &quot;Free Wi-Fi&quot;, &quot;subtitle&quot;: &quot;Enjoy your stay&quot;, &quot;network&quot;: &quot;Network&quot;, &quot;password&quot;: &quot;Password&quot;, &quot;footer&quot;: &quot;Point your camera at the QR code to connect&quot;, &quot;open&quot;: &quot;None (open network)&quot;, &quot;themes&quot;: [&quot;Midnight&quot;, &quot;Sunset&quot;, &quot;Mint&quot;, &quot;Ocean&quot;, &quot;Forest&quot;, &quot;Café&quot;, &quot;Mono&quot;]}"></div>
     </section>
 
     <section class="problem reveal">
-      <h2>"비밀번호가 뭐였죠?" 오늘만 몇 번째인가요?</h2>
-      <p>손님에게 비밀번호를 불러 주다 대소문자를 틀리고, 카페 벽의 안내문을 옮겨 적다 0과 O를 헷갈리고, 같은 설명을 또 반복해요. 마이파이는 그 반복을 사진 한 장과 QR 한 장으로 줄여요.</p>
+      <h2>"What was the Wi‑Fi password again?" How many times today?</h2>
+      <p>You read it out and get the capitals wrong. You copy the card on the café wall and mix up 0 and O. Then you explain it all over again. MyFi turns that into one photo and one QR code.</p>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>찍으면 연결돼요</h2>
-        <p>벽에 붙은 와이파이 안내판이나 영수증을 찍거나 앨범에서 고르면, 아이디와 비밀번호를 읽어 바로 이 폰을 연결해요. 안내판에 QR이 함께 있으면 글자보다 QR을 먼저 읽어 정확해요.<br>읽은 글자가 애매하면 사진에서 뽑은 조각을 끌어다 아이디와 비밀번호 칸에 넣으면 돼요.</p>
+        <h2>Snap it, and you're on</h2>
+        <p>Take a photo of the Wi-Fi sign or receipt, or pick one from your library. MyFi reads the network name and password and connects this iPhone. If the sign has a QR code too, it reads that first, so the details are exact.<br>If the text is unclear, drag a piece picked out of the photo into the name or password field.</p>
       </div>
-      <div class="phone"><img src="img/ko/01-scan.jpg" alt="찍으면 연결돼요" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/01-scan.jpg" alt="Snap it, and you&#x27;re on" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>손님용 안내판을 만들어 인쇄해요</h2>
-        <p>7가지 테마 중에서 고르고 매장 이름과 로고, 영업시간 같은 문구를 넣어요. 카드형과 A4 세로 포스터 중에서 고르고, 이미지로 저장하거나 AirPrint로 바로 인쇄해요.<br>매장마다, 자리마다 다른 안내판을 여러 장 만들어 두고 고쳐 쓸 수 있어요.</p>
+        <h2>Make a guest sign and print it</h2>
+        <p>Pick one of 7 themes and add your shop name, logo and lines like opening hours. Choose a card or an A4 portrait poster, save it as an image, or print it right away with AirPrint.<br>Keep several signs, one for each shop or table, and edit them any time.</p>
       </div>
-      <div class="phone"><img src="img/ko/03-poster-card.jpg" alt="손님용 안내판을 만들어 인쇄해요" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/03-poster-card.jpg" alt="Make a guest sign and print it" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>다시 온 곳은 맨 위에</h2>
-        <p>연결하거나 나눈 와이파이는 그때의 위치와 함께 저장돼요. 같은 곳에 다시 오면 그곳 와이파이를 맨 위에 보여 주고, 저장한 곳은 지도로도 볼 수 있어요.<br>자주 쓰는 와이파이는 홈 화면과 잠금 화면 위젯에 QR로 올려 두세요. 손님이 물으면 화면만 보여 주면 돼요.</p>
+        <h2>Places you return to come first</h2>
+        <p>Networks you join or share are saved along with where you were. Come back and that network is at the top of the list, and every saved place is on a map.<br>Put the QR code of the Wi-Fi you share most on your Home Screen or Lock Screen. When a guest asks, just show them your screen.</p>
       </div>
-      <div class="phone"><img src="img/ko/05-saved.jpg" alt="다시 온 곳은 맨 위에" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/05-saved.jpg" alt="Places you return to come first" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="reveal">
-      <h2>시작은 세 단계면 돼요</h2>
-      <ol class="steps"><li class="card"><span class="n">1</span><h3>앱을 열어요</h3><p>지금 연결된 와이파이 이름을 알아보려면 처음 한 번 위치 권한을 물어요.</p></li>
-<li class="card"><span class="n">2</span><h3>찍거나 입력해요</h3><p>안내판을 찍거나, 내 와이파이 비밀번호를 한 번만 넣어요.</p></li>
-<li class="card"><span class="n">3</span><h3>연결하거나 보여 줘요</h3><p>이 폰을 연결하거나, QR을 띄워 상대 카메라에 보여 주면 끝이에요.</p></li></ol>
+      <h2>Three steps to start</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>Open the app</h3><p>It asks for location once, because iOS only shares the name of your current Wi-Fi with apps that have it.</p></li>
+<li class="card"><span class="n">2</span><h3>Snap or type</h3><p>Photograph a sign, or enter your own Wi-Fi password once.</p></li>
+<li class="card"><span class="n">3</span><h3>Join or show</h3><p>Connect this iPhone, or bring up the QR code and hold it up to the other person's camera.</p></li></ol>
     </section>
 
     <section class="reveal" id="commands">
-      <h2>어디서 하나요</h2>
+      <h2>Where to find it</h2>
       <div class="card table">
-        <dl><div><dt>안내판 사진으로 연결</dt><dd><code>와이파이 추가</code>에서 <code>촬영</code> 또는 <code>앨범</code>, 그다음 <code>이 폰 연결</code></dd></div><div><dt>직접 입력해서 연결</dt><dd><code>와이파이 추가</code>에서 <code>직접 입력</code></dd></div><div><dt>연결하지 않고 QR만</dt><dd><code>연결 없이 QR 만들기</code></dd></div><div><dt>QR을 메시지로 보내기</dt><dd>저장된 와이파이를 눌러 <code>QR 이미지 공유</code></dd></div><div><dt>손님용 안내판</dt><dd>저장된 와이파이를 눌러 <code>손님용 안내판 인쇄·공유</code></dd></div><div><dt>내 핫스팟을 QR로</dt><dd>저장된 와이파이를 눌러 <code>내 핫스팟</code> 켜기</dd></div><div><dt>빠르게 연결하거나 나누기</dt><dd>목록에서 오른쪽으로 밀면 연결, 왼쪽으로 밀면 QR 공유</dd></div><div><dt>저장한 곳 보기</dt><dd><code>저장된 네트워크</code> 옆의 <code>지도</code></dd></div><div><dt>홈 화면에 QR 두기</dt><dd>홈 화면을 길게 눌러 마이파이의 <code>와이파이 QR</code> 위젯 추가</dd></div></dl>
+        <dl><div><dt>Join from a photo of a sign</dt><dd><code>Add Wi-Fi</code>, then <code>Camera</code> or <code>Photos</code>, then <code>Connect this phone</code></dd></div><div><dt>Type the details in</dt><dd><code>Add Wi-Fi</code>, then <code>Type it in</code></dd></div><div><dt>Just make a QR code</dt><dd><code>Make QR code without connecting</code></dd></div><div><dt>Send the QR code in a message</dt><dd>Tap a saved network, then <code>Share QR image</code></dd></div><div><dt>Guest sign</dt><dd>Tap a saved network, then <code>Print or share a guest sign</code></dd></div><div><dt>Share your hotspot as a QR code</dt><dd>Tap a saved network and turn on <code>My hotspot</code></dd></div><div><dt>Join or share in one swipe</dt><dd>In the list, swipe right to connect, swipe left to share the QR code</dd></div><div><dt>See saved places</dt><dd><code>Map</code>, next to <code>Saved networks</code></dd></div><div><dt>QR code on your Home Screen</dt><dd>Touch and hold the Home Screen and add MyFi's <code>Wi-Fi QR</code> widget</dd></div></dl>
       </div>
-      <p class="muted">Siri에게 "마이파이 와이파이 QR 보여줘"라고 말하거나 단축어로도 QR을 바로 열 수 있어요.</p>
+      <p class="muted">You can also open the QR code right away with Siri or the Shortcuts app.</p>
     </section>
 
 
     <section class="reveal" id="pricing">
-      <h2>무료로 시작하고, 필요할 때 Plus · Pro</h2>
+      <h2>Start free, add Plus or Pro when you need it</h2>
       <div class="plans">
         <div class="card plan free">
-          <h3>무료</h3>
-          <ul><li>사진으로 와이파이 연결</li><li>QR 만들기와 QR 이미지 공유, 핫스팟 QR</li><li>와이파이 20개까지 저장</li><li>손님용 안내판 1장(카드형, 테마 2가지)과 AirPrint 인쇄</li><li>광고 없음, 회원가입 없음</li></ul>
+          <h3>Free</h3>
+          <ul><li>Join Wi-Fi from a photo</li><li>Make QR codes and share them as images, including your hotspot</li><li>Save up to 20 Wi-Fi networks</li><li>One guest sign (card, 2 themes), printed with AirPrint</li><li>No ads, no sign-up</li></ul>
           
         </div>
         <div class="card plan pro">
-          <h3>Plus · Pro</h3>
-          <ul><li>Plus: 와이파이와 안내판 무제한, 테마 7가지, 매장 이름 · 덧붙일 문구 · 라벨, A4 포스터</li><li>Pro: Plus의 모든 것에 홈 · 잠금 화면 QR 위젯, 연결했던 곳 지도, 단축어 · Siri, 캡처로 목록 가져오기</li></ul>
-          <p class="muted">주 · 월 · 연 구독이나 평생 한 번 결제 중에 골라요.</p>
+          <h3>Plus and Pro</h3>
+          <ul><li>Plus: unlimited Wi-Fi and signs, all 7 themes, your shop name, extra lines and labels, A4 posters</li><li>Pro: everything in Plus, plus Home Screen and Lock Screen QR widgets, a map of where you connected, Shortcuts and Siri, and import from a screenshot</li></ul>
+          <p class="muted">Choose weekly, monthly or yearly, or pay once for lifetime.</p>
         </div>
       </div>
-      <p class="muted">팁은 기능을 열지 않는 응원이에요. 유료 기능이 생기기 전부터 쓰던 분은 Pro를 그대로 써요.</p>
+      <p class="muted">Tips are just a thank-you and don't unlock anything. If you used MyFi before paid features arrived, you keep Pro.</p>
     </section>
 
     <section class="reveal" id="faq">
-      <h2>자주 묻는 질문</h2>
-      <div class="faq"><details><summary>비밀번호를 왜 직접 입력해야 하나요?</summary><p>iOS 보안 정책상 어떤 앱도 기기에 저장된 와이파이 비밀번호를 읽을 수 없어요. 그래서 이름은 자동으로 알아보고 비밀번호는 처음 한 번만 넣어요. 그다음부터는 저장된 값을 써요.</p></details>
-<details><summary>지금 연결된 와이파이 이름이 안 보여요.</summary><p>iOS는 위치 권한이 있는 앱에만 와이파이 이름을 알려 줘요. 설정 › 개인정보 보호 및 보안 › 위치 서비스에서 마이파이를 허용해 주세요. 위치는 와이파이 이름을 알아보고 다시 온 곳을 찾는 데만 써요.</p></details>
-<details><summary>사진 속 아이디와 비밀번호가 잘못 읽혀요.</summary><p>더 가까이서 반듯하게 찍으면 잘 읽혀요. 그래도 틀리면 사진에서 뽑은 조각을 끌어다 맞는 칸에 넣거나 직접 고치면 돼요. 안내판에 와이파이 QR이 있으면 그 QR을 읽어 정확하게 채워요.</p></details>
-<details><summary>어떤 안내판을 읽을 수 있나요?</summary><p>ID, PW, 비밀번호, 아이디, SSID, Password처럼 한국어와 영어로 적힌 안내판을 가장 잘 읽어요. 라벨이 없어도 비밀번호처럼 생긴 줄을 골라내요. 안내판에 있는 와이파이 QR은 어느 나라 말이든 정확히 읽어요.</p></details>
-<details><summary>QR을 받은 사람은 어떻게 연결하나요?</summary><p>아이폰이든 안드로이드든 기본 카메라로 QR을 비추면 연결 제안이 떠요. 따로 앱을 깔 필요가 없어요.</p></details>
-<details><summary>다른 사람이 제 비밀번호를 볼 수 있나요?</summary><p>QR에는 표준 와이파이 접속 정보가 담겨요. 공유할지는 언제나 직접 고르고, 안내판에서는 비밀번호를 숨길 수도 있어요.</p></details>
-<details><summary>핫스팟은 왜 연결이 안 되나요?</summary><p>내 아이폰 개인용 핫스팟은 이 폰이 곧 공유기라 스스로 연결할 수 없어요. <code>내 핫스팟</code>을 켜 두면 연결 대신 남에게 나눠 줄 QR로 바로 다뤄요.</p></details>
-<details><summary>제 와이파이 정보는 어디로 가나요?</summary><p>마이파이에는 서버가 없어요. 와이파이 이름과 비밀번호, 사진 인식 결과, 위치는 모두 기기 안에서만 처리하고 저장해요. 광고나 추적 도구는 쓰지 않고, 앱을 고치기 위한 익명 사용 통계와 오류 보고만 Apple iCloud로 보내요.</p></details>
-<details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>iOS 17 이상의 iPhone에서 쓸 수 있어요. 앱은 24개 언어로 나와요.</p></details></div>
-      <p class="contact">궁금한 점이나 의견은 <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>로 보내 주세요. 보통 2~3일 안에 답장드려요.</p>
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>Why do I have to type my password?</summary><p>iOS doesn't let any app read the Wi-Fi passwords saved on your device. So MyFi detects the network name and you enter the password once. After that it uses the saved one.</p></details>
+<details><summary>I can't see the name of the Wi-Fi I'm on.</summary><p>iOS only gives the Wi-Fi name to apps with location access. Allow MyFi in Settings › Privacy &amp; Security › Location Services. Location is only used to read the network name and to recognize places you come back to.</p></details>
+<details><summary>It read the name or password wrong.</summary><p>Get closer and keep the photo straight. If it's still off, drag the right piece from the photo into the field, or fix it by hand. If the sign has a Wi-Fi QR code, MyFi reads that and fills in the exact details.</p></details>
+<details><summary>Which signs can it read?</summary><p>It does best with signs labeled in English or Korean, such as ID, PW, SSID, Network and Password. Even without labels, it picks out the line that looks like a password. Any Wi-Fi QR code on the sign is read exactly, whatever the language.</p></details>
+<details><summary>How does someone join with my QR code?</summary><p>On iPhone or Android, they point the built-in camera at it and tap the prompt to join. They don't need any app.</p></details>
+<details><summary>Can other people see my password?</summary><p>The QR code holds standard Wi-Fi login details. You always choose whether to share it, and you can hide the password on a guest sign.</p></details>
+<details><summary>Why can't I connect to my own hotspot?</summary><p>Your iPhone's Personal Hotspot is this phone, so it can't join itself. Turn on <code>My hotspot</code> and MyFi treats it as a QR code to hand out instead.</p></details>
+<details><summary>Where does my Wi-Fi info go?</summary><p>MyFi has no server. Network names, passwords, photo results and locations are processed and stored only on your device. There are no ads or trackers. The app sends only anonymous usage stats and error reports to Apple iCloud to help fix it.</p></details>
+<details><summary>Which devices does it run on?</summary><p>iPhone with iOS 17 or later. The app comes in 24 languages.</p></details></div>
+      <p class="contact">Questions or feedback? Write to <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>. I usually reply within 2 to 3 days.</p>
     </section>
 
     <section class="closing reveal">
-      <h2>다음 손님에게는<br>QR을 보여 주세요</h2>
-      <a class="cta" href="https://apps.apple.com/app/id6793472383?pt=121139664&ct=web-landing">App Store에서 무료로 받기</a>
+      <h2>Next time a guest asks,<br>show them the QR code</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6793472383?pt=121139664&ct=web-landing">Get it free on the App Store</a>
     </section>
   </main>
 
   <footer>
-    <nav id="languages" class="langs" aria-label="언어"><a href="" hreflang="ko" lang="ko" aria-current="page">한국어</a>
-<a href="en/" hreflang="en" lang="en">English (US)</a>
+    <nav id="languages" class="langs" aria-label="Language"><a href="ko/" hreflang="ko" lang="ko">한국어</a>
+<a href="en/" hreflang="en" lang="en" aria-current="page">English (US)</a>
 <a href="en-GB/" hreflang="en-GB" lang="en-GB">English (UK)</a>
 <a href="zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
 <a href="zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
@@ -200,7 +200,7 @@
 <a href="sv/" hreflang="sv" lang="sv">Svenska</a>
 <a href="tr/" hreflang="tr" lang="tr">Türkçe</a>
 <a href="ar/" hreflang="ar" lang="ar">العربية</a></nav>
-    <p><a href="privacy.html">개인정보처리방침</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 MyFi</p>
+    <p><a href="en/privacy.html">Privacy Policy</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 MyFi</p>
   </footer>
 
   <script>
