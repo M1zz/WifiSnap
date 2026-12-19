@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.51.2
+
+### 앱스토어 (한국어)
+
+앱 아이콘이 새로워졌어요
+설정 화면을 보기 쉽게 정리했어요
+더 안정적으로 다듬었어요
+
+### App Store (en, en)
+
+A fresh new app icon
+Settings are tidier and easier to scan
+More stable and polished overall
+
+### App Store (en-GB)
+
+A fresh new app icon
+Settings are tidier and easier to scan
+More stable and polished overall
+
+### App Store (zh-Hans, zh-Hans)
+
+App 图标焕然一新
+设置页面整理得更清晰
+整体更稳定流畅
+
+### App Store (zh-Hant, zh-Hant)
+
+App 圖像煥然一新
+設定頁面整理得更清楚
+整體更穩定流暢
+
+### App Store (ja, ja)
+
+アプリのアイコンが新しくなりました
+設定画面を見やすく整理しました
+全体の安定性を高めました
+
+### App Store (Russian, ru)
+
+Новая иконка приложения
+Настройки стали понятнее
+Приложение стало стабильнее
+
+### App Store (Spanish, es)
+
+Nuevo icono de la app
+Ajustes más ordenados y claros
+Más estable y pulida
+
+### App Store (German, de)
+
+Neues App-Symbol
+Einstellungen sind übersichtlicher
+Stabiler und runder
+
+### App Store (French, fr)
+
+Nouvelle icône de l'app
+Des réglages plus clairs et mieux rangés
+Plus stable et plus soignée
+
+### App Store (Italian, it)
+
+Nuova icona dell'app
+Impostazioni più ordinate e chiare
+Più stabile e rifinita
+
+### App Store (pt-BR, pt-BR)
+
+Novo ícone do app
+Ajustes mais organizados e claros
+Mais estável e refinado
+
+### App Store (Thai, th)
+
+ไอคอนแอปโฉมใหม่
+จัดหน้าการตั้งค่าให้ดูง่ายขึ้น
+เสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+Biểu tượng ứng dụng mới
+Màn hình Cài đặt gọn và dễ xem hơn
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+Nová ikona aplikace
+Přehlednější Nastavení
+Stabilnější a vyladěnější
+
+### App Store (Danish, da)
+
+Nyt appsymbol
+Indstillinger er blevet mere overskuelige
+Mere stabil og finpudset
+
+### App Store (Greek, el)
+
+Νέο εικονίδιο εφαρμογής
+Πιο τακτοποιημένες ρυθμίσεις
+Πιο σταθερή και προσεγμένη
+
+### App Store (Finnish, fi)
+
+Uusi sovelluskuvake
+Asetukset ovat nyt selkeämmät
+Vakaampi ja viimeistellympi
+
+### App Store (Indonesian, id)
+
+Ikon app baru
+Pengaturan kini lebih rapi
+Lebih stabil dan halus
+
+### App Store (Norwegian, nb)
+
+Nytt appsymbol
+Innstillinger er blitt mer oversiktlige
+Mer stabil og finpusset
+
+### App Store (Dutch, nl)
+
+Nieuw appsymbool
+Instellingen zijn overzichtelijker
+Stabieler en verder verfijnd
+
+### App Store (Polish, pl)
+
+Nowa ikona aplikacji
+Bardziej przejrzyste Ustawienia
+Stabilniejsza i dopracowana
+
+### App Store (Swedish, sv)
+
+Ny appsymbol
+Inställningarna är mer överskådliga
+Stabilare och mer finslipad
+
+### App Store (Turkish, tr)
+
+Yeni uygulama simgesi
+Ayarlar artık daha düzenli
+Daha kararlı ve özenli
+
+### App Store (Arabic, ar)
+
+أيقونة جديدة للتطبيق
+إعدادات أكثر ترتيبًا ووضوحًا
+أكثر ثباتًا وسلاسة
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)
