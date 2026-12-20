@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>마이파이</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .wrap { text-align: center; padding-top: 18vh; }
+    .open { display: inline-block; margin: 28px 0 18px; padding: 16px 28px; border-radius: 14px;
+            background: #111; color: #fff; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!-- 친구가 보낸 와이파이 지도를 앱으로 넘기는 문. 지도는 주소의 # 뒤에 통째로 들어 있고,
+       # 뒤는 서버로 가지 않는다 — 이 페이지는 아무것도 올리지 않고 앱을 열어 주기만 한다. -->
+  <div class="wrap">
+    <img src="../icon.png" alt="" width="88" height="88" style="border-radius:20px">
+    <h1 id="title"></h1>
+    <a class="open" id="open" href="#"></a>
+    <p><a id="get" href="https://apps.apple.com/app/id6793472383"></a></p>
+  </div>
+  <script>
+    var T = {"ko": ["와이파이 지도가 도착했어요", "마이파이에서 열기", "마이파이 받기"], "en": ["A Wi‑Fi map has arrived", "Open in MyFi", "Get MyFi"], "en-GB": ["A Wi‑Fi map has arrived", "Open in MyFi", "Get MyFi"], "zh-Hans": ["收到一份 Wi‑Fi 地图", "在 MyFi 中打开", "获取 MyFi"], "zh-Hant": ["收到一份 Wi‑Fi 地圖", "在 MyFi 中打開", "取得 MyFi"], "ja": ["Wi‑Fiマップが届きました", "MyFiで開く", "MyFiを入手"], "ru": ["Вам прислали карту Wi‑Fi", "Открыть в MyFi", "Скачать MyFi"], "es": ["Te ha llegado un mapa de Wi‑Fi", "Abrir en MyFi", "Obtener MyFi"], "de": ["Eine WLAN-Karte ist angekommen", "In MyFi öffnen", "MyFi laden"], "fr": ["Une carte Wi‑Fi est arrivée", "Ouvrir dans MyFi", "Obtenir MyFi"], "it": ["È arrivata una mappa Wi‑Fi", "Apri in MyFi", "Scarica MyFi"], "pt-BR": ["Chegou um mapa de Wi‑Fi", "Abrir no MyFi", "Baixar o MyFi"], "th": ["มีแผนที่ Wi‑Fi ส่งมาถึงคุณ", "เปิดใน MyFi", "ดาวน์โหลด MyFi"], "vi": ["Bạn vừa nhận được một bản đồ Wi‑Fi", "Mở trong MyFi", "Tải MyFi"], "cs": ["Přišla vám mapa Wi‑Fi", "Otevřít v MyFi", "Stáhnout MyFi"], "da": ["Du har fået et Wi‑Fi-kort", "Åbn i MyFi", "Hent MyFi"], "el": ["Έφτασε ένας χάρτης Wi‑Fi", "Άνοιγμα στο MyFi", "Λήψη του MyFi"], "fi": ["Sait Wi‑Fi-kartan", "Avaa MyFissä", "Hanki MyFi"], "id": ["Ada peta Wi‑Fi untuk Anda", "Buka di MyFi", "Dapatkan MyFi"], "nb": ["Du har fått et Wi‑Fi-kart", "Åpne i MyFi", "Hent MyFi"], "nl": ["Er is een wifikaart binnengekomen", "Open in MyFi", "Download MyFi"], "pl": ["Dotarła do Ciebie mapa Wi‑Fi", "Otwórz w MyFi", "Pobierz MyFi"], "sv": ["Du har fått en Wi‑Fi-karta", "Öppna i MyFi", "Hämta MyFi"], "tr": ["Size bir Wi‑Fi haritası geldi", "MyFi’de aç", "MyFi’yi indir"], "ar": ["وصلتك خريطة Wi‑Fi", "فتح في MyFi", "الحصول على MyFi"]};
+    var lang = navigator.language || "en";
+    var t = T[lang] || T[lang.replace(/^zh-(TW|HK|MO).*/i, "zh-Hant").replace(/^zh.*/i, "zh-Hans")]
+         || T[lang.split("-")[0]] || (lang.indexOf("pt") === 0 ? T["pt-BR"] : null) || T.en;
+    if (lang.indexOf("ar") === 0) document.documentElement.dir = "rtl";
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = t[0];
+    document.getElementById("open").textContent = t[1];
+    document.getElementById("get").textContent = t[2];
+    var data = location.hash.slice(1);
+    if (/^[A-Za-z0-9_-]+$/.test(data)) {
+      var app = "wifisnap://map?d=" + data;
+      document.getElementById("open").href = app;
+      location.href = app;
+    } else {
+      document.getElementById("open").style.display = "none";
+    }
+  </script>
+</body>
+</html>

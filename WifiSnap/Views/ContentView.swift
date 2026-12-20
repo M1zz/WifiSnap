@@ -1,6 +1,7 @@
 import SwiftUI
 import AppIntents
 import CoreLocation
+import MapKit
 import TipKit
 import LeeoKit
 
@@ -45,6 +46,8 @@ struct ContentView: View {
     // 연결이 여러 단계로 길어질 때(표기 바꿔 재시도 등) 버튼에 보여줄 진행 문구
     @State private var connectingNote: String?
     @State private var statusMessage: StatusMessage?
+    // 친구가 링크로 보낸 와이파이 지도 — 더할지 물어보는 동안 들고 있는다
+    @State private var incomingMap: IncomingMap?
 
     // 목록 팁은 보일 때만 줄을 차지한다 (빈 줄이 목록에 남지 않게 TipKit 의 표시 여부를 따라간다)
     @State private var showRowTip = false
@@ -89,7 +92,8 @@ struct ContentView: View {
         case detail(SavedNetwork)
         case poster(SavedNetwork)
         case share(SavedNetwork, UIImage)
-        case map
+        /// 지도. 짚어 열 와이파이가 있으면 그 핀에서 시작한다.
+        case map(focus: UUID?)
         case importList
         case settings
         /// 요금제. 잠긴 기능에서 들어왔으면 그 기능을 짚는다.
@@ -112,6 +116,11 @@ struct ContentView: View {
             case .graduation: return "graduation"
             }
         }
+    }
+
+    struct IncomingMap: Identifiable {
+        let id = UUID()
+        let spots: [SharedMap.Spot]
     }
 
     struct StatusMessage: Identifiable {
@@ -173,6 +182,14 @@ struct ContentView: View {
         }
         .sheet(item: $activeSheet, content: sheetContent)
         .alert(item: $statusMessage, content: alertContent)
+        .alert("친구가 보낸 와이파이 지도",
+               isPresented: Binding(get: { incomingMap != nil }, set: { if !$0 { incomingMap = nil } }),
+               presenting: incomingMap) { incoming in
+            Button("더하기") { addIncomingMap(incoming.spots) }
+            Button("취소", role: .cancel) {}
+        } message: { incoming in
+            Text("받은 와이파이: \(incoming.spots.count)곳\n내 목록과 지도에 더할까요?")
+        }
         .onOpenURL(perform: handleDeepLink)
         // 할인 기간이면 앱을 연 뒤 한 번 할인 배너를 띄운다. 단추는 요금제를 연다 (LeeoKit).
         .leeoSaleBanner { if activeSheet == nil { activeSheet = .paywall(nil) } }
@@ -216,6 +233,8 @@ struct ContentView: View {
             if let lounge { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { activeSheet = .detail(lounge) } }
         case "poster-card", "poster-a4":
             if let lounge { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { activeSheet = .poster(lounge) } }
+        case "map":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { activeSheet = .map(focus: lounge?.id) }
         case "settings":
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { activeSheet = .settings }
         case "paywall":
@@ -253,6 +272,23 @@ struct ContentView: View {
     }
 
     /// 이 이름을 새로 저장하려면 무료 한도를 넘는가. 이미 저장한 것을 고치는 것은 언제나 된다.
+    /// 친구가 보낸 지도를 내 목록에 더한다. 무료 칸은 와이파이 한도까지만 — 넘치면 요금제를 보인다.
+    private func addIncomingMap(_ spots: [SharedMap.Spot]) {
+        let room = purchases.allows(.unlimitedNetworks)
+            ? nil : max(0, FreeLimit.savedNetworks - store.networks.count)
+        let result = store.merge(spots, room: room)
+        if result.leftOut > 0 {
+            activeSheet = .paywall(.unlimitedNetworks)
+        } else if purchases.allows(.map) {
+            activeSheet = .map(focus: nil)
+        } else {
+            statusMessage = StatusMessage(
+                text: result.added > 0 ? String(localized: "더한 와이파이: \(result.added)곳")
+                                       : String(localized: "이미 모두 가지고 있는 와이파이예요."),
+                isError: false)
+        }
+    }
+
     private func exceedsFreeSaves(_ ssid: String) -> Bool {
         !purchases.allows(.unlimitedNetworks)
             && store.network(for: ssid) == nil
@@ -298,6 +334,16 @@ struct ContentView: View {
     /// id가 없거나 이미 지워진 네트워크면 가장 최근 것으로 대체한다.
     /// 잠금화면 위젯은 QR이 vibrant 렌더링으로 변환돼 스캔이 어려우므로 이 경로가 실질적인 사용법이다.
     private func handleDeepLink(_ url: URL) {
+        // 친구가 보낸 와이파이 지도 (→ SharedMap). 바로 더하지 않고 먼저 묻는다.
+        if url.scheme == "wifisnap", url.host == "map" {
+            activeSheet = nil
+            if let spots = SharedMap.spots(from: url) {
+                incomingMap = IncomingMap(spots: spots)
+            } else {
+                statusMessage = StatusMessage(text: String(localized: "열 수 없는 지도 링크예요."), isError: true)
+            }
+            return
+        }
         // 잠긴 위젯을 누르면 wifisnap://paywall/widget 으로 온다
         if url.scheme == "wifisnap", url.host == "paywall" {
             activeSheet = .paywall(.widget)
@@ -600,8 +646,8 @@ struct ContentView: View {
                 .ignoresSafeArea()
                 .presentationDetents([.medium, .large])
                 .id(network.id)
-        case .map:
-            MapSheet(networks: store.networks)
+        case .map(let focus):
+            MapSheet(networks: store.networks, focus: focus) { store.setLabel(id: $0, $1) }
         case .importList:
             WifiListImportSheet(store: knownSSIDStore)
         case .settings:
@@ -916,9 +962,66 @@ struct ContentView: View {
                 .buttonStyle(.chip)
             }
         case .offline:
-            Label("연결된 와이파이가 없어요", systemImage: "wifi.slash")
-                .font(.subheadline)
-                .foregroundStyle(Color.subInk)
+            VStack(alignment: .leading, spacing: 12) {
+                Label("연결된 와이파이가 없어요", systemImage: "wifi.slash")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.subInk)
+                if let near = nearestSaved { nearbyGuide(near.network, distance: near.distance, others: near.others) }
+            }
+        }
+    }
+
+    /// 연결이 없을 때 알려 줄 반경(m)
+    private let guideRadius: CLLocationDistance = 1000
+
+    /// 1 km 안에 저장해 둔 와이파이 가운데 가장 가까운 것과, 그 밖에 몇 곳이 더 있는지.
+    private var nearestSaved: (network: SavedNetwork, distance: CLLocationDistance, others: Int)? {
+        guard let here = currentNetwork.currentLocation else { return nil }
+        let within = store.networks
+            .compactMap { net in net.distance(from: here).map { (net, $0) } }
+            .filter { $0.1 <= guideRadius }
+            .sorted { $0.1 < $1.1 }
+        return within.first.map { ($0.0, $0.1, within.count - 1) }
+    }
+
+    /// "근처에 저장한 와이파이가 있어요 — 단골 카페 · 320 m". 누르면 그 와이파이를 열고, 어디인지는 지도가 보여 준다.
+    private func nearbyGuide(_ network: SavedNetwork, distance: CLLocationDistance, others: Int) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                showDetail(network)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "location.fill")
+                        .foregroundStyle(Color.signText)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("근처에 저장한 와이파이가 있어요")
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(Color.signText)
+                        Text(verbatim: "\(network.placeName.bidiIsolated) · \(MKDistanceFormatter().string(fromDistance: distance))"
+                             + (others > 0 ? " · +\(others)" : ""))
+                            .font(.headline)
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Color.subInk)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                if unlocked(.map) { activeSheet = .map(focus: network.id) }
+            } label: {
+                Label("지도에서 보기", systemImage: purchases.allows(.map) ? "map" : "lock.fill")
+            }
+            .buttonStyle(.chip)
         }
     }
 
@@ -1205,7 +1308,7 @@ struct ContentView: View {
             // 지도에서 보기 (위치가 기록된 네트워크가 있을 때만)
             if hasMappableNetworks {
                 Button {
-                    if unlocked(.map) { activeSheet = .map }
+                    if unlocked(.map) { activeSheet = .map(focus: nil) }
                 } label: {
                     Label("지도", systemImage: purchases.allows(.map) ? "map" : "lock.fill")
                         .frame(minHeight: 44)
@@ -1394,7 +1497,12 @@ struct ContentView: View {
         case .unsaved, .needsPermission:
             // 연결돼 있지만 비밀번호를 모르거나, 위치 권한이 없어 이름을 못 읽는 때의 안내 (새로 더한 기능)
             legacyCard { connectedCard }
-        case .unknown, .offline:
+        case .offline:
+            // 연결이 없을 때는 1 km 안에 저장해 둔 와이파이가 있을 때만 카드를 낸다
+            if let near = nearestSaved {
+                legacyCard { nearbyGuide(near.network, distance: near.distance, others: near.others) }
+            }
+        case .unknown:
             EmptyView()
         }
     }
@@ -1509,7 +1617,7 @@ struct ContentView: View {
                 // 지도에서 보기 (위치가 기록된 네트워크가 있을 때만)
                 if hasMappableNetworks {
                     Button {
-                        if unlocked(.map) { activeSheet = .map }
+                        if unlocked(.map) { activeSheet = .map(focus: nil) }
                     } label: {
                         Label("지도", systemImage: purchases.allows(.map) ? "map" : "lock.fill")
                     }

@@ -26,6 +26,12 @@ struct SavedNetwork: Identifiable, Codable, Equatable {
     /// 사용자가 이 와이파이의 위치를 직접 지웠는지. 기존 저장분은 nil(=아님)로 호환됨.
     /// 지운 위치를 연결할 때마다 저절로 다시 채우면 지우기가 헛일이 된다 — 직접 다시 남길 때만 풀린다.
     var locationCleared: Bool?
+    /// 사용자가 붙인 장소 이름("집", "단골 카페"). 기존 저장분은 nil(=없음)로 호환됨.
+    /// 와이파이 이름만으로는 어디 것인지 알 수 없다("ipTIME", "KT_GiGA_2G_…") — 지도는 이 이름을 먼저 보인다.
+    var label: String?
+
+    /// 지도처럼 '어디인지'가 먼저인 자리에서 보일 이름. 장소 이름이 있으면 그것, 없으면 와이파이 이름.
+    var placeName: String { label ?? ssid }
 
     /// 비밀번호를 아는가 · 없는 곳인가 · 모르는가. 지도 핀 색과 QR을 내줄지를 여기서 가른다.
     enum PasswordState: Equatable {
@@ -165,6 +171,50 @@ final class NetworkStore: ObservableObject {
         persist()
     }
 
+    /// 장소 이름을 붙이거나(빈 글이면) 뗀다.
+    func setLabel(id: UUID, _ label: String) {
+        guard let idx = networks.firstIndex(where: { $0.id == id }) else { return }
+        let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        networks[idx].label = trimmed.isEmpty ? nil : String(trimmed.prefix(SharedMap.maxLabelLength))
+        persist()
+    }
+
+    /// 친구가 보낸 지도를 내 목록에 더한다. **내가 가진 것은 덮어쓰지 않는다** — 비어 있는 칸만 채운다.
+    /// - Parameter room: 새로 더할 수 있는 수(무료 한도). nil 이면 제한 없음.
+    /// - Returns: 새로 더한 수와, 자리가 없어 더하지 못한 수.
+    @discardableResult
+    func merge(_ spots: [SharedMap.Spot], room: Int? = nil) -> (added: Int, leftOut: Int) {
+        var added = 0, leftOut = 0
+        for spot in spots {
+            if let idx = index(of: spot.ssid) {
+                if networks[idx].coordinate == nil, networks[idx].isHotspot != true,
+                   networks[idx].locationCleared != true {
+                    networks[idx].latitude = spot.latitude
+                    networks[idx].longitude = spot.longitude
+                }
+                if networks[idx].password.isEmpty, let password = spot.password, !password.isEmpty {
+                    networks[idx].password = password
+                }
+                if networks[idx].label == nil { networks[idx].label = spot.label }
+            } else if let room, added >= room {
+                leftOut += 1
+            } else {
+                // 친구가 자리를 찍어 보낸 것이니 이름이 핫스팟 같아도 위치를 버리지 않는다
+                networks.insert(
+                    SavedNetwork(ssid: spot.ssid, password: spot.password ?? "",
+                                 latitude: spot.latitude, longitude: spot.longitude,
+                                 isHotspot: false,
+                                 passwordUnknown: spot.password == nil ? true : nil,
+                                 label: spot.label),
+                    at: 0
+                )
+                added += 1
+            }
+        }
+        if !spots.isEmpty { persist() }
+        return (added, leftOut)
+    }
+
     /// 이 와이파이에 위치가 아직 없으면 지금 위치를 앵커로 남긴다.
     ///
     /// 위치는 원래 '앱으로 연결에 성공한 순간'에만 기록됐다. 그러면 설정에서 직접 연결했거나,
@@ -215,6 +265,98 @@ final class NetworkStore: ObservableObject {
         defaults.set(data, forKey: storageKey)
         // 목록이 바뀌면 위젯의 QR도 다시 그려야 한다
         WidgetCenter.shared.reloadAllTimelines()
+    }
+}
+
+// MARK: - 지도 나누기
+
+/// 친구에게 보내는 와이파이 지도. 링크 한 줄에 통째로 담긴다 — 서버에 올리지 않는다.
+///
+/// 링크는 `https://…/map/#<담긴 것>` 이다. `#` 뒤는 브라우저가 서버로 보내지 않으므로 비밀번호가 밖에 남지 않고,
+/// 그 페이지는 `wifisnap://map?d=<담긴 것>` 으로 앱을 열어 주기만 한다. 담긴 것은 JSON → zlib → base64url.
+enum SharedMap {
+    struct Spot: Equatable {
+        var ssid: String
+        /// nil = 알려 주지 않음(받는 쪽에서는 '비밀번호 모름'), "" = 비밀번호 없이 쓰는 곳.
+        var password: String?
+        var latitude: Double
+        var longitude: Double
+        var label: String?
+    }
+
+    static let maxLabelLength = 40
+    /// 받는 링크는 남이 만든 글이다 — 크기부터 막는다.
+    private static let maxPayloadLength = 32_000
+    private static let maxDecodedBytes = 1_000_000
+    private static let maxSpots = 500
+
+    /// 위치가 있는 와이파이만 담는다.
+    /// - Parameter includePasswords: false 면 어디에 있는지만 보낸다.
+    static func spots(from networks: [SavedNetwork], includePasswords: Bool) -> [Spot] {
+        networks.compactMap { net in
+            guard let latitude = net.latitude, let longitude = net.longitude else { return nil }
+            let password: String? = switch net.passwordState {
+            case .known:   includePasswords ? net.password : nil
+            case .open:    ""
+            case .unknown: nil
+            }
+            return Spot(ssid: net.ssid, password: password,
+                        latitude: latitude, longitude: longitude, label: net.label)
+        }
+    }
+
+    static func payload(_ spots: [Spot]) -> String? {
+        // 자리는 소수 다섯째 자리(약 1 m)까지만 — 링크가 짧아진다
+        let rows: [[Any]] = spots.map { spot in
+            [spot.ssid, spot.password as Any? ?? NSNull(),
+             (spot.latitude * 1e5).rounded() / 1e5, (spot.longitude * 1e5).rounded() / 1e5,
+             spot.label as Any? ?? NSNull()]
+        }
+        guard let json = try? JSONSerialization.data(withJSONObject: ["v": 1, "w": rows]),
+              let packed = try? (json as NSData).compressed(using: .zlib) as Data else { return nil }
+        return packed.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+    }
+
+    static func spots(fromPayload payload: String) -> [Spot]? {
+        guard !payload.isEmpty, payload.count <= maxPayloadLength else { return nil }
+        var base64 = payload.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        base64 += String(repeating: "=", count: (4 - base64.count % 4) % 4)
+        guard let packed = Data(base64Encoded: base64),
+              let json = try? (packed as NSData).decompressed(using: .zlib) as Data,
+              json.count <= maxDecodedBytes,
+              let root = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
+              let rows = root["w"] as? [[Any]] else { return nil }
+        var seen = Set<String>()
+        let spots: [Spot] = rows.prefix(maxSpots).compactMap { row in
+            guard row.count >= 4,
+                  let ssid = (row[0] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !ssid.isEmpty, ssid.utf8.count <= 32,
+                  let latitude = (row[2] as? NSNumber)?.doubleValue, abs(latitude) <= 90,
+                  let longitude = (row[3] as? NSNumber)?.doubleValue, abs(longitude) <= 180,
+                  seen.insert(SavedNetwork.matchKey(ssid)).inserted else { return nil }
+            let password = (row[1] as? String).flatMap { $0.utf8.count <= 63 ? $0 : nil }
+            let label = (row.count > 4 ? row[4] as? String : nil)?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            return Spot(ssid: ssid, password: password, latitude: latitude, longitude: longitude,
+                        label: label.flatMap { $0.isEmpty ? nil : String($0.prefix(maxLabelLength)) })
+        }
+        return spots.isEmpty ? nil : spots
+    }
+
+    /// 친구에게 보내는 링크. 어느 메신저에서나 눌리도록 https 로 보낸다.
+    static func shareURL(_ spots: [Spot]) -> URL? {
+        payload(spots).flatMap { URL(string: "https://m1zz.github.io/WifiSnap/map/#\($0)") }
+    }
+
+    /// 앱이 받은 `wifisnap://map?d=…` 에서 지도를 꺼낸다.
+    static func spots(from url: URL) -> [Spot]? {
+        guard url.scheme == "wifisnap", url.host == "map" else { return nil }
+        return URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first { $0.name == "d" }?.value
+            .flatMap(spots(fromPayload:))
     }
 }
 

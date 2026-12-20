@@ -4,7 +4,7 @@ import CoreLocation
 
 /// App Store 스크린샷용 장면 (DEBUG 빌드 전용 — 출시 빌드에는 들어가지 않는다).
 ///
-/// 시뮬레이터에서 `-ScreenshotScene <scan|qr|poster-card|poster-a4|saved|empty|offline|unsaved|noperm|settings|paywall|onboarding|photopick>` 로 띄우면
+/// 시뮬레이터에서 `-ScreenshotScene <scan|qr|poster-card|poster-a4|saved|map|empty|offline|unsaved|noperm|settings|paywall|onboarding|photopick>` 로 띄우면
 /// 그 언어에 맞는 예시 데이터를 채우고 해당 화면을 바로 연다.
 /// 캡처 스크립트: scripts/capture_screenshots.sh
 enum ScreenshotMode {
@@ -76,13 +76,15 @@ enum ScreenshotMode {
         let d = demo
         let now = Date()
         func network(_ ssid: String, _ password: String, minutesAgo: Double,
-                     coordinate: CLLocationCoordinate2D? = nil, hotspot: Bool = false) -> SavedNetwork {
+                     coordinate: CLLocationCoordinate2D? = nil, hotspot: Bool = false,
+                     label: String? = nil) -> SavedNetwork {
             SavedNetwork(ssid: ssid, password: password, savedAt: now.addingTimeInterval(-minutesAgo * 60),
-                         latitude: coordinate?.latitude, longitude: coordinate?.longitude, isHotspot: hotspot)
+                         latitude: coordinate?.latitude, longitude: coordinate?.longitude, isHotspot: hotspot,
+                         label: label)
         }
         let networks = [
             network(d.hotspot, "sunny-day-77", minutesAgo: 5, hotspot: true),
-            network(loungeSSID, loungePassword, minutesAgo: 30, coordinate: loungeCoordinate),
+            network(loungeSSID, loungePassword, minutesAgo: 30, coordinate: loungeCoordinate, label: d.store),
             network("Home_iptime", "home12345", minutesAgo: 600,
                     coordinate: CLLocationCoordinate2D(latitude: 37.50, longitude: 127.03)),
             network("Office-Guest", "welcome2026", minutesAgo: 2000,
