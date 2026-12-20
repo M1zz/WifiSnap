@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+지도의 와이파이에 장소 이름을 붙일 수 있어요
+내 와이파이 지도를 친구에게 링크로 보내요
+연결이 없을 때 근처 와이파이를 알려 줘요
+
+### App Store (en, en)
+
+Name the places on your Wi‑Fi map
+Send your Wi‑Fi map to a friend by link
+See saved Wi‑Fi nearby when offline
+
+### App Store (en-GB)
+
+Name the places on your Wi‑Fi map
+Send your Wi‑Fi map to a friend by link
+See saved Wi‑Fi nearby when offline
+
+### App Store (zh-Hans, zh-Hans)
+
+可以给地图上的 Wi‑Fi 起地点名称
+用一条链接把 Wi‑Fi 地图发给朋友
+没有连接时提示附近存过的 Wi‑Fi
+
+### App Store (zh-Hant, zh-Hant)
+
+可以替地圖上的 Wi‑Fi 取地點名稱
+用一條連結把 Wi‑Fi 地圖傳給朋友
+沒有連線時提示附近存過的 Wi‑Fi
+
+### App Store (ja, ja)
+
+マップのWi‑Fiに場所の名前を付けられます
+Wi‑Fiマップをリンクで友だちに送れます
+未接続のとき近くの保存済みWi‑Fiを案内
+
+### App Store (Russian, ru)
+
+Давайте местам на карте Wi‑Fi названия
+Отправляйте карту Wi‑Fi друзьям ссылкой
+Без сети покажем сохранённый Wi‑Fi рядом
+
+### App Store (Spanish, es)
+
+Pon nombre a los lugares de tu mapa
+Envía tu mapa de Wi‑Fi con un enlace
+Sin conexión, verás el Wi‑Fi más cercano
+
+### App Store (German, de)
+
+Gib Orten auf der WLAN-Karte Namen
+Sende deine WLAN-Karte per Link
+Ohne WLAN: gesicherte Netze in der Nähe
+
+### App Store (French, fr)
+
+Nommez les lieux de votre carte Wi‑Fi
+Envoyez votre carte Wi‑Fi par lien
+Hors connexion, voyez le Wi‑Fi proche
+
+### App Store (Italian, it)
+
+Dai un nome ai luoghi sulla mappa Wi‑Fi
+Invia la tua mappa Wi‑Fi con un link
+Senza rete, vedi il Wi‑Fi salvato vicino
+
+### App Store (pt-BR, pt-BR)
+
+Dê nome aos lugares do seu mapa de Wi‑Fi
+Envie seu mapa de Wi‑Fi por link
+Sem conexão, veja o Wi‑Fi salvo perto
+
+### App Store (Thai, th)
+
+ตั้งชื่อสถานที่ให้ Wi‑Fi บนแผนที่ได้
+ส่งแผนที่ Wi‑Fi ให้เพื่อนด้วยลิงก์
+ไม่ได้เชื่อมต่อก็รู้ว่ามี Wi‑Fi ใกล้ๆ
+
+### App Store (Vietnamese, vi)
+
+Đặt tên địa điểm cho Wi‑Fi trên bản đồ
+Gửi bản đồ Wi‑Fi cho bạn bè qua liên kết
+Chưa kết nối: gợi ý Wi‑Fi đã lưu ở gần
+
+### App Store (Czech, cs)
+
+Pojmenujte si místa na mapě Wi‑Fi
+Pošlete mapu Wi‑Fi kamarádům odkazem
+Bez Wi‑Fi ukáže uloženou síť poblíž
+
+### App Store (Danish, da)
+
+Giv stederne på dit Wi‑Fi-kort navne
+Send dit Wi‑Fi-kort til en ven via link
+Uden forbindelse: se gemt Wi‑Fi tæt på
+
+### App Store (Greek, el)
+
+Δώστε ονόματα στα σημεία του χάρτη Wi‑Fi
+Στείλτε τον χάρτη Wi‑Fi με έναν σύνδεσμο
+Χωρίς σύνδεση; Δείτε Wi‑Fi κοντά σας
+
+### App Store (Finnish, fi)
+
+Nimeä Wi‑Fi-karttasi paikat
+Lähetä Wi‑Fi-karttasi ystävälle linkillä
+Ilman yhteyttä näet lähimmän Wi‑Fin
+
+### App Store (Indonesian, id)
+
+Beri nama tempat pada peta Wi‑Fi Anda
+Kirim peta Wi‑Fi ke teman lewat tautan
+Saat tak terhubung, lihat Wi‑Fi terdekat
+
+### App Store (Norwegian, nb)
+
+Gi stedene på Wi‑Fi-kartet ditt navn
+Send Wi‑Fi-kartet til en venn med lenke
+Uten nett: se lagret Wi‑Fi i nærheten
+
+### App Store (Dutch, nl)
+
+Geef plekken op je wifikaart een naam
+Stuur je wifikaart met een link
+Geen wifi? Zie bewaarde wifi dichtbij
+
+### App Store (Polish, pl)
+
+Nazywaj miejsca na swojej mapie Wi‑Fi
+Wyślij mapę Wi‑Fi znajomym w linku
+Bez połączenia pokaże Wi‑Fi w pobliżu
+
+### App Store (Swedish, sv)
+
+Ge platserna på din Wi‑Fi-karta namn
+Skicka din Wi‑Fi-karta med en länk
+Utan anslutning: se sparat Wi‑Fi nära
+
+### App Store (Turkish, tr)
+
+Wi‑Fi haritanızdaki yerlere ad verin
+Wi‑Fi haritanızı bağlantıyla gönderin
+Bağlı değilken yakındaki Wi‑Fi’yi görün
+
+### App Store (Arabic, ar)
+
+سمِّ الأماكن على خريطة Wi‑Fi
+أرسل خريطة Wi‑Fi لصديقك برابط واحد
+بلا اتصال؟ نخبرك بأقرب شبكة محفوظة
+
 ## 2026.51.2
 
 ### 앱스토어 (한국어)
