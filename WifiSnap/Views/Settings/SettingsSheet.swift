@@ -41,10 +41,12 @@ struct SettingsSheet: View {
         purchases.sellsPaid || purchases.tier > .free
     }
 
-    /// 설정 맨 위 '요금제와 응원'. 내 버전 · 요금제 줄 → 개발자 응원하기 → 선물하기 → 구매 복원.
+    /// 설정 맨 위 '요금제와 응원'. 내 버전 · 요금제 줄 → 내 회원 카드 → 개발자 응원하기 → 선물하기 → 구매 복원.
     private var planSection: some View {
         Section {
             if showsPlan { planRows }
+            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
+            LeeoMemberCardRow<WifiSnapSpec>()
             // 개발자 응원하기(팁): 판매 중인 팁이 없으면 그리지 않는다
             LeeoTipJarLink<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar)
             if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
