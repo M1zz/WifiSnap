@@ -350,6 +350,13 @@ struct NetworkDetailSheet: View {
                     Label("QR 이미지 공유", systemImage: "square.and.arrow.up")
                 }
             }
+
+            // 친구에게 링크로 — 앱 없이 열려 한 번 눌러 붙는다 (→ ClipInvite.swift). QR 처럼 비밀번호가 담긴다.
+            if let invite = ClipInvite(ssid: network.ssid, password: network.password) {
+                ShareLink(item: invite.url, message: Text("누르면 앱 없이 바로 이 와이파이에 붙어요.")) {
+                    Label("친구에게 링크로 보내기", systemImage: "link")
+                }
+            }
         }
         .buttonStyle(.chip)
     }

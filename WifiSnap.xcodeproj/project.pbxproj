@@ -87,6 +87,19 @@
 		F60F0D4098F3E1B752F6FDCD /* CurrentNetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A030840261208945F64C8855 /* CurrentNetworkService.swift */; platformFilters = (ios, ); };
 		F6D581CE4B712E22CE03BF9F /* WifiSnapWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E88946C99C33FA9A51702624 /* WifiSnapWidget.appex */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FADF569F7726FF36C73A4EFD /* SSIDMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AA4934AD2587CE38EBE090 /* SSIDMatcher.swift */; platformFilters = (ios, ); };
+		F3F0B2395F52CEEEB0EF1826 /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFADBFCB598C81A237F7CDC7 /* ClipInvite.swift */; };
+		05FEBD2F793466A6FB5E221B /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFADBFCB598C81A237F7CDC7 /* ClipInvite.swift */; };
+		F17401268AC7B3AA6279A23E /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFADBFCB598C81A237F7CDC7 /* ClipInvite.swift */; };
+		4ED84DF6111E8847034C9150 /* WifiSnapClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524F76E321ED4FB005E70254 /* WifiSnapClipApp.swift */; };
+		A595D7DA5CF5845BD5124A66 /* SignPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29171FFC20328DFC4BB9689C /* SignPalette.swift */; };
+		403D327E2C58F37DE2001241 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8F18BCAE936D8021CEE18856 /* InfoPlist.xcstrings */; };
+		956F738C5A903891644C9529 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3BE9970EC69B29000A2373A6 /* Localizable.xcstrings */; };
+		5565984B8113315E165D8855 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C6A37595D2A1C73F78A60829 /* PrivacyInfo.xcprivacy */; };
+		4E85C5C27A48FE3C481056E9 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2C810C057B22AD16EAE8DD79 /* Palette.xcassets */; };
+		9E3737F43E5D6CDBFC26EC53 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C92FFFE2DCC7EBB3226E7F92 /* Assets.xcassets */; };
+		61B97CCEB1E81D40B1DCA52A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
+		FFF7AE0BE92BED2695F5FE2A /* WifiSnapClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 918B6B2783029FA45B125FB6 /* WifiSnapClip.app */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DD1B3505EB0C34885368D5F8 /* ClipInviteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CEE1C3EC5081665C4B8A909 /* ClipInviteTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +109,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 2FD694232809874B96424145;
 			remoteInfo = WifiSnapWidget;
+		};
+		426FD2151AA4617054E5A853 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1C4E223FC90FD4CC4FEAB160 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 69A37BF30A5C0F99A66FA78A;
+			remoteInfo = WifiSnapClip;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -109,6 +129,17 @@
 				F6D581CE4B712E22CE03BF9F /* WifiSnapWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BF44F5C72403BB797A4D815 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				FFF7AE0BE92BED2695F5FE2A /* WifiSnapClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -184,6 +215,15 @@
 		F154FDB7DDDB52375DB95D25 /* WifiSnap.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WifiSnap.entitlements; sourceTree = "<group>"; };
 		F227DCF115FF7485AF3EA4AD /* SavedNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedNetwork.swift; sourceTree = "<group>"; };
 		FD026F980125CDF3004A9E59 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		CFADBFCB598C81A237F7CDC7 /* ClipInvite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipInvite.swift; sourceTree = "<group>"; };
+		918B6B2783029FA45B125FB6 /* WifiSnapClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WifiSnapClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		524F76E321ED4FB005E70254 /* WifiSnapClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiSnapClipApp.swift; sourceTree = "<group>"; };
+		FD73B7DE7430B29E4B9CD995 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8F18BCAE936D8021CEE18856 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		3BE9970EC69B29000A2373A6 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		C6A37595D2A1C73F78A60829 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AFE7AC117A44F280B5F27D0D /* WifiSnapClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WifiSnapClip.entitlements; sourceTree = "<group>"; };
+		6CEE1C3EC5081665C4B8A909 /* ClipInviteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipInviteTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,6 +232,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				BE3B0D159F309BD8808276EF /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E334CCED160FF472A87865D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -204,6 +251,7 @@
 				94C17FCB866ED6DA1DA3EB8C /* WifiSnap */,
 				4F5C8FBA6C328D5D4F7C2E35 /* WifiSnapTests */,
 				7BC05F0D850A891DAD507FEB /* WifiSnapWidget */,
+				2688DE5E0550DF9C1101BD66 /* WifiSnapClip */,
 				C2358F32D813FD5426172309 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -244,6 +292,7 @@
 		4F5C8FBA6C328D5D4F7C2E35 /* WifiSnapTests */ = {
 			isa = PBXGroup;
 			children = (
+				6CEE1C3EC5081665C4B8A909 /* ClipInviteTests.swift */,
 				E5B95FEF68EA25F2649DDA27 /* PasswordLookalikesTests.swift */,
 				B36CA14AB175967CCD54C00F /* PlanTests.swift */,
 				7D3165DB8D18DCF7AFB1055E /* SSIDMatcherTests.swift */,
@@ -323,6 +372,7 @@
 				98C05BCC4167A6878A290A51 /* PosterDesign.swift */,
 				734AC02A3EFA7FBF31EAB72F /* PosterSettings.swift */,
 				F227DCF115FF7485AF3EA4AD /* SavedNetwork.swift */,
+				CFADBFCB598C81A237F7CDC7 /* ClipInvite.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -344,6 +394,7 @@
 				A24E97C2C88C093826CAD1AF /* WifiSnap.app */,
 				CC6EB257DED6501FF8F4840D /* WifiSnapTests.xctest */,
 				E88946C99C33FA9A51702624 /* WifiSnapWidget.appex */,
+				918B6B2783029FA45B125FB6 /* WifiSnapClip.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -376,6 +427,19 @@
 				E45FA7D9E6196525225C1A5C /* WifiSnapTips.swift */,
 			);
 			path = Tips;
+			sourceTree = "<group>";
+		};
+		2688DE5E0550DF9C1101BD66 /* WifiSnapClip */ = {
+			isa = PBXGroup;
+			children = (
+				FD73B7DE7430B29E4B9CD995 /* Info.plist */,
+				8F18BCAE936D8021CEE18856 /* InfoPlist.xcstrings */,
+				3BE9970EC69B29000A2373A6 /* Localizable.xcstrings */,
+				C6A37595D2A1C73F78A60829 /* PrivacyInfo.xcprivacy */,
+				AFE7AC117A44F280B5F27D0D /* WifiSnapClip.entitlements */,
+				524F76E321ED4FB005E70254 /* WifiSnapClipApp.swift */,
+			);
+			path = WifiSnapClip;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -421,11 +485,13 @@
 				C1B3E618F0897F30EB4A575B /* Resources */,
 				A7BF78FA9B509FBBCE66C327 /* Frameworks */,
 				66234D5810162AFD056D0FC4 /* Embed Foundation Extensions */,
+				4BF44F5C72403BB797A4D815 /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				E9356B867DBD5AF0B1CAFFE8 /* PBXTargetDependency */,
+				9FAE3F022FED321B7F1AD895 /* PBXTargetDependency */,
 			);
 			name = WifiSnap;
 			packageProductDependencies = (
@@ -434,6 +500,23 @@
 			productName = WifiSnap;
 			productReference = A24E97C2C88C093826CAD1AF /* WifiSnap.app */;
 			productType = "com.apple.product-type.application";
+		};
+		69A37BF30A5C0F99A66FA78A /* WifiSnapClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F95E3013A5254EC42DF65E5 /* Build configuration list for PBXNativeTarget "WifiSnapClip" */;
+			buildPhases = (
+				517AD1776A367253CDDA00FC /* Sources */,
+				87D6D19AF183F169EFC98741 /* Resources */,
+				E334CCED160FF472A87865D5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WifiSnapClip;
+			productName = WifiSnapClip;
+			productReference = 918B6B2783029FA45B125FB6 /* WifiSnapClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
 		};
 /* End PBXNativeTarget section */
 
@@ -451,6 +534,9 @@
 						DevelopmentTeam = QGAQ3AY3R3;
 					};
 					53823A0B88396056EFE1B1A3 = {
+						DevelopmentTeam = QGAQ3AY3R3;
+					};
+					69A37BF30A5C0F99A66FA78A = {
 						DevelopmentTeam = QGAQ3AY3R3;
 					};
 				};
@@ -500,6 +586,7 @@
 				53823A0B88396056EFE1B1A3 /* WifiSnap */,
 				1A7C3E76E5A17AE85F0BA2DC /* WifiSnapTests */,
 				2FD694232809874B96424145 /* WifiSnapWidget */,
+				69A37BF30A5C0F99A66FA78A /* WifiSnapClip */,
 			);
 		};
 /* End PBXProject section */
@@ -527,6 +614,19 @@
 				E13ACB6F0D304FF049E6053D /* Localizable.xcstrings in Resources */,
 				278D56094F45B8CBCE0E793F /* Palette.xcassets in Resources */,
 				56D516E80229F430DD8F67BA /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		87D6D19AF183F169EFC98741 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61B97CCEB1E81D40B1DCA52A /* AppIcon.icon in Resources */,
+				9E3737F43E5D6CDBFC26EC53 /* Assets.xcassets in Resources */,
+				403D327E2C58F37DE2001241 /* InfoPlist.xcstrings in Resources */,
+				956F738C5A903891644C9529 /* Localizable.xcstrings in Resources */,
+				4E85C5C27A48FE3C481056E9 /* Palette.xcassets in Resources */,
+				5565984B8113315E165D8855 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -559,6 +659,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F3F0B2395F52CEEEB0EF1826 /* ClipInvite.swift in Sources */,
 				3589AF7FB8E7B6BF51734729 /* ActivityShareSheet.swift in Sources */,
 				9683C9DEF6C6B412DF0F2840 /* AppRouter.swift in Sources */,
 				EF905C3B074A0649E423A878 /* ContentView.swift in Sources */,
@@ -626,6 +727,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DD1B3505EB0C34885368D5F8 /* ClipInviteTests.swift in Sources */,
+				05FEBD2F793466A6FB5E221B /* ClipInvite.swift in Sources */,
 				B9CC3AB6C688B89A09EB1B84 /* PasswordLookalikes.swift in Sources */,
 				9C830A5685A5A1B9467E7D32 /* PasswordLookalikesTests.swift in Sources */,
 				860D4EE6DFD9DD840966F5F0 /* Plan.swift in Sources */,
@@ -643,6 +746,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		517AD1776A367253CDDA00FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F17401268AC7B3AA6279A23E /* ClipInvite.swift in Sources */,
+				A595D7DA5CF5845BD5124A66 /* SignPalette.swift in Sources */,
+				4ED84DF6111E8847034C9150 /* WifiSnapClipApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -653,6 +766,14 @@
 			);
 			target = 2FD694232809874B96424145 /* WifiSnapWidget */;
 			targetProxy = 8AFB8E194A592C28F50AD17A /* PBXContainerItemProxy */;
+		};
+		9FAE3F022FED321B7F1AD895 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilters = (
+				ios,
+			);
+			target = 69A37BF30A5C0F99A66FA78A /* WifiSnapClip */;
+			targetProxy = 426FD2151AA4617054E5A853 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -908,6 +1029,64 @@
 			};
 			name = Release;
 		};
+		E66D02BD528CCED82B95D2FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = WifiSnapClip/WifiSnapClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WifiSnapClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "마이파이";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.wifisnap.Clip;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		ACCC851FD77D7359D1122A07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = WifiSnapClip/WifiSnapClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WifiSnapClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "마이파이";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.wifisnap.Clip;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -947,6 +1126,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		8F95E3013A5254EC42DF65E5 /* Build configuration list for PBXNativeTarget "WifiSnapClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E66D02BD528CCED82B95D2FA /* Debug */,
+				ACCC851FD77D7359D1122A07 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -955,7 +1143,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.95.0;
+				minimumVersion = 3.95.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

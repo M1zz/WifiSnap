@@ -22,7 +22,7 @@ settings:
 packages:
   LeeoKit:
     url: https://github.com/M1zz/LeeoKit.git
-    majorVersion: 3.95.0
+    majorVersion: 3.95.1
 
 # ⚠️ 스킴(xcshareddata/xcschemes)은 손으로 관리한다. WifiSnap 스킴의 실행에 StoreKit 설정
 #    (WifiSnap.storekit)이 붙어 있어 시뮬레이터에서 요금제 구매를 시험할 수 있다.
@@ -85,6 +85,9 @@ targets:
         destinationFilters: [macOS]
     dependencies:
       - target: WifiSnapWidget
+        destinationFilters: [iOS]
+      # 앱 클립 — 친구가 보낸 링크로 앱 없이 와이파이에 붙는다 (→ WifiSnapClip, Models/ClipInvite.swift)
+      - target: WifiSnapClip
         destinationFilters: [iOS]
       - package: LeeoKit
     # CFBundleURLTypes(위젯 딥링크)는 INFOPLIST_KEY_* 로 넣을 수 없어 Info.plist를 명시한다
@@ -153,6 +156,7 @@ targets:
       - path: WifiSnap/Services/SSIDMatcher.swift
       - path: WifiSnap/Services/PasswordLookalikes.swift
       - path: WifiSnap/Services/QRCodeGenerator.swift
+      - path: WifiSnap/Models/ClipInvite.swift
       # 칸 · 상품 · 페이월 전 사용자 판정 (StoreKit 화면 없이 순수 규칙만)
       - path: WifiSnap/Store/Plan.swift
     settings:
@@ -193,3 +197,31 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1"
         SKIP_INSTALL: YES
+
+  # 앱 클립 — 친구가 보낸 링크(Apple 기본 앱 클립 주소)를 누르면 앱 없이 와이파이 이름을 보고 한 번 눌러 붙는다.
+  # 작게 둔다: LeeoKit 없이 링크 · 화면 · 색만. 앱 클립도 핫스팟 설정 권한을 쓸 수 있다(Apple 문서).
+  # ⚠️ 이 프로젝트의 pbxproj 는 손으로도 고쳐져 있다(AppIcon.icon 등) — xcodegen generate 전에 차이를 본다.
+  WifiSnapClip:
+    type: application.on-demand-install-capable
+    platform: iOS
+    sources:
+      - path: WifiSnapClip
+        excludes:
+          - Info.plist
+          - WifiSnapClip.entitlements
+      - path: WifiSnap/Models/ClipInvite.swift
+      - path: WifiSnap/Shared/SignPalette.swift
+      - path: WifiSnap/Shared/Palette.xcassets
+      - path: WifiSnap/Assets.xcassets
+      - path: WifiSnap/AppIcon.icon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leeo.wifisnap.Clip
+        CODE_SIGN_ENTITLEMENTS: WifiSnapClip/WifiSnapClip.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: WifiSnapClip/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: 마이파이
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"

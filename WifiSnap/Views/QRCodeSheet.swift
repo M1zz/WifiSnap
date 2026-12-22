@@ -49,6 +49,15 @@ struct QRCodeSheet: View {
                     }
                     .buttonStyle(.signboard)
                     .padding(.horizontal)
+
+                    // 친구에게 링크로 — 앱 없이 열려 한 번 눌러 붙는다 (→ ClipInvite.swift)
+                    if let invite = ClipInvite(ssid: ssid, password: password) {
+                        ShareLink(item: invite.url, message: Text("누르면 앱 없이 바로 이 와이파이에 붙어요.")) {
+                            Label("친구에게 링크로 보내기", systemImage: "link")
+                        }
+                        .buttonStyle(.chip)
+                        .padding(.horizontal)
+                    }
                 } else {
                     ContentUnavailableView("QR 생성 실패",
                                            systemImage: "qrcode",

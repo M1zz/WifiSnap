@@ -141,6 +141,8 @@ struct ContentView: View {
         .onAppear {
             currentNetwork.refresh()
             scanExpanded = (connectedSaved == nil)
+            // 앱 클립에서 받은 와이파이가 있으면 입력 칸에 그대로 넣어 둔다 (앱을 받아 처음 연 때)
+            openInvite(ClipInvite.takeFromClip())
             #if DEBUG
             applyScreenshotScene()
             #endif
@@ -191,6 +193,8 @@ struct ContentView: View {
             Text("받은 와이파이: \(incoming.spots.count)곳\n내 목록과 지도에 더할까요?")
         }
         .onOpenURL(perform: handleDeepLink)
+        // 친구가 보낸 와이파이 링크 — 앱이 깔려 있으면 앱 클립 대신 여기로 온다 (→ ClipInvite.swift)
+        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { openInvite(ClipInvite(url: $0.webpageURL)) }
         // 할인 기간이면 앱을 연 뒤 한 번 할인 배너를 띄운다. 단추는 요금제를 연다 (LeeoKit).
         .leeoSaleBanner { if activeSheet == nil { activeSheet = .paywall(nil) } }
         .fullScreenCover(isPresented: $showOnboarding) {
@@ -585,10 +589,18 @@ struct ContentView: View {
         }
     }
 
+    /// 친구가 링크로 보낸 와이파이 — 이름 · 비밀번호를 채운 입력 카드를 연다. '연결' 한 번이면 붙는다.
+    private func openInvite(_ invite: ClipInvite?) {
+        guard let invite else { return }
+        activeSheet = nil
+        startManualEntry(ssid: invite.ssid, password: invite.password)
+        withAnimation(.snappy) { scanExpanded = true }
+    }
+
     /// 손으로 아이디·비밀번호를 적는 카드를 연다. 이름을 알고 있으면(지금 연결된 와이파이) 채워 둔다.
-    private func startManualEntry(ssid: String = "") {
+    private func startManualEntry(ssid: String = "", password: String = "") {
         manualEntry = true
-        credentials = WifiCredentials(ssid: ssid, password: "")
+        credentials = WifiCredentials(ssid: ssid, password: password)
         ssidCandidates = []    // 스캔 후보는 직접 입력 모드와 무관
         scanTokens = []
         connectRetry = ConnectRetry()

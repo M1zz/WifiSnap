@@ -19,6 +19,9 @@ extension WifiSnapSpec {
         // 새 디자인은 스위치를 켠 사람만 먼저 본다 (→ Views/ContentView.swift 의 newDesign)
         .newDesign(),
         // MARK: 만들고 있어요
+        .init(id: "invite.clip", status: .building,
+              title: NSLocalizedString("친구에게 링크로 와이파이 보내기", comment: "Roadmap item: invite.clip"),
+              detail: NSLocalizedString("링크를 누르면 앱 없이 와이파이 이름이 뜨고, 한 번 눌러 바로 붙어요.", comment: "Roadmap item detail: invite.clip")),
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: a11y.voiceover"),
               detail: NSLocalizedString("화면 읽기 기능이 와이파이 정보와 단추를 빠짐없이, 알맞은 순서로 읽어 줘요.", comment: "Roadmap item detail: a11y.voiceover")),
