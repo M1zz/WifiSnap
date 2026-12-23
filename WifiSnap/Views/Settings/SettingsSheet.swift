@@ -45,8 +45,6 @@ struct SettingsSheet: View {
     private var planSection: some View {
         Section {
             if showsPlan { planRows }
-            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
-            LeeoMemberCardRow<WifiSnapSpec>()
             // 개발자 응원하기(팁): 판매 중인 팁이 없으면 그리지 않는다
             LeeoTipJarLink<WifiSnapSpec>(tipJar: WifiSnapSpec.tipJar)
             if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
@@ -61,15 +59,18 @@ struct SettingsSheet: View {
 
     @ViewBuilder
     private var planRows: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(planTitle)
-                .font(.headline)
-                .foregroundStyle(Color.ink)
-            Text(planNote)
-                .font(.body)
-                .foregroundStyle(Color.subInk)
+        // 산 사람은 눌러서 내 회원 카드로 들어간다
+        LeeoPlanLink<WifiSnapSpec> {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(planTitle)
+                    .font(.headline)
+                    .foregroundStyle(Color.ink)
+                Text(planNote)
+                    .font(.body)
+                    .foregroundStyle(Color.subInk)
+            }
+            .padding(.vertical, 2)
         }
-        .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
 
         if purchases.tier < .pro {
