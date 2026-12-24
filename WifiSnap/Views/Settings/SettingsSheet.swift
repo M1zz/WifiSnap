@@ -60,7 +60,7 @@ struct SettingsSheet: View {
     @ViewBuilder
     private var planRows: some View {
         // 산 사람은 눌러서 내 회원 카드로 들어간다
-        LeeoPlanLink<WifiSnapSpec> {
+        LeeoPlanLink<WifiSnapSpec>(purchases.tier.plan) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(planTitle)
                     .font(.headline)
@@ -70,6 +70,8 @@ struct SettingsSheet: View {
                     .foregroundStyle(Color.subInk)
             }
             .padding(.vertical, 2)
+        } plans: {
+            PaywallView()
         }
         .accessibilityElement(children: .combine)
 

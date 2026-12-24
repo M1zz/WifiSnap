@@ -384,19 +384,19 @@ struct PlanComparisonTable: View {
         return [
             Row(title: String(localized: "찍어서 연결"), free: .yes, plus: .yes, pro: .yes),
             Row(title: String(localized: "QR 공유 · 핫스팟"), free: .yes, plus: .yes, pro: .yes),
-            Row(title: String(localized: "저장한 와이파이"), feature: .unlimitedNetworks,
+            Row(title: ProFeature.unlimitedNetworks.title, feature: .unlimitedNetworks,
                 free: .count(FreeLimit.savedNetworks), plus: .unlimited, pro: .unlimited),
-            Row(title: String(localized: "손님 안내판"), feature: .unlimitedSigns,
+            Row(title: ProFeature.unlimitedSigns.title, feature: .unlimitedSigns,
                 free: .count(FreeLimit.signs), plus: .unlimited, pro: .unlimited),
-            Row(title: String(localized: "안내판 테마"), feature: .allThemes,
+            Row(title: ProFeature.allThemes.title, feature: .allThemes,
                 free: .count(FreeLimit.themeIDs.count), plus: .count(themes), pro: .count(themes)),
-            Row(title: String(localized: "가게 이름 · 문구 · 라벨"), feature: .signText, free: .no, plus: .yes, pro: .yes),
-            Row(title: String(localized: "A4 포스터"), feature: .a4Poster, free: .no, plus: .yes, pro: .yes),
+            Row(title: ProFeature.signText.title, feature: .signText, free: .no, plus: .yes, pro: .yes),
+            Row(title: ProFeature.a4Poster.title, feature: .a4Poster, free: .no, plus: .yes, pro: .yes),
             Row(title: String(localized: "이미지 저장 · 인쇄"), free: .yes, plus: .yes, pro: .yes),
-            Row(title: String(localized: "QR 위젯"), feature: .widget, free: .no, plus: .no, pro: .yes),
-            Row(title: String(localized: "연결했던 곳 지도"), feature: .map, free: .no, plus: .no, pro: .yes),
-            Row(title: String(localized: "단축어 · Siri"), feature: .shortcuts, free: .no, plus: .no, pro: .yes),
-            Row(title: String(localized: "캡처로 목록 가져오기"), feature: .captureImport, free: .no, plus: .no, pro: .yes),
+            Row(title: ProFeature.widget.title, feature: .widget, free: .no, plus: .no, pro: .yes),
+            Row(title: ProFeature.map.title, feature: .map, free: .no, plus: .no, pro: .yes),
+            Row(title: ProFeature.shortcuts.title, feature: .shortcuts, free: .no, plus: .no, pro: .yes),
+            Row(title: ProFeature.captureImport.title, feature: .captureImport, free: .no, plus: .no, pro: .yes),
         ]
     }
 
@@ -511,5 +511,49 @@ struct ProLockBadge: View {
     /// "잠김, Plus에서 열려요" — 잠긴 단추의 VoiceOver 안내.
     static func spoken(_ feature: ProFeature) -> String {
         String(localized: "잠김, \(feature.tier == .pro ? "Pro" : "Plus")에서 열려요")
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension ProFeature {
+    /// 페이월 비교표와 회원 카드 화면이 함께 읽는 이름.
+    var title: String {
+        switch self {
+        case .unlimitedNetworks: String(localized: "저장한 와이파이")
+        case .unlimitedSigns: String(localized: "손님 안내판")
+        case .allThemes: String(localized: "안내판 테마")
+        case .signText: String(localized: "가게 이름 · 문구 · 라벨")
+        case .a4Poster: String(localized: "A4 포스터")
+        case .widget: String(localized: "QR 위젯")
+        case .map: String(localized: "연결했던 곳 지도")
+        case .shortcuts: String(localized: "단축어 · Siri")
+        case .captureImport: String(localized: "캡처로 목록 가져오기")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .unlimitedNetworks: "wifi"
+        case .unlimitedSigns: "doc.on.doc"
+        case .allThemes: "paintpalette"
+        case .signText: "textformat"
+        case .a4Poster: "printer"
+        case .widget: "qrcode"
+        case .map: "map"
+        case .shortcuts: "mic.fill"
+        case .captureImport: "text.viewfinder"
+        }
+    }
+}
+
+extension ProTier {
+    /// 무료면 nil. 새로 열린 것부터, 아래 칸에서 열린 것까지 적는다.
+    var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: self == .pro ? "Pro" : "Plus",
+                        features: ProFeature.allCases.filter { $0.tier <= self }
+                            .sorted { $0.tier > $1.tier }
+                            .map { .init(icon: $0.systemImage, title: $0.title) })
     }
 }
