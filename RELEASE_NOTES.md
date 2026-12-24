@@ -3,6 +3,133 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+앱이 없는 친구에게도 링크로 와이파이를 보내요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (en, en)
+
+Send Wi-Fi by link to friends without the app
+Plus and Pro members get a card in Settings
+
+### App Store (en-GB)
+
+Send Wi-Fi by link to friends without the app
+Plus and Pro members get a card in Settings
+
+### App Store (zh-Hans, zh-Hans)
+
+没装应用的朋友也能通过链接收到 Wi-Fi
+Plus 和 Pro 用户可在设置中查看会员卡
+
+### App Store (zh-Hant, zh-Hant)
+
+沒裝 App 的朋友也能透過連結收到 Wi-Fi
+Plus 和 Pro 用戶可在設定中查看會員卡
+
+### App Store (ja, ja)
+
+アプリがない友だちにもリンクでWi-Fiを送れます
+PlusとProの方は設定で会員カードを見られます
+
+### App Store (Russian, ru)
+
+Отправляйте Wi-Fi ссылкой друзьям без приложения
+У владельцев Plus и Pro есть карта в настройках
+
+### App Store (Spanish, es)
+
+Envía el wifi por enlace a quien no tiene la app
+Con Plus o Pro tienes tu tarjeta en Ajustes
+
+### App Store (German, de)
+
+WLAN per Link an Freunde ohne die App senden
+Mit Plus oder Pro gibt es eine Mitgliedskarte
+
+### App Store (French, fr)
+
+Envoyez le Wi-Fi par lien, même sans l’app
+Avec Plus ou Pro, votre carte est dans Réglages
+
+### App Store (Italian, it)
+
+Invia il Wi-Fi con un link a chi non ha l’app
+Con Plus o Pro hai la tua tessera in Impostazioni
+
+### App Store (pt-BR, pt-BR)
+
+Envie o Wi-Fi por link a quem não tem o app
+Quem tem Plus ou Pro vê seu cartão nos Ajustes
+
+### App Store (Thai, th)
+
+ส่ง Wi-Fi ทางลิงก์ให้เพื่อนที่ไม่มีแอปได้
+ผู้ใช้ Plus และ Pro ดูบัตรสมาชิกได้ในการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Gửi Wi-Fi qua liên kết cho bạn chưa có app
+Người dùng Plus và Pro có thẻ hội viên ở Cài đặt
+
+### App Store (Czech, cs)
+
+Pošlete Wi-Fi odkazem i přátelům bez aplikace
+S Plus nebo Pro máte v Nastavení členskou kartu
+
+### App Store (Danish, da)
+
+Send Wi-Fi via link til venner uden appen
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Greek, el)
+
+Στείλε Wi-Fi με σύνδεσμο και χωρίς την εφαρμογή
+Με Plus ή Pro έχεις κάρτα μέλους στις Ρυθμίσεις
+
+### App Store (Finnish, fi)
+
+Lähetä Wi-Fi linkillä myös ilman appia
+Plus- ja Pro-käyttäjillä on jäsenkortti
+
+### App Store (Indonesian, id)
+
+Kirim Wi-Fi lewat tautan ke teman tanpa app
+Pengguna Plus dan Pro punya kartu di Pengaturan
+
+### App Store (Norwegian, nb)
+
+Send Wi-Fi via lenke til venner uten appen
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Dutch, nl)
+
+Stuur wifi via een link naar vrienden zonder app
+Met Plus of Pro heb je een ledenkaart
+
+### App Store (Polish, pl)
+
+Wyślij Wi-Fi linkiem znajomym bez aplikacji
+Masz Plus lub Pro? Karta czeka w Ustawieniach
+
+### App Store (Swedish, sv)
+
+Skicka wifi via länk till vänner utan appen
+Med Plus eller Pro får du ett medlemskort
+
+### App Store (Turkish, tr)
+
+Uygulaması olmayana da bağlantıyla Wi-Fi gönderin
+Plus ve Pro kullanıcılarının kartı Ayarlar'da
+
+### App Store (Arabic, ar)
+
+أرسل الواي فاي برابط لمن ليس لديه التطبيق
+لمشتركي Plus وPro بطاقة عضوية في الإعدادات
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)
