@@ -48,7 +48,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un amigo te ha enviado una red wifi"
+            "value" : "Un amigo te ha enviado una red Wi-Fi"
           }
         },
         "fi" : {
@@ -66,7 +66,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teman mengirimkan Wi-Fi untukmu"
+            "value" : "Teman mengirimi Anda Wi-Fi"
           }
         },
         "it" : {
@@ -102,7 +102,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um amigo te enviou um Wi-Fi"
+            "value" : "Um amigo enviou um Wi-Fi para você"
           }
         },
         "ru" : {
@@ -114,7 +114,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En vän har skickat ett wifi till dig"
+            "value" : "En vän har skickat ett Wi-Fi till dig"
           }
         },
         "th" : {
@@ -126,19 +126,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir arkadaşın sana Wi-Fi gönderdi"
+            "value" : "Bir arkadaşınız size Wi-Fi gönderdi"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn bè đã gửi Wi-Fi cho bạn"
+            "value" : "Một người bạn đã gửi Wi-Fi cho bạn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "朋友给你发来了无线网络"
+            "value" : "朋友给你发来了 Wi-Fi"
           }
         },
         "zh-Hant" : {
@@ -196,7 +196,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conectarse"
+            "value" : "Conectar"
           }
         },
         "fi" : {
@@ -214,7 +214,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hubungkan"
+            "value" : "Sambungkan"
           }
         },
         "it" : {
@@ -286,13 +286,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加入"
+            "value" : "连接"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加入"
+            "value" : "連線"
           }
         }
       }
@@ -362,7 +362,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menghubungkan…"
+            "value" : "Menyambungkan…"
           }
         },
         "it" : {
@@ -434,13 +434,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在加入…"
+            "value" : "正在连接…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在加入…"
+            "value" : "連線中…"
           }
         }
       }
@@ -492,7 +492,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Red wifi añadida"
+            "value" : "Red Wi-Fi añadida"
           }
         },
         "fi" : {
@@ -558,7 +558,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wifi har lagts till"
+            "value" : "Wi-Fi har lagts till"
           }
         },
         "th" : {
@@ -582,7 +582,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已添加无线网络"
+            "value" : "已添加 Wi-Fi"
           }
         },
         "zh-Hant" : {
@@ -718,7 +718,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parola"
+            "value" : "Şifre"
           }
         },
         "vi" : {
@@ -866,7 +866,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parolayı kopyala"
+            "value" : "Şifreyi kopyala"
           }
         },
         "vi" : {
@@ -1084,7 +1084,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta red wifi no tiene contraseña"
+            "value" : "Esta red Wi-Fi no tiene contraseña"
           }
         },
         "fi" : {
@@ -1150,7 +1150,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det här wifi-nätverket har inget lösenord"
+            "value" : "Det här Wi-Fi-nätverket har inget lösenord"
           }
         },
         "th" : {
@@ -1174,7 +1174,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这个无线网络无需密码"
+            "value" : "这个 Wi-Fi 无需密码"
           }
         },
         "zh-Hant" : {
@@ -1265,6 +1265,12 @@
             "value" : "つながらないときは、パスワードをコピーして「設定 › Wi-Fi」でこのネットワークを選び、貼り付けてください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안 붙으면 비밀번호를 복사해 설정 › Wi-Fi에서 이 이름을 골라 붙여 넣어 주세요."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1292,7 +1298,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если не подключилось, скопируйте пароль, выберите эту сеть в «Настройки › Wi-Fi» и вставьте его."
+            "value" : "Если подключиться не удалось, скопируйте пароль, выберите эту сеть в «Настройки › Wi-Fi» и вставьте его."
           }
         },
         "sv" : {
@@ -1310,7 +1316,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlanmazsa parolayı kopyala, Ayarlar › Wi-Fi'da bu ağı seç ve yapıştır."
+            "value" : "Bağlanmazsa şifreyi kopyalayın, Ayarlar › Wi-Fi bölümünde bu ağı seçip yapıştırın."
           }
         },
         "vi" : {
@@ -1386,7 +1392,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hae appi"
+            "value" : "Hae sovellus"
           }
         },
         "fr" : {
@@ -1528,7 +1534,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No has recibido ninguna red wifi"
+            "value" : "No has recibido ninguna red Wi-Fi"
           }
         },
         "fi" : {
@@ -1564,7 +1570,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen Wi-Fi mottatt"
+            "value" : "Ikke mottatt noe Wi-Fi"
           }
         },
         "nl" : {
@@ -1588,13 +1594,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wi-Fi не получен"
+            "value" : "Нет полученных сетей Wi-Fi"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inget wifi mottaget"
+            "value" : "Inget Wi-Fi mottaget"
           }
         },
         "th" : {
@@ -1618,7 +1624,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有收到无线网络"
+            "value" : "没有收到 Wi-Fi"
           }
         },
         "zh-Hant" : {
@@ -1664,7 +1670,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the link your friend sent again."
+            "value" : "Open the link from your friend again."
           }
         },
         "en-GB" : {
@@ -1694,7 +1700,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka lagi tautan yang dikirim temanmu."
+            "value" : "Buka lagi tautan yang dikirim teman Anda."
           }
         },
         "it" : {
@@ -1754,7 +1760,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arkadaşının gönderdiği bağlantıyı yeniden aç."
+            "value" : "Arkadaşınızın gönderdiği bağlantıyı yeniden açın."
           }
         },
         "vi" : {
@@ -1794,7 +1800,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryk på “Tilslut” i bekræftelsen."
+            "value" : "Tryk på “Forbind” i bekræftelsesvinduet."
           }
         },
         "de" : {
@@ -1806,7 +1812,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πατήστε «Σύνδεση» στο παράθυρο επιβεβαίωσης."
+            "value" : "Πατήστε «Είσοδος» στο παράθυρο επιβεβαίωσης."
           }
         },
         "en" : {
@@ -1824,13 +1830,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca «Conectarse» en el aviso de confirmación."
+            "value" : "Toca «Acceder» en el aviso de confirmación."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Napauta vahvistusikkunassa ”Yhdistä”."
+            "value" : "Napauta vahvistusikkunassa ”Liity”."
           }
         },
         "fr" : {
@@ -1842,13 +1848,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketuk “Hubungkan” di jendela konfirmasi."
+            "value" : "Ketuk “Gabung” di jendela konfirmasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocca «Connetti» nella finestra di conferma."
+            "value" : "Tocca «Accedi» nella finestra di conferma."
           }
         },
         "ja" : {
@@ -1860,7 +1866,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trykk på «Koble til» i bekreftelsen."
+            "value" : "Trykk på «Koble til» i bekreftelsesvinduet."
           }
         },
         "nl" : {
@@ -1872,7 +1878,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuknij „Połącz” w oknie potwierdzenia."
+            "value" : "Dotknij „Przyłącz się” w oknie potwierdzenia."
           }
         },
         "pt-BR" : {
@@ -1890,19 +1896,19 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck på ”Anslut” i bekräftelsen."
+            "value" : "Tryck på ”Anslut” i bekräftelsefönstret."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แตะ “เชื่อมต่อ” ในหน้าต่างยืนยัน"
+            "value" : "แตะ “เข้าร่วม” ในหน้าต่างยืนยัน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onay penceresinde “Bağlan”a dokun."
+            "value" : "Onay penceresinde “Katıl”a dokunun."
           }
         },
         "vi" : {
@@ -1978,7 +1984,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yhteys ei onnistunut. Varmista, että olet kantaman sisällä."
+            "value" : "Yhdistäminen ei onnistunut. Varmista, että olet kantaman sisällä."
           }
         },
         "fr" : {
@@ -1990,7 +1996,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gagal tersambung. Pastikan kamu dalam jangkauan sinyal."
+            "value" : "Gagal tersambung. Pastikan Anda berada dalam jangkauan sinyal."
           }
         },
         "it" : {
@@ -2026,7 +2032,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível conectar. Verifique se você está no alcance."
+            "value" : "Não foi possível conectar. Verifique se você está ao alcance da rede."
           }
         },
         "ru" : {
@@ -2038,7 +2044,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det gick inte att ansluta. Kontrollera att du är inom räckhåll."
+            "value" : "Det gick inte att ansluta. Kontrollera att du är inom räckvidd."
           }
         },
         "th" : {
@@ -2050,13 +2056,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlanılamadı. Kapsama alanında olduğundan emin ol."
+            "value" : "Bağlanılamadı. Kapsama alanında olduğunuzdan emin olun."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không kết nối được. Hãy kiểm tra bạn có trong vùng phủ sóng."
+            "value" : "Không kết nối được. Hãy kiểm tra xem bạn có đang trong vùng phủ sóng không."
           }
         },
         "zh-Hans" : {

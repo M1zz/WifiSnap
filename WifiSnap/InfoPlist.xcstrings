@@ -160,7 +160,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يستخدم MyFi الكاميرا لقراءة اسم الشبكة وكلمة السر من لوحة الواي فاي التي تصوّرها."
+            "value" : "يستخدم MyFi الكاميرا لقراءة اسم الشبكة وكلمة السر من لوحة Wi-Fi التي تصوّرها."
           }
         },
         "cs" : {
@@ -238,7 +238,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "와이파이 안내판을 촬영해 아이디와 비밀번호를 인식합니다."
+            "value" : "와이파이 안내문을 촬영해 아이디와 비밀번호를 인식합니다."
           }
         },
         "nb" : {
@@ -250,7 +250,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wordt gebruikt om wifi-bordjes te fotograferen en de netwerknaam en het wachtwoord te herkennen."
+            "value" : "Wordt gebruikt om wifibordjes te fotograferen en de netwerknaam en het wachtwoord te herkennen."
           }
         },
         "pl" : {
@@ -314,13 +314,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مطلوب لمعرفة اسم شبكة الواي فاي المتصل بها حاليًا."
+            "value" : "مطلوب لمعرفة اسم شبكة Wi-Fi المتصل بها حاليًا."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je potřeba k ověření názvu sítě Wi-Fi, ke které jste právě připojeni."
+            "value" : "Je potřeba ke zjištění názvu sítě Wi-Fi, ke které je zařízení právě připojené."
           }
         },
         "da" : {
@@ -362,7 +362,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarvitaan sen Wi-Fi-verkon nimen tarkistamiseen, johon olet yhdistänyt."
+            "value" : "Tarvitaan sen Wi-Fi-verkon nimen tarkistamiseen, johon olet yhteydessä."
           }
         },
         "fr" : {
@@ -380,7 +380,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve per verificare il nome della rete Wi-Fi a cui sei connesso."
+            "value" : "Serve per verificare il nome della rete Wi-Fi in uso."
           }
         },
         "ja" : {
@@ -404,19 +404,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nodig om de naam te controleren van het wifi-netwerk waarmee je verbonden bent."
+            "value" : "Nodig om de naam te controleren van het wifinetwerk waarmee je verbonden bent."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrzebne do sprawdzenia nazwy sieci Wi-Fi, z którą jesteś połączony."
+            "value" : "Potrzebne do sprawdzenia nazwy bieżącej sieci Wi-Fi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necessária para verificar o nome da rede Wi-Fi à qual você está conectado."
+            "value" : "Necessária para verificar o nome da rede Wi-Fi conectada no momento."
           }
         },
         "ru" : {
@@ -468,13 +468,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مطلوب لمعرفة اسم شبكة الواي فاي المتصل بها حاليًا."
+            "value" : "مطلوب لمعرفة اسم شبكة Wi-Fi المتصل بها حاليًا."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je potřeba k ověření názvu sítě Wi-Fi, ke které jste právě připojeni."
+            "value" : "Je potřeba ke zjištění názvu sítě Wi-Fi, ke které je zařízení právě připojené."
           }
         },
         "da" : {
@@ -516,7 +516,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarvitaan sen Wi-Fi-verkon nimen tarkistamiseen, johon olet yhdistänyt."
+            "value" : "Tarvitaan sen Wi-Fi-verkon nimen tarkistamiseen, johon olet yhteydessä."
           }
         },
         "fr" : {
@@ -534,7 +534,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve per verificare il nome della rete Wi-Fi a cui sei connesso."
+            "value" : "Serve per verificare il nome della rete Wi-Fi in uso."
           }
         },
         "ja" : {
@@ -558,19 +558,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nodig om de naam te controleren van het wifi-netwerk waarmee je verbonden bent."
+            "value" : "Nodig om de naam te controleren van het wifinetwerk waarmee je verbonden bent."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrzebne do sprawdzenia nazwy sieci Wi-Fi, z którą jesteś połączony."
+            "value" : "Potrzebne do sprawdzenia nazwy bieżącej sieci Wi-Fi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necessária para verificar o nome da rede Wi-Fi à qual você está conectado."
+            "value" : "Necessária para verificar o nome da rede Wi-Fi conectada no momento."
           }
         },
         "ru" : {

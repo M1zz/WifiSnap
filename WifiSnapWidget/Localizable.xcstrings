@@ -18,7 +18,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-widget med Pro"
+            "value" : "QR-widget kræver Pro"
           }
         },
         "de" : {
@@ -36,13 +36,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR widget is Pro"
+            "value" : "QR widget needs Pro"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR widget is Pro"
+            "value" : "QR widget needs Pro"
           }
         },
         "es" : {
@@ -54,7 +54,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-widget Prossa"
+            "value" : "QR-widgetti kuuluu Prohon"
           }
         },
         "fr" : {
@@ -66,7 +66,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widget QR di Pro"
+            "value" : "Widget QR khusus Pro"
           }
         },
         "it" : {
@@ -90,7 +90,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-widget med Pro"
+            "value" : "QR-widgeten krever Pro"
           }
         },
         "nl" : {
@@ -120,7 +120,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-widget med Pro"
+            "value" : "QR-widgeten kräver Pro"
           }
         },
         "th" : {
@@ -132,7 +132,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR widget’ı Pro’da"
+            "value" : "QR araç takımı Pro’da"
           }
         },
         "vi" : {
@@ -150,7 +150,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR 碼小工具需 Pro"
+            "value" : "QR Code 小工具需 Pro"
           }
         }
       }
@@ -262,7 +262,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte uma vez no app e o QR aparece aqui"
+            "value" : "Conecte-se uma vez pelo app e o QR aparece aqui"
           }
         },
         "ru" : {
@@ -314,7 +314,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "واي فاي"
+            "value" : "Wi-Fi"
           }
         },
         "cs" : {
@@ -468,7 +468,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رمز QR للواي فاي"
+            "value" : "رمز QR لشبكة Wi-Fi"
           }
         },
         "cs" : {
@@ -480,7 +480,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wi-Fi QR"
+            "value" : "Wi-Fi-QR"
           }
         },
         "de" : {
@@ -622,7 +622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختيار شبكة واي فاي"
+            "value" : "اختيار شبكة Wi-Fi"
           }
         },
         "cs" : {
@@ -782,25 +782,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte Wi-Fi, kterou chcete připnout k widgetu. Když nevyberete žádnou, zobrazí se ta, ke které jste se připojili naposledy."
+            "value" : "Vyberte Wi-Fi, kterou chcete připnout k widgetu. Když nevyberete žádnou, zobrazí se naposledy připojená."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg det Wi-Fi, der skal fastgøres til widgetten. Hvis du ikke vælger, vises det senest forbundne."
+            "value" : "Vælg det Wi-Fi, der skal fastgøres til widgetten. Hvis du ikke vælger, vises det, du senest har haft forbindelse til."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle das WLAN, das am Widget angeheftet werden soll. Ohne Auswahl zeigt es das zuletzt verbundene WLAN."
+            "value" : "Wähle das WLAN, das dauerhaft im Widget angezeigt werden soll. Ohne Auswahl zeigt es das zuletzt verbundene WLAN."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλέξτε το Wi-Fi που θα καρφιτσωθεί στο γραφικό στοιχείο. Αν δεν επιλέξετε, εμφανίζεται το πιο πρόσφατο στο οποίο συνδεθήκατε."
+            "value" : "Επιλέξτε το Wi-Fi που θα καρφιτσωθεί στο widget. Αν δεν επιλέξετε, εμφανίζεται αυτό στο οποίο συνδεθήκατε πιο πρόσφατα."
           }
         },
         "en" : {
@@ -824,7 +824,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valitse Wi-Fi, joka kiinnitetään widgetiin. Jos et valitse mitään, näytetään viimeksi yhdistetty."
+            "value" : "Valitse Wi-Fi-verkko, joka kiinnitetään widgettiin. Jos et valitse mitään, näytetään viimeksi yhdistetty verkko."
           }
         },
         "fr" : {
@@ -842,7 +842,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli la rete Wi-Fi da fissare al widget. Se non ne scegli nessuna, mostra l’ultima a cui ti sei connesso."
+            "value" : "Scegli la rete Wi-Fi da fissare al widget. Se non ne scegli nessuna, mostra quella della connessione più recente."
           }
         },
         "ja" : {
@@ -854,13 +854,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "위젯에 고정할 와이파이를 고릅니다. 고르지 않으면 가장 최근에 연결한 와이파이를 보여줍니다."
+            "value" : "위젯에 고정할 와이파이를 골라요. 고르지 않으면 가장 최근에 연결한 와이파이를 보여 줘요."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velg Wi-Fi-nettverket som skal festes til widgeten. Velger du ikke, vises det sist tilkoblede."
+            "value" : "Velg Wi-Fi-nettverket som skal festes til widgeten. Velger du ikke, vises det du sist koblet til."
           }
         },
         "nl" : {
@@ -890,7 +890,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Välj det Wi-Fi som ska fästas på widgeten. Väljer du inget visas det senast anslutna."
+            "value" : "Välj det Wi-Fi som ska fästas i widgeten. Väljer du inget visas det senast anslutna."
           }
         },
         "th" : {
@@ -902,13 +902,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widget’a sabitlenecek Wi-Fi’yi seçin. Seçmezseniz en son bağlandığınız gösterilir."
+            "value" : "Araç takımına sabitlenecek Wi-Fi’yi seçin. Seçmezseniz en son bağlandığınız gösterilir."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chọn Wi-Fi để ghim vào tiện ích. Nếu không chọn, sẽ hiện Wi-Fi bạn kết nối gần nhất."
+            "value" : "Chọn Wi-Fi để ghim vào tiện ích. Nếu không chọn, sẽ hiện Wi-Fi bạn kết nối gần đây nhất."
           }
         },
         "zh-Hans" : {
@@ -1014,7 +1014,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen lagret Wi-Fi"
+            "value" : "Ingen lagrede nettverk"
           }
         },
         "nl" : {
@@ -1084,13 +1084,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعرض رمز QR للشبكة المتصل بها الآن. المس مطولًا ثم اختر «تحرير الأداة» لتثبيت شبكة معيّنة."
+            "value" : "تعرض رمز QR للشبكة المتصل بها الآن. المس مطولًا ثم اختر «تعديل الأداة» لتثبيت شبكة معيّنة."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobrazí QR kód sítě Wi-Fi, ke které jste připojeni. Podržte a zvolte „Upravit widget“, pokud chcete připnout konkrétní síť."
+            "value" : "Zobrazí QR kód právě připojené sítě Wi-Fi. Podržte a zvolte „Upravit widget“, pokud chcete připnout konkrétní síť."
           }
         },
         "da" : {
@@ -1102,13 +1102,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt den QR-Code des WLANs, mit dem du verbunden bist. Gedrückt halten und „Widget bearbeiten“ wählen, um ein bestimmtes WLAN anzuheften."
+            "value" : "Zeigt den QR-Code des WLANs, mit dem du verbunden bist. Gedrückt halten und „Widget bearbeiten“ wählen, um ein bestimmtes WLAN festzulegen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δείχνει τον κωδικό QR του Wi-Fi στο οποίο είστε συνδεδεμένοι. Κρατήστε πατημένο και επιλέξτε «Επεξεργασία γραφικού στοιχείου» για να καρφιτσώσετε συγκεκριμένο δίκτυο."
+            "value" : "Δείχνει τον κωδικό QR του Wi-Fi στο οποίο είστε συνδεδεμένοι. Κρατήστε πατημένο και επιλέξτε «Επεξεργασία widget» για να καρφιτσώσετε συγκεκριμένο δίκτυο."
           }
         },
         "en" : {
@@ -1132,7 +1132,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näyttää sen Wi-Fi-verkon QR-koodin, johon olet yhdistänyt. Pidä painettuna ja valitse ”Muokkaa widgetiä”, jos haluat kiinnittää tietyn verkon."
+            "value" : "Näyttää sen Wi-Fi-verkon QR-koodin, johon olet yhteydessä. Pidä painettuna ja valitse ”Muokkaa widgettiä”, jos haluat kiinnittää tietyn verkon."
           }
         },
         "fr" : {
@@ -1150,7 +1150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra il QR della rete Wi-Fi a cui sei connesso. Tieni premuto e scegli «Modifica widget» per fissare una rete specifica."
+            "value" : "Mostra il QR della rete Wi-Fi in uso. Tieni premuto e scegli «Modifica widget» per fissare una rete specifica."
           }
         },
         "ja" : {
@@ -1162,7 +1162,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 연결된 와이파이의 QR을 보여줍니다. 길게 눌러 '위젯 편집'에서 특정 와이파이로 고정할 수도 있어요."
+            "value" : "지금 연결된 와이파이의 QR을 보여 줘요. 길게 눌러 '위젯 편집'에서 특정 와이파이로 고정할 수도 있어요."
           }
         },
         "nb" : {
@@ -1174,19 +1174,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toont de QR-code van het wifi-netwerk waarmee je verbonden bent. Houd ingedrukt en kies ‘Wijzig widget’ om een specifiek netwerk vast te zetten."
+            "value" : "Toont de QR-code van het wifinetwerk waarmee je verbonden bent. Houd ingedrukt en kies ‘Wijzig widget’ om een specifiek netwerk vast te zetten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje kod QR sieci Wi-Fi, z którą jesteś połączony. Przytrzymaj i wybierz „Edytuj widżet”, aby przypiąć konkretną sieć."
+            "value" : "Pokazuje kod QR bieżącej sieci Wi-Fi. Przytrzymaj i wybierz „Edytuj widżet”, aby przypiąć konkretną sieć."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra o QR da rede Wi-Fi à qual você está conectado. Mantenha pressionado e escolha «Editar Widget» para fixar uma rede específica."
+            "value" : "Mostra o QR da rede Wi-Fi conectada no momento. Mantenha pressionado e escolha “Editar Widget” para fixar uma rede específica."
           }
         },
         "ru" : {
@@ -1210,7 +1210,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlı olduğunuz Wi-Fi’nin QR kodunu gösterir. Belirli bir ağı sabitlemek için basılı tutup “Widget’ı Düzenle”yi seçin."
+            "value" : "Bağlı olduğunuz Wi-Fi’nin QR kodunu gösterir. Belirli bir ağı sabitlemek için basılı tutup “Araç Takımını Düzenle”yi seçin."
           }
         },
         "vi" : {
@@ -1334,7 +1334,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Połączono teraz"
+            "value" : "Aktualne połączenie"
           }
         },
         "pt-BR" : {
@@ -1404,7 +1404,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peg kameraet på den for at forbinde"
+            "value" : "Peg kameraet på den for at få forbindelse"
           }
         },
         "de" : {
@@ -1416,7 +1416,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Στρέψτε την κάμερα για σύνδεση"
+            "value" : "Στρέψτε την κάμερα εδώ για σύνδεση"
           }
         },
         "en" : {
@@ -1488,7 +1488,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skieruj aparat, aby się połączyć"
+            "value" : "Skieruj aparat na kod, aby się połączyć"
           }
         },
         "pt-BR" : {
@@ -1518,7 +1518,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlanmak için kamerayı tutun"
+            "value" : "Bağlanmak için kamerayı koda tutun"
           }
         },
         "vi" : {
@@ -1654,7 +1654,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь — большой QR-код"
+            "value" : "Коснитесь, чтобы увеличить"
           }
         },
         "sv" : {
@@ -1684,7 +1684,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "点按查看大二维码"
+            "value" : "轻点查看大二维码"
           }
         },
         "zh-Hant" : {
@@ -1826,7 +1826,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widget’ta gösterilecek kayıtlı Wi-Fi ağı"
+            "value" : "Araç takımında gösterilecek kayıtlı Wi-Fi ağı"
           }
         },
         "vi" : {
@@ -1878,7 +1878,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αγγίξτε για περισσότερα"
+            "value" : "Πατήστε για περισσότερα"
           }
         },
         "en" : {
@@ -1950,7 +1950,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuknij, by dowiedzieć się więcej"
+            "value" : "Dotknij, by dowiedzieć się więcej"
           }
         },
         "pt-BR" : {
@@ -1962,7 +1962,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нажмите, чтобы узнать"
+            "value" : "Нажмите, чтобы узнать больше"
           }
         },
         "sv" : {
@@ -2008,7 +2008,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تصوير لوحة الواي فاي"
+            "value" : "تصوير لوحة Wi-Fi"
           }
         },
         "cs" : {
@@ -2092,7 +2092,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wifi-bordje fotograferen"
+            "value" : "Wifibordje fotograferen"
           }
         },
         "pl" : {
@@ -2140,7 +2140,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拍摄 Wi-Fi 提示"
+            "value" : "拍摄 Wi-Fi 提示牌"
           }
         },
         "zh-Hant" : {
@@ -2258,7 +2258,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Снять табличку"
+            "value" : "Фото таблички"
           }
         },
         "sv" : {
@@ -2276,13 +2276,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabela çek"
+            "value" : "Tabelayı çek"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chụp bảng"
+            "value" : "Chụp bảng Wi-Fi"
           }
         },
         "zh-Hans" : {
@@ -2294,7 +2294,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拍攝告示牌"
+            "value" : "拍攝告示"
           }
         }
       }
@@ -2310,13 +2310,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevře fotoaparát a vyfotí ceduli s Wi-Fi."
+            "value" : "Otevře fotoaparát a vyfotí tabulku s Wi-Fi."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbner kameraet, så du kan fotografere et Wi-Fi-skilt."
+            "value" : "Åbner kameraet, så du kan fotografere et Wi-Fi-opslag."
           }
         },
         "de" : {
@@ -2358,13 +2358,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre l’appareil photo pour photographier l’affichette Wi-Fi."
+            "value" : "Ouvre l’appareil photo pour photographier une affichette Wi-Fi."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Membuka kamera untuk memotret papan info Wi-Fi."
+            "value" : "Membuka kamera untuk memotret papan Wi-Fi."
           }
         },
         "it" : {
@@ -2379,10 +2379,16 @@
             "value" : "カメラを開いてWi-Fiの案内を撮影します。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라를 열어 와이파이 안내문을 찍어요."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpner kameraet så du kan ta bilde av et Wi-Fi-skilt."
+            "value" : "Åpner kameraet så du kan ta bilde av et Wi-Fi-oppslag."
           }
         },
         "nl" : {
@@ -2400,7 +2406,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre a câmera para fotografar um aviso de Wi-Fi."
+            "value" : "Abre a câmera para fotografar uma placa de Wi-Fi."
           }
         },
         "ru" : {
@@ -2412,7 +2418,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppnar kameran så att du kan fotografera en wifi-skylt."
+            "value" : "Öppnar kameran så att du kan fotografera en Wi-Fi-skylt."
           }
         },
         "th" : {
@@ -2436,7 +2442,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开相机拍摄 Wi-Fi 告示。"
+            "value" : "打开相机拍摄 Wi-Fi 提示牌。"
           }
         },
         "zh-Hant" : {
