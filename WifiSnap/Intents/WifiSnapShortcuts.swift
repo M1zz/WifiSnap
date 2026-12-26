@@ -153,6 +153,7 @@ struct WifiSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ShowWifiQRIntent(),
             phrases: [
+                "\(.applicationName)에서 와이파이 QR 보여 줘",
                 "\(.applicationName) 와이파이 QR 보여줘",
                 "\(.applicationName)에서 와이파이 QR 열어줘",
                 "\(.applicationName) QR"
@@ -163,6 +164,7 @@ struct WifiSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ScanWifiPhotoIntent(),
             phrases: [
+                "\(.applicationName)에서 와이파이 안내문 찍을래",
                 "\(.applicationName)로 와이파이 안내문 찍어줘",
                 "\(.applicationName) 와이파이 촬영"
             ],
@@ -172,6 +174,7 @@ struct WifiSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: GetWifiPasswordIntent(),
             phrases: [
+                "\(.applicationName)에서 와이파이 비밀번호 복사해 줘",
                 "\(.applicationName) \(\.$network) 비밀번호",
                 "\(.applicationName)에서 \(\.$network) 비밀번호 알려줘",
                 "\(.applicationName) 와이파이 비밀번호 복사해줘"
@@ -182,6 +185,7 @@ struct WifiSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: GetWifiQRImageIntent(),
             phrases: [
+                "\(.applicationName)에서 와이파이 QR 이미지 만들어 줘",
                 "\(.applicationName) \(\.$network) QR 이미지 만들어줘",
                 "\(.applicationName)로 와이파이 QR 이미지 만들어줘"
             ],
