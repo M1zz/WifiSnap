@@ -41,10 +41,10 @@ extension WifiSnapSpec {
               title: NSLocalizedString("맥 메뉴 막대에서 QR 보여 주기", comment: "Roadmap item: platform.mac"),
               detail: NSLocalizedString("카운터의 맥에서 와이파이 QR을 크게 띄워 손님에게 보여 주고, 안내판을 바로 인쇄해요.", comment: "Roadmap item detail: platform.mac")),
         // MARK: 다음에 만들어요
-        .init(id: "lang.english", status: .planned,
+        .init(id: "lang.english", status: .shipped("1.0"),
               title: NSLocalizedString("영어 지원", comment: "Roadmap item: lang.english"),
               detail: NSLocalizedString("외국인 손님도 읽을 수 있게 앱과 안내판을 영어로도 써요.", comment: "Roadmap item detail: lang.english")),
-        .init(id: "lang.more", status: .planned,
+        .init(id: "lang.more", status: .shipped("1.0"),
               title: NSLocalizedString("더 많은 언어", comment: "Roadmap item: lang.more"),
               detail: NSLocalizedString("더 많은 나라 말로 앱을 쓸 수 있게 해요.", comment: "Roadmap item detail: lang.more")),
         .init(id: "whatsnew", status: .planned,
