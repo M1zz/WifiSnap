@@ -44,6 +44,9 @@ QR 이미지를 메시지로 보내거나, 내 핫스팟을 QR로 나눠 줄 수
 개인정보
 저장한 와이파이 정보는 이 기기 안에만 보관하며, 따로 서버로 보내지 않습니다.
 
+무료와 Plus, Pro
+찍어서 연결, QR 공유, 와이파이 20개 저장, 매장 이름을 넣은 안내판 한 장은 무료입니다. Plus는 와이파이와 안내판을 제한 없이 만들고 모든 테마, 직접 쓰는 문구, A4 포스터를 더합니다. Pro는 여기에 위젯과 지도, 단축어와 Siri를 더합니다.
+
 구독 안내
 마이파이 Plus와 Pro 구독은 자동 갱신 구독입니다. 갱신일 24시간 전까지 해지하지 않으면 Apple 계정으로 자동 결제되며, 설정의 구독 관리에서 언제든 해지할 수 있습니다.
 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -104,6 +107,9 @@ Places you have connected are remembered on a map, and nearby networks are shown
 
 Privacy
 Saved Wi-Fi details stay on this device and are not sent to a server.
+
+Free, Plus, and Pro
+Scanning to connect, QR sharing, 20 saved networks, and one sign with your shop name are free. Plus adds unlimited networks and signs, every theme, custom text, and the A4 poster. Pro adds widgets, the map, and Shortcuts with Siri.
 
 Subscriptions
 MyFi Plus and Pro subscriptions renew automatically. Payment is charged to your Apple Account, and a subscription renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings.
@@ -166,6 +172,9 @@ Places you have connected are remembered on a map, and nearby networks are shown
 Privacy
 Saved Wi-Fi details stay on this device and are not sent to a server.
 
+Free, Plus and Pro
+Scanning to connect, QR sharing, 20 saved networks and one sign with your shop name are free. Plus adds unlimited networks and signs, every theme, custom text and the A4 poster. Pro adds widgets, the map and Shortcuts with Siri.
+
 Subscriptions
 MyFi Plus and Pro subscriptions renew automatically. Payment is charged to your Apple Account, and a subscription renews unless cancelled at least 24 hours before the end of the current period. Manage or cancel at any time in Settings.
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -226,6 +235,9 @@ QRコード画像をメッセージで送ったり、自分のホットスポッ
 
 プライバシー
 保存したWi-Fiの情報はこのデバイスの中にだけ保管され、サーバーには送信されません。
+
+無料とPlus、Pro
+撮って接続、QR共有、Wi-Fi 20件の保存、店名入りの案内ボード1枚は無料です。PlusではWi-Fiと案内ボードが無制限になり、すべてのテーマ、自由な文言、A4ポスターが使えます。Proではさらにウィジェット、マップ、ショートカットとSiriが使えます。
 
 サブスクリプションについて
 MyFi PlusとProのサブスクリプションは自動更新です。期間終了の24時間前までに解約しない限り、Apple Accountに自動で請求され更新されます。設定のサブスクリプション管理からいつでも解約できます。
@@ -288,6 +300,9 @@ MyFi：Wi-Fi 二维码
 隐私
 已保存的 Wi-Fi 信息只保存在此设备中，不会发送到服务器。
 
+免费版与 Plus、Pro
+拍照连接、二维码分享、保存 20 个 Wi-Fi，以及一张带店名的提示牌均可免费使用。Plus 可无限保存 Wi-Fi 和制作提示牌，并解锁全部主题、自定义文字和 A4 海报。Pro 在此基础上增加小组件、地图、快捷指令与 Siri。
+
 订阅说明
 MyFi Plus 和 Pro 订阅均为自动续期订阅。费用从你的 Apple 账户扣除，除非在当期结束前至少 24 小时取消，否则将自动续期。可随时在“设置”中管理或取消。
 使用条款（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -348,6 +363,9 @@ MyFi：Wi-Fi QR Code
 
 隱私
 已儲存的 Wi-Fi 資訊只保存在此裝置中，不會傳送到伺服器。
+
+免費版與 Plus、Pro
+拍照連線、QR Code 分享、儲存 20 組 Wi-Fi，以及一張附店名的告示牌皆可免費使用。Plus 可無限儲存 Wi-Fi 與製作告示牌，並解鎖全部主題、自訂文字與 A4 海報。Pro 再加上小工具、地圖、捷徑與 Siri。
 
 訂閱說明
 MyFi Plus 與 Pro 訂閱皆為自動續訂訂閱。費用會從你的 Apple 帳號扣款，除非在當期結束前至少 24 小時取消，否則將自動續訂。可隨時在「設定」中管理或取消。
@@ -410,6 +428,9 @@ MyFi: Wi-Fi QR
 Конфиденциальность
 Сохранённые данные Wi-Fi хранятся только на этом устройстве и не отправляются на сервер.
 
+Бесплатно, Plus и Pro
+Подключение по фото, QR-код, 20 сохранённых сетей и одна табличка с названием заведения доступны бесплатно. Plus снимает ограничения на сети и таблички и открывает все темы, свой текст и плакат A4. Pro добавляет виджеты, карту, быстрые команды и Siri.
+
 Подписки
 MyFi Plus и Pro — подписки с автопродлением. Оплата списывается с вашего аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -470,6 +491,9 @@ Los lugares donde te has conectado quedan en un mapa y, cuando vuelves, se muest
 
 Privacidad
 Los datos de Wi-Fi guardados se quedan en este dispositivo y no se envían a ningún servidor.
+
+Gratis, Plus y Pro
+Conectarte con una foto, compartir por QR, guardar 20 redes y crear un cartel con el nombre de tu local es gratis. Plus añade redes y carteles sin límite, todos los temas, textos propios y el póster A4. Pro suma los widgets, el mapa y Atajos con Siri.
 
 Suscripciones
 Las suscripciones a MyFi Plus y Pro se renuevan automáticamente. El cargo se realiza en tu cuenta de Apple y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo. Puedes gestionarla o cancelarla cuando quieras en Ajustes.
@@ -532,6 +556,9 @@ Orte, an denen du verbunden warst, merkt sich die Karte, und kommst du wieder hi
 Datenschutz
 Gespeicherte WLAN-Angaben bleiben auf diesem Gerät und werden nicht an einen Server gesendet.
 
+Kostenlos, Plus und Pro
+Per Foto verbinden, per QR teilen, 20 gespeicherte Netzwerke und ein Aushang mit dem Namen deines Lokals sind kostenlos. Plus bringt unbegrenzt viele Netzwerke und Aushänge, alle Designs, eigenen Text und das A4-Poster. Pro ergänzt Widgets, die Karte sowie Kurzbefehle und Siri.
+
 Abos
 Die Abos von MyFi Plus und Pro verlängern sich automatisch. Die Zahlung erfolgt über deinen Apple Account. Das Abo verlängert sich, sofern du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen kannst du jederzeit in den Einstellungen.
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -592,6 +619,9 @@ Les lieux où vous vous êtes connecté sont mémorisés sur un plan, et à votr
 
 Confidentialité
 Les informations Wi-Fi enregistrées restent sur cet appareil et ne sont envoyées à aucun serveur.
+
+Gratuit, Plus et Pro
+La connexion par photo, le partage par QR, 20 réseaux enregistrés et une affichette au nom de votre établissement sont gratuits. Plus ajoute les réseaux et affichettes illimités, tous les thèmes, vos propres textes et l’affiche A4. Pro y ajoute les widgets, la carte, ainsi que Raccourcis et Siri.
 
 Abonnements
 Les abonnements MyFi Plus et Pro se renouvellent automatiquement. Le paiement est débité sur votre compte Apple, et l'abonnement est reconduit sauf résiliation au moins 24 heures avant la fin de la période en cours. Gérez-le ou résiliez-le à tout moment dans Réglages.
@@ -654,6 +684,9 @@ I luoghi in cui ti sei connesso restano sulla mappa e, quando ci torni, la rete 
 Privacy
 I dati Wi-Fi salvati restano su questo dispositivo e non vengono inviati a nessun server.
 
+Gratis, Plus e Pro
+Connettersi con una foto, condividere con un QR, salvare 20 reti e creare un cartello con il nome del locale è gratis. Plus aggiunge reti e cartelli illimitati, tutti i temi, testi personalizzati e il poster A4. Pro aggiunge i widget, la mappa e Comandi Rapidi con Siri.
+
 Abbonamenti
 Gli abbonamenti MyFi Plus e Pro si rinnovano automaticamente. Il pagamento viene addebitato sul tuo Account Apple e l'abbonamento si rinnova se non lo disdici almeno 24 ore prima della fine del periodo. Puoi gestirlo o disdirlo in qualsiasi momento in Impostazioni.
 Condizioni d'uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -714,6 +747,9 @@ Os lugares onde você se conectou ficam registrados no mapa e, quando você volt
 
 Privacidade
 Os dados de Wi-Fi salvos ficam neste dispositivo e não são enviados a nenhum servidor.
+
+Grátis, Plus e Pro
+Conectar por foto, compartilhar por QR, salvar 20 redes e criar uma placa com o nome do seu estabelecimento são grátis. O Plus traz redes e placas ilimitadas, todos os temas, textos personalizados e o pôster A4. O Pro acrescenta os widgets, o mapa e Atalhos com a Siri.
 
 Assinaturas
 As assinaturas MyFi Plus e Pro são renovadas automaticamente. A cobrança é feita na sua Conta Apple e a assinatura é renovada, a menos que você cancele pelo menos 24 horas antes do fim do período. Gerencie ou cancele quando quiser em Ajustes.
@@ -776,6 +812,9 @@ MyFi: Wi-Fi QR
 ความเป็นส่วนตัว
 ข้อมูล Wi-Fi ที่บันทึกไว้จะอยู่ในอุปกรณ์เครื่องนี้เท่านั้น และไม่ถูกส่งไปยังเซิร์ฟเวอร์
 
+ฟรี, Plus และ Pro
+การถ่ายรูปเพื่อเชื่อมต่อ การแชร์ด้วย QR การบันทึก Wi-Fi 20 รายการ และป้ายหนึ่งป้ายที่ใส่ชื่อร้านได้ ใช้ได้ฟรี Plus เพิ่ม Wi-Fi และป้ายไม่จำกัด ธีมทั้งหมด ข้อความที่เขียนเอง และโปสเตอร์ A4 ส่วน Pro เพิ่มวิดเจ็ต แผนที่ คำสั่งลัดและ Siri
+
 การสมัครสมาชิก
 MyFi Plus และ Pro เป็นการสมัครสมาชิกที่ต่ออายุอัตโนมัติ ระบบจะเรียกเก็บเงินจากบัญชี Apple ของคุณและต่ออายุ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ จัดการหรือยกเลิกได้ทุกเมื่อในการตั้งค่า
 ข้อกำหนดการใช้งาน (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -836,6 +875,9 @@ Nơi bạn từng kết nối được ghi nhớ trên bản đồ, và khi quay
 
 Quyền riêng tư
 Thông tin Wi-Fi đã lưu chỉ nằm trên thiết bị này và không được gửi tới máy chủ.
+
+Miễn phí, Plus và Pro
+Chụp để kết nối, chia sẻ bằng QR, lưu 20 mạng Wi-Fi và một bảng có tên cửa hàng đều miễn phí. Plus thêm Wi-Fi và bảng không giới hạn, mọi chủ đề, nội dung tự viết và áp phích A4. Pro thêm tiện ích, bản đồ, Phím tắt và Siri.
 
 Gói đăng ký
 MyFi Plus và Pro là các gói đăng ký tự động gia hạn. Phí được tính vào Tài khoản Apple của bạn và tự gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hạn kết thúc. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong Cài đặt.
@@ -898,6 +940,9 @@ Místa, kde jste se připojili, si aplikace pamatuje na mapě a po návratu uká
 Soukromí
 Uložené údaje o Wi-Fi zůstávají jen v tomto zařízení a neodesílají se na žádný server.
 
+Zdarma, Plus a Pro
+Připojení vyfocením, sdílení přes QR, 20 uložených sítí a jedna tabulka s názvem podniku jsou zdarma. Plus přidává neomezený počet sítí a tabulek, všechny motivy, vlastní text a plakát A4. Pro k tomu přidává widgety, mapu, Zkratky a Siri.
+
 Předplatné
 MyFi Plus a Pro jsou automaticky obnovovaná předplatná. Platba se strhává z vašeho účtu Apple a předplatné se obnoví, pokud ho nezrušíte alespoň 24 hodin před koncem období. Spravovat nebo zrušit ho můžete kdykoli v Nastavení.
 Podmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -958,6 +1003,9 @@ Steder, hvor du har været forbundet, huskes på et kort, og når du kommer tilb
 
 Privatliv
 Gemte Wi-Fi-oplysninger bliver på denne enhed og sendes ikke til nogen server.
+
+Gratis, Plus og Pro
+Forbind med et foto, del med QR, gem 20 netværk, og lav ét opslag med stedets navn helt gratis. Plus giver ubegrænsede netværk og opslag, alle temaer, egen tekst og A4-plakaten. Pro tilføjer widgets, kortet samt Genveje og Siri.
 
 Abonnementer
 MyFi Plus og Pro er abonnementer, der fornyes automatisk. Betalingen trækkes på din Apple-konto, og abonnementet fornyes, medmindre du opsiger det mindst 24 timer før perioden slutter. Administrer eller opsig når som helst i Indstillinger.
@@ -1020,6 +1068,9 @@ MyFi: QR Wi-Fi
 Απόρρητο
 Οι αποθηκευμένες πληροφορίες Wi-Fi μένουν σε αυτήν τη συσκευή και δεν στέλνονται σε κανέναν διακομιστή.
 
+Δωρεάν, Plus και Pro
+Η σύνδεση με φωτογραφία, η κοινοποίηση με QR, η αποθήκευση 20 δικτύων και μία πινακίδα με το όνομα του καταστήματος είναι δωρεάν. Το Plus προσθέτει απεριόριστα δίκτυα και πινακίδες, όλα τα θέματα, δικά σας κείμενα και την αφίσα A4. Το Pro προσθέτει τα widget, τον χάρτη, τις Συντομεύσεις και το Siri.
+
 Συνδρομές
 Τα MyFi Plus και Pro είναι συνδρομές με αυτόματη ανανέωση. Η χρέωση γίνεται στον λογαριασμό Apple σας και η συνδρομή ανανεώνεται, εκτός αν την ακυρώσετε τουλάχιστον 24 ώρες πριν λήξει η περίοδος. Μπορείτε να τη διαχειριστείτε ή να την ακυρώσετε οποτεδήποτε από τις Ρυθμίσεις.
 Όροι χρήσης (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -1080,6 +1131,9 @@ Paikat, joissa olet yhdistänyt, tallentuvat kartalle, ja kun palaat, paikan ver
 
 Tietosuoja
 Tallennetut Wi-Fi-tiedot pysyvät tässä laitteessa, eikä niitä lähetetä millekään palvelimelle.
+
+Ilmainen, Plus ja Pro
+Yhdistäminen kuvasta, jakaminen QR-koodilla, 20 tallennettua verkkoa ja yksi kyltti liikkeen nimellä ovat ilmaisia. Plus tuo rajattomasti verkkoja ja kylttejä, kaikki teemat, omat tekstit ja A4-julisteen. Pro lisää widgetit, kartan sekä Pikakomennot ja Sirin.
 
 Tilaukset
 MyFi Plus ja Pro ovat automaattisesti uusiutuvia tilauksia. Maksu veloitetaan Apple-tililtäsi, ja tilaus uusiutuu, ellei sitä peruta vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peru milloin tahansa Asetuksissa.
@@ -1142,6 +1196,9 @@ Tempat Anda pernah tersambung dicatat di peta, dan saat Anda kembali, jaringan d
 Privasi
 Informasi Wi-Fi yang tersimpan hanya ada di perangkat ini dan tidak dikirim ke server mana pun.
 
+Gratis, Plus, dan Pro
+Memotret untuk terhubung, berbagi lewat QR, menyimpan 20 jaringan, dan satu papan dengan nama tempat tersedia gratis. Plus menambahkan jaringan dan papan tanpa batas, semua tema, teks sendiri, dan poster A4. Pro menambahkan widget, peta, serta Pintasan dan Siri.
+
 Langganan
 MyFi Plus dan Pro adalah langganan yang diperpanjang otomatis. Pembayaran ditagihkan ke Akun Apple Anda dan langganan diperpanjang kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Pengaturan.
 Ketentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -1202,6 +1259,9 @@ Steder du har koblet til, huskes på et kart, og når du kommer tilbake, vises s
 
 Personvern
 Lagret Wi-Fi-informasjon blir værende på denne enheten og sendes ikke til noen server.
+
+Gratis, Plus og Pro
+Koble til med et bilde, del med QR, lagre 20 nettverk og lag ett oppslag med stedets navn helt gratis. Plus gir ubegrenset antall nettverk og oppslag, alle temaer, egen tekst og A4-plakaten. Pro legger til widgeter, kartet og Snarveier med Siri.
 
 Abonnementer
 MyFi Plus og Pro er abonnementer som fornyes automatisk. Betalingen belastes Apple-kontoen din, og abonnementet fornyes med mindre du sier det opp minst 24 timer før perioden er over. Administrer eller si opp når som helst i Innstillinger.
@@ -1264,6 +1324,9 @@ Plekken waar je verbonden was, worden onthouden op een kaart, en kom je terug, d
 Privacy
 Opgeslagen wifi-gegevens blijven op dit apparaat en worden niet naar een server gestuurd.
 
+Gratis, Plus en Pro
+Verbinden met een foto, delen via QR, 20 bewaarde netwerken en één bordje met de naam van je zaak zijn gratis. Plus voegt onbeperkt netwerken en bordjes, alle thema’s, eigen tekst en de A4-poster toe. Pro voegt widgets, de kaart en Opdrachten met Siri toe.
+
 Abonnementen
 MyFi Plus en Pro zijn automatisch verlengende abonnementen. De betaling loopt via je Apple Account en het abonnement wordt verlengd tenzij je minstens 24 uur voor het einde van de periode opzegt. Beheer of zeg op wanneer je wilt in Instellingen.
 Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -1324,6 +1387,9 @@ Miejsca, w których nawiązano połączenie, są zapamiętywane na mapie, a po p
 
 Prywatność
 Zapisane dane Wi-Fi zostają na tym urządzeniu i nie są wysyłane na żaden serwer.
+
+Za darmo, Plus i Pro
+Łączenie przez zdjęcie, udostępnianie kodem QR, 20 zapisanych sieci i jedna tabliczka z nazwą lokalu są bezpłatne. Plus dodaje sieci i tabliczki bez limitu, wszystkie motywy, własne teksty i plakat A4. Pro dodaje widżety, mapę oraz Skróty i Siri.
 
 Subskrypcje
 MyFi Plus i Pro to subskrypcje odnawiane automatycznie. Opłata jest pobierana z Twojego konta Apple, a subskrypcja odnawia się, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem okresu. Zarządzaj nią lub anuluj ją w dowolnej chwili w Ustawieniach.
@@ -1386,6 +1452,9 @@ Platser där du har varit ansluten sparas på en karta, och när du kommer tillb
 Integritet
 Sparad Wi-Fi-information stannar på den här enheten och skickas inte till någon server.
 
+Gratis, Plus och Pro
+Anslut med ett foto, dela med QR, spara 20 nätverk och gör en skylt med ställets namn helt gratis. Plus ger obegränsat antal nätverk och skyltar, alla teman, egen text och A4-affischen. Pro lägger till widgetar, kartan samt Genvägar och Siri.
+
 Prenumerationer
 MyFi Plus och Pro är prenumerationer som förnyas automatiskt. Betalningen dras från ditt Apple-konto och prenumerationen förnyas om du inte avslutar den minst 24 timmar innan perioden slutar. Hantera eller avsluta när som helst i Inställningar.
 Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -1447,6 +1516,9 @@ Bağlandığınız yerler haritada hatırlanır; geri geldiğinizde oranın ağ�
 Gizlilik
 Kayıtlı Wi-Fi bilgileri yalnızca bu cihazda kalır ve hiçbir sunucuya gönderilmez.
 
+Ücretsiz, Plus ve Pro
+Fotoğrafla bağlanma, QR ile paylaşma, 20 ağ kaydetme ve mekân adını taşıyan bir tabela ücretsizdir. Plus sınırsız ağ ve tabela, tüm temalar, özel metin ve A4 poster ekler. Pro ise araç takımlarını, haritayı, Kestirmeler ve Siri’yi ekler.
+
 Abonelikler
 MyFi Plus ve Pro otomatik yenilenen aboneliklerdir. Ödeme Apple Hesabınızdan alınır ve abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir. Ayarlar'dan istediğiniz zaman yönetebilir veya iptal edebilirsiniz.
 Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -1507,6 +1579,9 @@ MyFi: رمز QR للواي فاي
 
 الخصوصية
 تبقى بيانات الواي فاي المحفوظة على هذا الجهاز فقط ولا تُرسل إلى أي خادم.
+
+المجاني وPlus وPro
+الاتصال بالتصوير، والمشاركة عبر QR، وحفظ 20 شبكة، ولوحة واحدة تحمل اسم متجرك كلها مجانية. يضيف Plus شبكات ولوحات بلا حدود، وكل السمات، والنصوص المخصّصة، وملصق A4. ويضيف Pro الأدوات والخريطة والاختصارات وSiri.
 
 الاشتراكات
 اشتراكات MyFi Plus وPro تتجدد تلقائيًا. يُحصَّل المبلغ من حساب Apple، ويتجدد الاشتراك ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية المدة الحالية. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت من الإعدادات.

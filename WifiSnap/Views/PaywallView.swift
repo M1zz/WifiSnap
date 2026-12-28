@@ -18,6 +18,8 @@ import LeeoKit
 struct PaywallView: View {
     /// 어디서 들어왔는가. 그 기능의 줄과 그 기능이 든 칸을 짚는다.
     var highlight: ProFeature?
+    /// 잠긴 기능을 눌러 온 것이 아닐 때의 자리 이름(예: 안내판을 내보낸 직후의 권유). 통계에만 쓴다.
+    var source: String?
 
     @ObservedObject private var purchases = PurchaseManager.shared
     @Environment(\.dismiss) private var dismiss
@@ -73,7 +75,7 @@ struct PaywallView: View {
             }
             // ⚠️ `.onAppear` 가 아니라 `.task` 다. NavigationStack 안의 onAppear 는 여러 번 불려 조회수를 부풀린다.
             .task {
-                LeeoAnalyticsCenter.track(.paywallShown(reason: highlight?.rawValue ?? "settings"))
+                LeeoAnalyticsCenter.track(.paywallShown(reason: source ?? highlight?.rawValue ?? "settings"))
                 await loadPlans()
             }
             .task(id: purchases.products.count) { await checkIntroEligibility() }
@@ -523,7 +525,7 @@ extension ProFeature {
         case .unlimitedNetworks: String(localized: "저장한 와이파이")
         case .unlimitedSigns: String(localized: "손님 안내판")
         case .allThemes: String(localized: "안내판 테마")
-        case .signText: String(localized: "가게 이름 · 문구 · 라벨")
+        case .signText: String(localized: "직접 쓰는 문구 · 라벨")
         case .a4Poster: String(localized: "A4 포스터")
         case .widget: String(localized: "QR 위젯")
         case .map: String(localized: "연결했던 곳 지도")

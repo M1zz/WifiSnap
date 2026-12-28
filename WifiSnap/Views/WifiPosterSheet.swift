@@ -23,10 +23,15 @@ struct WifiPosterSheet: View {
     // 로고는 사진이라 저장하지 않고 이 화면에서만 유지한다
     @State private var logoImage: UIImage?
     @State private var logoPickerItem: PhotosPickerItem?
-    // 테마 · A4 · 가게 이름 · 덧붙일 문구 · 라벨은 Plus. 잠긴 것을 고르면 페이월을 낸다.
+    // 테마 · A4 · 덧붙일 문구 · 라벨은 Plus. 잠긴 것을 고르면 페이월을 낸다. 매장 이름은 무료다.
     // 이미 고른 값은 그대로 그리고 인쇄한다 — 잠그는 것은 새로 고르는 것뿐이다.
     @ObservedObject private var purchases = PurchaseManager.shared
     @State private var paywall: ProFeature?
+    /// 페이월을 연 자리. 잠긴 것을 눌러 열었으면 nil(그 기능 이름으로 남는다).
+    @State private var paywallSource: String?
+    /// 안내판을 처음 내보낸 직후 한 번만 Plus 를 권한다(설치당 한 번).
+    @AppStorage("offer.afterSignExport.shown") private var exportOfferShown = false
+    @State private var showsExportOffer = false
 
     private var theme: PosterTheme { design.theme }
     private var layout: PosterLayout { design.layout }
@@ -53,13 +58,18 @@ struct WifiPosterSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                shareButton
+                VStack(spacing: 0) {
+                    if showsExportOffer { exportOffer }
+                    shareButton
+                }
             }
         }
-        .sheet(item: $shareItem) { item in
+        .sheet(item: $shareItem, onDismiss: offerAfterExport) { item in
             ActivityShareSheet(image: item.image)
         }
-        .sheet(item: $paywall) { PaywallView(highlight: $0) }
+        .sheet(item: $paywall, onDismiss: { paywallSource = nil }) {
+            PaywallView(highlight: $0, source: paywallSource)
+        }
         // 고칠 때마다 바로 저장 — '저장' 버튼을 눌러야 하는 부담을 없앤다
         .onChange(of: design) { _, updated in
             store.save(updated)
@@ -184,8 +194,8 @@ struct WifiPosterSheet: View {
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            labeledField(title: String(localized: "매장 이름"), text: $design.storeName, placeholder: String(localized: "예) 라운지 카페"),
-                         lockedBy: .signText)
+            // 매장 이름은 무료다. 첫 안내판을 내 가게 것으로 끝까지 만들어 봐야 한다.
+            labeledField(title: String(localized: "매장 이름"), text: $design.storeName, placeholder: String(localized: "예) 라운지 카페"))
             labeledField(title: String(localized: "뱃지 (비우면 숨김)"), text: $design.badge, placeholder: "WiFi")
             labeledField(title: String(localized: "제목"), text: $design.heading, placeholder: String(localized: "무료 와이파이"))
             labeledField(title: String(localized: "안내 문구"), text: $design.subtitle, placeholder: String(localized: "편하게 이용하세요"))
@@ -395,6 +405,40 @@ struct WifiPosterSheet: View {
         .disabled(qrImage == nil)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
+        .background(Color.paper)
+    }
+
+    // MARK: 내보낸 직후 한 번
+
+    /// 공유 · 인쇄 시트를 닫았다. 무료로 쓰는 사람에게 한 번만 Plus 가 더해 주는 것을 말한다.
+    private func offerAfterExport() {
+        guard purchases.tier == .free, !exportOfferShown else { return }
+        exportOfferShown = true
+        withAnimation(.snappy) { showsExportOffer = true }
+    }
+
+    private var exportOffer: some View {
+        Button {
+            paywallSource = "afterSignExport"
+            paywall = .allThemes
+        } label: {
+            HStack(spacing: 10) {
+                Text("안내판이 완성됐어요. Plus면 모든 테마와 A4 포스터로 자리마다 다른 안내판을 만들 수 있어요.")
+                    .font(.body)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.forward")
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.signText)
+            .padding(12)
+            .background(Color.chip, in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
         .background(Color.paper)
     }
 

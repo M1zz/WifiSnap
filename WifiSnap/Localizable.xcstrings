@@ -4313,160 +4313,6 @@
         }
       }
     },
-    "가게 이름 · 문구 · 라벨" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسم المتجر والنصوص والتسميات"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Název podniku, text a popisky"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navn, tekst og etiketter"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name, Text und Bezeichnungen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Όνομα καταστήματος, κείμενα και ετικέτες"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shop name, text, and labels"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shop name, text and labels"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre, textos y etiquetas"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liikkeen nimi, tekstit ja nimikkeet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nom, textes et libellés"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nama tempat, teks, dan label"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome, testi ed etichette"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "店名・文言・ラベル"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "가게 이름 · 문구 · 라벨"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navn, tekst og etiketter"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Naam, tekst en labels"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nazwa, teksty i etykiety"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome, textos e rótulos"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Название, текст и подписи"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Namn, text och etiketter"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ชื่อร้าน ข้อความ และป้ายกำกับ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mekân adı, metin ve etiketler"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tên cửa hàng, nội dung và nhãn"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "店名、文字与标签"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "店名、文字與標籤"
-          }
-        }
-      }
-    },
     "가져오기에 포함" : {
       "localizations" : {
         "ar" : {
@@ -55768,6 +55614,316 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "朋友點一下連結，不用 App 就能看到網路名稱，再點一下就能連線。"
+          }
+        }
+      }
+    },
+    "직접 쓰는 문구 · 라벨" : {
+      "comment" : "Paywall comparison row: custom lines and field labels on the guest sign (Plus)",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصوص وتسميات مخصّصة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastní text a popisky"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egen tekst og etiketter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigener Text und Bezeichnungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δικά σας κείμενα και ετικέτες"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom text and labels"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom text and labels"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textos y etiquetas propios"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omat tekstit ja nimikkeet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textes et libellés personnalisés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teks dan label sendiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testi ed etichette personalizzati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由な文言・ラベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 쓰는 문구 · 라벨"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egen tekst og etiketter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigen tekst en labels"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Własne teksty i etykiety"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textos e rótulos personalizados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свой текст и подписи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egen text och etiketter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความและป้ายกำกับที่เขียนเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel metin ve etiketler"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nội dung và nhãn tự viết"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义文字与标签"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂文字與標籤"
+          }
+        }
+      }
+    },
+    "안내판이 완성됐어요. Plus면 모든 테마와 A4 포스터로 자리마다 다른 안내판을 만들 수 있어요." : {
+      "comment" : "Sign editor, shown once right after the first export/print to a free user. Opens the plans screen.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لوحتك جاهزة. مع Plus تحصل على كل السمات وملصق A4 لتصنع لوحة مختلفة لكل مكان."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulka je hotová. S Plus získáte všechny motivy a plakát A4 a pro každé místo vytvoříte jinou tabulku."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit opslag er klar. Med Plus får du alle temaer og A4-plakaten, så hvert sted kan få sit eget opslag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Aushang ist fertig. Mit Plus nutzt du alle Designs und das A4-Poster und gestaltest für jeden Platz einen eigenen Aushang."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η πινακίδα σας είναι έτοιμη. Με το Plus έχετε όλα τα θέματα και την αφίσα A4, για διαφορετική πινακίδα σε κάθε σημείο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sign is ready. With Plus you get every theme and the A4 poster, so each spot can have its own sign."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sign is ready. With Plus you get every theme and the A4 poster, so each spot can have its own sign."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu cartel está listo. Con Plus tienes todos los temas y el póster A4 para hacer un cartel distinto para cada rincón."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kylttisi on valmis. Plus-versiolla saat kaikki teemat ja A4-julisteen ja voit tehdä jokaiseen paikkaan oman kyltin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre affichette est prête. Avec Plus, profitez de tous les thèmes et de l’affiche A4 pour créer une affichette différente à chaque emplacement."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papan sudah jadi. Dengan Plus, semua tema dan poster A4 terbuka, jadi tiap sudut bisa punya papan sendiri."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il cartello è pronto. Con Plus hai tutti i temi e il poster A4 per creare un cartello diverso per ogni angolo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "案内ボードができました。Plusならすべてのテーマと A4ポスターで、場所ごとに違う案内ボードを作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안내판이 완성됐어요. Plus면 모든 테마와 A4 포스터로 자리마다 다른 안내판을 만들 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppslaget er klart. Med Plus får du alle temaer og A4-plakaten, så hvert sted kan få sitt eget oppslag."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bordje is klaar. Met Plus krijg je alle thema’s en de A4-poster, zodat elke plek een eigen bordje krijgt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabliczka gotowa. Z Plus masz wszystkie motywy i plakat A4, więc każde miejsce może mieć własną tabliczkę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua placa está pronta. Com o Plus, você tem todos os temas e o pôster A4 para fazer uma placa diferente para cada canto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Табличка готова. С Plus доступны все темы и плакат A4, чтобы для каждого места сделать свою табличку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skylten är klar. Med Plus får du alla teman och A4-affischen, så att varje plats kan få en egen skylt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ป้ายของคุณพร้อมแล้ว ด้วย Plus คุณจะใช้ได้ทุกธีมและโปสเตอร์ A4 เพื่อทำป้ายที่ต่างกันสำหรับแต่ละจุด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabelanız hazır. Plus ile tüm temaları ve A4 posteri kullanarak her köşe için ayrı bir tabela hazırlayabilirsiniz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bảng của bạn đã xong. Với Plus, bạn có mọi chủ đề và áp phích A4 để làm bảng riêng cho từng chỗ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示牌做好了。升级 Plus 可使用全部主题和 A4 海报，为每个位置做不同的提示牌。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "告示牌做好了。升級 Plus 可使用全部主題與 A4 海報，為每個位置製作不同的告示牌。"
           }
         }
       }
