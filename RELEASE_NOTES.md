@@ -3,6 +3,108 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+안내판에 매장 이름을 무료로 넣을 수 있어요
+
+### App Store (en, en)
+
+Add your shop name to a sign for free
+
+### App Store (en-GB)
+
+Add your shop name to a sign for free
+
+### App Store (zh-Hans, zh-Hans)
+
+提示牌现在可免费添加店名
+
+### App Store (zh-Hant, zh-Hant)
+
+告示牌現在可免費加上店名
+
+### App Store (ja, ja)
+
+案内ボードに店名を無料で入れられます
+
+### App Store (Russian, ru)
+
+Название на табличке теперь бесплатно
+
+### App Store (Spanish, es)
+
+Añade gratis el nombre a tu cartel
+
+### App Store (German, de)
+
+Name auf dem Aushang jetzt kostenlos
+
+### App Store (French, fr)
+
+Nom du lieu gratuit sur l’affichette
+
+### App Store (Italian, it)
+
+Nome del locale gratis sul cartello
+
+### App Store (pt-BR, pt-BR)
+
+Nome do local grátis na sua placa
+
+### App Store (Thai, th)
+
+ใส่ชื่อร้านบนป้ายได้ฟรีแล้ว
+
+### App Store (Vietnamese, vi)
+
+Thêm tên cửa hàng vào bảng miễn phí
+
+### App Store (Czech, cs)
+
+Název podniku na tabulce je zdarma
+
+### App Store (Danish, da)
+
+Tilføj stedets navn på opslaget gratis
+
+### App Store (Greek, el)
+
+Όνομα καταστήματος δωρεάν στην πινακίδα
+
+### App Store (Finnish, fi)
+
+Liikkeen nimi kylttiin nyt ilmaiseksi
+
+### App Store (Indonesian, id)
+
+Nama tempat di papan kini gratis
+
+### App Store (Norwegian, nb)
+
+Stedets navn på oppslaget er gratis
+
+### App Store (Dutch, nl)
+
+Zet gratis je naam op het bordje
+
+### App Store (Polish, pl)
+
+Nazwa lokalu na tabliczce za darmo
+
+### App Store (Swedish, sv)
+
+Ställets namn på skylten är gratis
+
+### App Store (Turkish, tr)
+
+Tabelaya mekân adını ücretsiz ekleyin
+
+### App Store (Arabic, ar)
+
+أضف اسم متجرك إلى اللوحة مجانًا
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
