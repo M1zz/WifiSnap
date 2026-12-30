@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import ImageIO
 import UIKit
 import PhotosUI
@@ -41,6 +42,8 @@ struct WifiPosterSheet: View {
             ScrollView {
                 VStack(spacing: 22) {
                     poster
+                        // 옆으로 돌리기: 카드 ↔ A4 를 바꾸면 안내판이 그 차례 쪽에서 들어온다
+                        .leeoPan(PosterLayout.allCases.firstIndex(of: layout) ?? 0)
                         .padding(.top, 8)
 
                     layoutPicker

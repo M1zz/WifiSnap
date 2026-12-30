@@ -114,6 +114,8 @@ struct NetworkDetailSheet: View {
                 }
                 .padding(16)
             }
+            // 피사계 심도: 안내판 목록이 뜬 동안 상세가 뒤로 물러난다
+            .leeoDepth(showPoster)
             .background(Color.paper.ignoresSafeArea())
             // 주요 단추는 엄지가 닿는 맨 아래에 붙여 둔다
             .safeAreaInset(edge: .bottom, spacing: 0) { connectBar }

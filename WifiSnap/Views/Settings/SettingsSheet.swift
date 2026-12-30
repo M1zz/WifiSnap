@@ -152,6 +152,8 @@ struct SettingsSheet: View {
                 .listRowBackground(Color.card)
             }
             .scrollContentBackground(.hidden)
+            // 피사계 심도: 요금제 · 졸업가가 뜬 동안 설정이 뒤로 물러난다
+            .leeoDepth(showPaywall || showGraduation)
             .background(Color.paper.ignoresSafeArea())
             .navigationTitle("설정")
             .navigationBarTitleDisplayMode(.inline)

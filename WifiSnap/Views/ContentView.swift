@@ -134,6 +134,8 @@ struct ContentView: View {
         // 접혀 있거나 보통 아이폰이면 고르는 쪽만 그린다. 지금 화면 그대로다.
         FoldSplitView {
             mainStack
+                // 피사계 심도: 시트가 뜬 동안 홈이 뒤로 물러난다
+                .leeoDepth(activeSheet != nil)
                 .background(backgroundLayer)
         } result: {
             foldDetailPane
