@@ -132,7 +132,7 @@ struct WifiPosterSheet: View {
     private var themeStrip: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("디자인")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
@@ -165,7 +165,7 @@ struct WifiPosterSheet: View {
                                         }
                                     }
                                 Text(item.name)
-                                    .font(.caption2.weight(isSelected ? .bold : .regular))
+                                    .font(.body.weight(isSelected ? .bold : .regular))
                                     .foregroundStyle(isSelected ? .primary : .secondary)
                             }
                         }
@@ -191,7 +191,7 @@ struct WifiPosterSheet: View {
 
             Divider()
             Text("안내판에 인쇄되는 글자")
-                .font(.subheadline.weight(.semibold))
+                .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             // 매장 이름은 무료다. 첫 안내판을 내 가게 것으로 끝까지 만들어 봐야 한다.
@@ -212,19 +212,19 @@ struct WifiPosterSheet: View {
             Divider()
             Toggle(isOn: $design.showPassword) {
                 Label("비밀번호 표시", systemImage: "key.fill")
-                    .font(.subheadline)
+                    .font(.body)
             }
             .padding(.vertical, 4)
 
             HStack {
                 Text("고치는 즉시 저장돼요")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                 Spacer(minLength: 8)
                 Button("글자 되돌리기") {
                     withAnimation(.snappy) { resetText() }
                 }
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
             }
@@ -255,9 +255,9 @@ struct WifiPosterSheet: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("매장 로고")
-                    .font(.subheadline.weight(.semibold))
-                Text(logoImage == nil ? String(localized: "선택 사항 — 상단에 표시") : String(localized: "적용됨"))
-                    .font(.caption)
+                    .font(.body.weight(.semibold))
+                Text(logoImage == nil ? String(localized: "선택 사항, 상단에 표시") : String(localized: "적용됨"))
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
 
@@ -268,13 +268,13 @@ struct WifiPosterSheet: View {
                     logoImage = nil
                     logoPickerItem = nil
                 }
-                .font(.subheadline)
+                .font(.body)
                 .tint(Color.warn)
             }
 
             PhotosPicker(selection: $logoPickerItem, matching: .images) {
                 Text(logoImage == nil ? String(localized: "선택") : String(localized: "변경"))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
@@ -308,9 +308,9 @@ struct WifiPosterSheet: View {
         let isLocked = !purchases.allows(.signText)
         return VStack(alignment: .leading, spacing: 8) {
             Text("직접 쓰는 줄")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
             Text("영업시간, 인스타 계정, 매장 안내처럼 원하는 문구를 줄 단위로 넣으세요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -340,7 +340,7 @@ struct WifiPosterSheet: View {
                 if isLocked { paywall = .signText } else { design.extraLines.append("") }
             } label: {
                 Label("줄 추가", systemImage: isLocked ? "lock.fill" : "plus.circle")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
@@ -366,7 +366,7 @@ struct WifiPosterSheet: View {
                               lockedBy feature: ProFeature? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             if let feature, !purchases.allows(feature) {
                 Button {
@@ -418,25 +418,36 @@ struct WifiPosterSheet: View {
     }
 
     private var exportOffer: some View {
-        Button {
-            paywallSource = "afterSignExport"
-            paywall = .allThemes
-        } label: {
-            HStack(spacing: 10) {
-                Text("안내판이 완성됐어요. Plus면 모든 테마와 A4 포스터로 자리마다 다른 안내판을 만들 수 있어요.")
-                    .font(.body)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
-                Image(systemName: "chevron.forward")
-                    .accessibilityHidden(true)
+        HStack(spacing: 0) {
+            Button {
+                paywallSource = "afterSignExport"
+                paywall = .allThemes
+            } label: {
+                HStack(spacing: 10) {
+                    Text("안내판이 완성됐어요. Plus면 모든 테마와 A4 포스터로 자리마다 다른 안내판을 만들 수 있어요.")
+                        .font(.body)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.forward")
+                        .accessibilityHidden(true)
+                }
+                .padding(.leading, 12)
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
             }
-            .foregroundStyle(Color.signText)
-            .padding(12)
-            .background(Color.chip, in: RoundedRectangle(cornerRadius: 12))
+            .buttonStyle(.plain)
+            // 안내판 미리보기를 가리므로 바로 닫을 수 있게 한다.
+            Button("닫기", systemImage: "xmark") {
+                withAnimation(.snappy) { showsExportOffer = false }
+            }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.plain)
+            .frame(width: 44, height: 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .foregroundStyle(Color.signText)
+        .background(Color.chip, in: RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 16)
         .padding(.top, 10)
         .background(Color.paper)

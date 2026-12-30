@@ -19015,7 +19015,7 @@
         }
       }
     },
-    "선택 사항 — 상단에 표시" : {
+    "선택 사항, 상단에 표시" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -19026,37 +19026,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volitelné – zobrazí se nahoře"
+            "value" : "Volitelné, zobrazí se nahoře"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valgfrit – vises øverst"
+            "value" : "Valgfrit, vises øverst"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional – oben angezeigt"
+            "value" : "Optional, wird oben angezeigt"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Προαιρετικό — εμφανίζεται πάνω"
+            "value" : "Προαιρετικό, εμφανίζεται πάνω"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional — shown at the top"
+            "value" : "Optional, shown at the top"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional — shown at the top"
+            "value" : "Optional, shown at the top"
           }
         },
         "es" : {
@@ -19068,7 +19068,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valinnainen – näkyy ylhäällä"
+            "value" : "Valinnainen, näkyy ylhäällä"
           }
         },
         "fr" : {
@@ -19080,7 +19080,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opsional — tampil di bagian atas"
+            "value" : "Opsional, tampil di bagian atas"
           }
         },
         "it" : {
@@ -19092,79 +19092,79 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意 — 上部に表示"
+            "value" : "任意、上部に表示"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택 사항 — 상단에 표시"
+            "value" : "선택 사항, 상단에 표시"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valgfritt – vises øverst"
+            "value" : "Valgfritt, vises øverst"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optioneel – bovenaan getoond"
+            "value" : "Optioneel, bovenaan getoond"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcjonalne – wyświetlane u góry"
+            "value" : "Opcjonalne, wyświetlane u góry"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional — aparece no topo"
+            "value" : "Opcional, aparece no topo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По желанию — вверху таблички"
+            "value" : "По желанию, вверху таблички"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valfritt – visas högst upp"
+            "value" : "Valfritt, visas högst upp"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่บังคับ — แสดงด้านบน"
+            "value" : "ไม่บังคับ แสดงด้านบน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İsteğe bağlı — üstte gösterilir"
+            "value" : "İsteğe bağlı, üstte gösterilir"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tùy chọn — hiện ở phía trên"
+            "value" : "Tùy chọn, hiện ở phía trên"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可选 — 显示在顶部"
+            "value" : "可选，显示在顶部"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選填 — 顯示在頂部"
+            "value" : "選填，顯示在頂部"
           }
         }
       }
