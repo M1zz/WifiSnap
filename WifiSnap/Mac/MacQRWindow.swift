@@ -73,7 +73,7 @@ struct MacQRWindow: View {
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
                 Label("카메라로 QR을 비추면 자동 연결", systemImage: "qrcode.viewfinder")
-                    .font(.callout)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
             }

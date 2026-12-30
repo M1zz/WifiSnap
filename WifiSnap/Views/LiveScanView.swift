@@ -71,7 +71,7 @@ struct LiveScanView: View {
                 .frame(width: 20)
                 .accessibilityHidden(true)
             Text(label)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             Text(value.isEmpty ? "…" : value.bidiIsolated)
                 .font(.body.weight(.medium))

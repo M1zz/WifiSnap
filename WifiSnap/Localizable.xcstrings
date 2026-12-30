@@ -332,7 +332,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Kopie"
+            "value" : "%@ (Kopie)"
           }
         },
         "el" : {
@@ -3258,7 +3258,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du nur den QR-Code erstellst, verbindet sich dieses iPhone nicht, sondern speichert das Netzwerk nur. Bei falschem Passwort verbindet auch der QR-Code nicht – prüfe es also."
+            "value" : "Wenn du nur den QR-Code erstellst, verbindet sich dieses iPhone nicht, sondern speichert das Netzwerk nur. Bei falschem Passwort verbindet auch der QR-Code nicht, prüfe es also."
           }
         },
         "el" : {
@@ -4182,7 +4182,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS gibt die gespeicherte WLAN-Liste nicht an Apps weiter – ein Bildschirmfoto ist daher der einzige Weg."
+            "value" : "iOS gibt die gespeicherte WLAN-Liste nicht an Apps weiter, ein Bildschirmfoto ist daher der einzige Weg."
           }
         },
         "el" : {
@@ -4272,7 +4272,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS не передаёт приложениям список сохранённых сетей Wi-Fi, поэтому скриншот — единственный способ."
+            "value" : "iOS не передаёт приложениям список сохранённых сетей Wi-Fi, поэтому скриншот остаётся единственным способом."
           }
         },
         "sv" : {
@@ -5848,7 +5848,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с Аккаунта Apple. Управлять подпиской и отменять её можно в настройках учётной записи App Store. Вариант «навсегда» — разовый платёж, а не подписка."
+            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с Аккаунта Apple. Управлять подпиской и отменять её можно в настройках учётной записи App Store. Вариант «навсегда» оплачивается один раз, это не подписка."
           }
         },
         "sv" : {
@@ -6310,7 +6310,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ближайшие сети — сверху"
+            "value" : "Ближайшие сети сверху"
           }
         },
         "sv" : {
@@ -9300,7 +9300,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alles bleibt gut lesbar – auch mit erhöhtem Kontrast oder bei Farbschwäche."
+            "value" : "Alles bleibt gut lesbar, auch mit erhöhtem Kontrast oder bei Farbschwäche."
           }
         },
         "el" : {
@@ -14780,7 +14780,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Достаточно показать — и подключение готово"
+            "value" : "Достаточно показать, и подключение готово"
           }
         },
         "sv" : {
@@ -16628,7 +16628,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неверный формат пароля. (для WEP — 5 или 13 символов)"
+            "value" : "Неверный формат пароля. (для WEP нужно 5 или 13 символов)"
           }
         },
         "sv" : {
@@ -16782,7 +16782,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неверный формат пароля. (для WPA — от 8 до 63 символов)"
+            "value" : "Неверный формат пароля. (для WPA нужно от 8 до 63 символов)"
           }
         },
         "sv" : {
@@ -16972,7 +16972,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Символов в пароле: %lld. Пароль Wi-Fi должен содержать не менее 8 символов (у старого WEP — 5 или 13). Проверьте, не пропущены ли символы."
+            "value" : "Символов в пароле: %lld. Пароль Wi-Fi должен содержать не менее 8 символов (у старого WEP их 5 или 13). Проверьте, не пропущены ли символы."
           }
         },
         "sv" : {
@@ -17937,7 +17937,7 @@
         }
       }
     },
-    "사진에서 읽은 이름 — 맞는 걸 골라주세요" : {
+    "사진에서 읽은 이름 중 맞는 걸 골라주세요" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17948,37 +17948,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Názvy přečtené z fotky – vyberte ten správný"
+            "value" : "Názvy přečtené z fotky: vyberte ten správný"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Navne læst fra billedet – vælg det rigtige"
+            "value" : "Navne læst fra billedet: vælg det rigtige"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aus dem Foto gelesene Namen – wähle den richtigen"
+            "value" : "Aus dem Foto gelesene Namen: Wähle den richtigen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ονόματα που διαβάστηκαν από τη φωτογραφία — διαλέξτε το σωστό"
+            "value" : "Ονόματα που διαβάστηκαν από τη φωτογραφία: διαλέξτε το σωστό"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Names read from the photo — pick the right one"
+            "value" : "Names read from the photo: pick the right one"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Names read from the photo — pick the right one"
+            "value" : "Names read from the photo: pick the right one"
           }
         },
         "es" : {
@@ -17990,7 +17990,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvasta luetut nimet – valitse oikea"
+            "value" : "Kuvasta luetut nimet: valitse oikea"
           }
         },
         "fr" : {
@@ -18002,7 +18002,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nama yang dibaca dari foto — pilih yang benar"
+            "value" : "Nama yang dibaca dari foto: pilih yang benar"
           }
         },
         "it" : {
@@ -18014,79 +18014,79 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真から読み取った名前 — 正しいものを選んでください"
+            "value" : "写真から読み取った名前です。正しいものを選んでください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "사진에서 읽은 이름 — 맞는 걸 골라주세요"
+            "value" : "사진에서 읽은 이름 중 맞는 걸 골라주세요"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Navn lest fra bildet – velg det riktige"
+            "value" : "Navn lest fra bildet: velg det riktige"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Namen uit de foto – kies de juiste"
+            "value" : "Namen uit de foto: kies de juiste"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nazwy odczytane ze zdjęcia – wybierz właściwą"
+            "value" : "Nazwy odczytane ze zdjęcia: wybierz właściwą"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nomes lidos da foto — escolha o correto"
+            "value" : "Nomes lidos da foto: escolha o correto"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Названия, прочитанные с фото, — выберите нужное"
+            "value" : "Названия, прочитанные с фото: выберите нужное"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Namn avlästa från bilden – välj rätt"
+            "value" : "Namn avlästa från bilden: välj rätt"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ชื่อที่อ่านได้จากรูป — เลือกชื่อที่ถูกต้อง"
+            "value" : "ชื่อที่อ่านได้จากรูป เลือกชื่อที่ถูกต้อง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotoğraftan okunan adlar — doğru olanı seçin"
+            "value" : "Fotoğraftan okunan adlar: doğru olanı seçin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tên đọc được từ ảnh — hãy chọn tên đúng"
+            "value" : "Tên đọc được từ ảnh: hãy chọn tên đúng"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从照片中识别出的名称 — 请选择正确的一个"
+            "value" : "从照片中识别出的名称，请选择正确的一个"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從照片中辨識出的名稱 — 請選擇正確的一個"
+            "value" : "從照片中辨識出的名稱，請選擇正確的一個"
           }
         }
       }
@@ -21284,7 +21284,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь фрагмента внизу — он встанет в пустое поле. Удерживайте, чтобы выбрать, куда его поместить: в название сети или в пароль. Можно и перетащить."
+            "value" : "Коснитесь фрагмента внизу, и он встанет в пустое поле. Удерживайте, чтобы выбрать, куда его поместить: в название сети или в пароль. Можно и перетащить."
           }
         },
         "sv" : {
@@ -21900,7 +21900,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сделайте скриншот экрана «Настройки > Wi-Fi» на iPhone и выберите его здесь — приложение прочитает названия из списка."
+            "value" : "Сделайте скриншот экрана «Настройки > Wi-Fi» на iPhone и выберите его здесь, и приложение прочитает названия из списка."
           }
         },
         "sv" : {
@@ -29404,7 +29404,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложение и таблички будут и на английском — чтобы их могли прочитать иностранные гости."
+            "value" : "Приложение и таблички будут и на английском, чтобы их могли прочитать иностранные гости."
           }
         },
         "sv" : {
@@ -40558,7 +40558,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наведите камеру на QR-код — Wi-Fi подключится автоматически"
+            "value" : "Наведите камеру на QR-код, и Wi-Fi подключится автоматически"
           }
         },
         "sv" : {
@@ -40712,7 +40712,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наведите камеру — и сразу подключитесь"
+            "value" : "Наведите камеру, и сразу подключитесь"
           }
         },
         "sv" : {
@@ -40866,7 +40866,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наведите камеру — и подключитесь без пароля. Дважды коснитесь, чтобы перевернуть на предпросмотр таблички."
+            "value" : "Наведите камеру, и подключитесь без пароля. Дважды коснитесь, чтобы перевернуть на предпросмотр таблички."
           }
         },
         "sv" : {
@@ -41482,7 +41482,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сфотографируйте табличку с Wi-Fi в кафе или отеле либо выберите снимок из галереи — приложение само прочитает название сети и пароль и подключится."
+            "value" : "Сфотографируйте табличку с Wi-Fi в кафе или отеле либо выберите снимок из галереи, и приложение само прочитает название сети и пароль и подключится."
           }
         },
         "sv" : {
@@ -43786,7 +43786,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь строки, чтобы открыть QR-код и подробности. Смахните вправо — подключить этот iPhone, влево — поделиться QR-кодом."
+            "value" : "Коснитесь строки, чтобы открыть QR-код и подробности. Смахните вправо, чтобы подключить этот iPhone, или влево, чтобы поделиться QR-кодом."
           }
         },
         "sv" : {
@@ -45692,13 +45692,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri finder dit gemte Wi-Fi og viser QR-koden med det samme – også uden at du siger appens navn."
+            "value" : "Siri finder dit gemte Wi-Fi og viser QR-koden med det samme, også uden at du siger appens navn."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri findet dein gespeichertes WLAN und zeigt sofort den QR-Code – auch ohne den App-Namen zu nennen."
+            "value" : "Siri findet dein gespeichertes WLAN und zeigt sofort den QR-Code, auch ohne den App-Namen zu nennen."
           }
         },
         "el" : {
@@ -45764,7 +45764,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri finner det lagrede Wi-Fi-nettverket og viser QR-koden med en gang – også uten at du sier navnet på appen."
+            "value" : "Siri finner det lagrede Wi-Fi-nettverket og viser QR-koden med en gang, også uten at du sier navnet på appen."
           }
         },
         "nl" : {
@@ -47027,7 +47027,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac не передаёт приложениям пароли Wi-Fi. Введите пароль один раз — MyFi его запомнит."
+            "value" : "Mac не передаёт приложениям пароли Wi-Fi. Введите пароль один раз, и MyFi его запомнит."
           }
         },
         "sv" : {
@@ -49010,7 +49010,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оставьте пустым — будет текущая сеть (или последняя сохранённая)"
+            "value" : "Оставьте пустым, и будет текущая сеть (или последняя сохранённая)"
           }
         },
         "sv" : {
@@ -52581,7 +52581,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notiere, wo dieses WLAN ist – die Karte zeigt dann diesen Namen."
+            "value" : "Notiere, wo dieses WLAN ist. Die Karte zeigt dann diesen Namen."
           }
         },
         "el" : {
@@ -55189,13 +55189,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryk for at komme på dette Wi-Fi med det samme – uden app."
+            "value" : "Tryk for at komme på dette Wi-Fi med det samme, helt uden app."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antippen und direkt mit diesem WLAN verbinden – ganz ohne App."
+            "value" : "Antippen und direkt mit diesem WLAN verbinden, ganz ohne App."
           }
         },
         "el" : {
@@ -55279,7 +55279,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нажмите — и подключитесь к этой сети Wi-Fi без приложения."
+            "value" : "Нажмите, и подключитесь к этой сети Wi-Fi без приложения."
           }
         },
         "sv" : {

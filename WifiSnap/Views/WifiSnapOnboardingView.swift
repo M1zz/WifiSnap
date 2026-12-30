@@ -33,7 +33,7 @@ struct WifiSnapOnboardingView: View {
             HStack {
                 Spacer()
                 Button("건너뛰기") { onFinish(true) }
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .frame(minHeight: 44)
                     .opacity(isLastPage ? 0 : 1)

@@ -114,7 +114,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виджет с QR — в Pro"
+            "value" : "Виджет с QR в Pro"
           }
         },
         "sv" : {
@@ -268,7 +268,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подключитесь один раз в приложении — и здесь появится QR-код"
+            "value" : "Подключитесь один раз в приложении, и здесь появится QR-код"
           }
         },
         "sv" : {

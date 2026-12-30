@@ -62,7 +62,7 @@ struct CredentialPuzzleView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(slot == .ssid ? String(localized: "아이디") : String(localized: "비밀번호"))
-                    .font(.caption2.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Color.subInk)
                 // 직접 고칠 수도 있어야 하지만, 입력칸은 끌어 온 글을 놓은 자리에 끼워 넣어
                 // 칸 전체를 바꾸는 드롭을 가로챈다. 그래서 탭해서 고칠 때만 입력칸으로 바꾼다.
@@ -146,7 +146,7 @@ struct CredentialPuzzleView: View {
     private func tokenGroup(_ group: TokenGroup) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(group.title, systemImage: group.icon)
-                .font(.caption2.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
                 .accessibilityAddTraits(.isHeader)
 
@@ -174,7 +174,7 @@ struct CredentialPuzzleView: View {
                 Text(token.bidiIsolated).lineLimit(1)
             }
             // 넣은 조각은 먹색으로 뒤집는다. 노랑은 주요 단추에만 쓴다.
-            .font(.subheadline.weight(.medium))
+            .font(.body.weight(.medium))
             .padding(.horizontal, 12)
             .frame(minHeight: 40)
             .background(isUsed ? Color.ink : Color.chip, in: Capsule())

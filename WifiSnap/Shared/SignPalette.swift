@@ -61,7 +61,7 @@ struct ChipButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
             .multilineTextAlignment(.center)
             .foregroundStyle(isEnabled ? Color.ink : Color.subInk)
             .padding(.horizontal, 14)

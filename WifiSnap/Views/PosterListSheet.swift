@@ -95,7 +95,7 @@ struct PosterListSheet: View {
                     .lineLimit(1)
                 if !design.summary.isEmpty {
                     Text(design.summary)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .lineLimit(1)
                 }
@@ -105,7 +105,7 @@ struct PosterListSheet: View {
                         Text("직접 쓴 줄 \(design.visibleExtraLines.count)개")
                     }
                 }
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(.tertiary)
             }
 
