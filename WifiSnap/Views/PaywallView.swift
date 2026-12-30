@@ -127,7 +127,7 @@ struct PaywallView: View {
                     .accessibilityAddTraits(.isHeader)
                 if purchases.isKnown && purchases.tier == tier {
                     Text("지금 쓰는 칸")
-                        .font(.footnote.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Color.signText)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
@@ -346,7 +346,7 @@ struct PaywallView: View {
     private var legal: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 요금으로 자동 갱신되며, Apple 계정으로 결제됩니다. 해지와 관리는 App Store 계정 설정에서 합니다. 평생은 구독이 아니라 한 번 결제입니다.")
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 16) {
@@ -355,7 +355,7 @@ struct PaywallView: View {
                 }
                 Button("개인정보 처리방침") { openURL(WifiSnapSpec.legal.privacyURL) }
             }
-            .font(.footnote)
+            .font(.body)
         }
     }
 }
@@ -426,7 +426,7 @@ struct PlanComparisonTable: View {
 
     private func columnHeader(_ title: String) -> some View {
         Text(title)
-            .font(.footnote.weight(.semibold))
+            .font(.body.weight(.semibold))
             .foregroundStyle(Color.subInk)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -476,7 +476,7 @@ struct PlanComparisonTable: View {
             case .yes:
                 Image(systemName: "checkmark").foregroundStyle(Color.signText)
             case .no:
-                Text(verbatim: "–").foregroundStyle(.tertiary)
+                Text(verbatim: "-").foregroundStyle(.tertiary)
             case .unlimited:
                 Image(systemName: "infinity").foregroundStyle(Color.signText)
             case .count(let n):

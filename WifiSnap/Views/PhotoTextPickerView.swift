@@ -30,7 +30,7 @@ struct PhotoTextPickerView: View {
         NavigationStack {
             VStack(spacing: 12) {
                 Text("값 위를 손가락으로 문질러 고르세요")
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
 
                 photo
@@ -173,10 +173,10 @@ struct PhotoTextPickerView: View {
                 .frame(width: 20)
                 .accessibilityHidden(true)
             Text(label)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             Text(value.isEmpty ? "…" : value.bidiIsolated)
-                .font(.callout.weight(.medium))
+                .font(.body.weight(.medium))
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 0)

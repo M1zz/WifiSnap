@@ -110,7 +110,7 @@ struct MapSheet: View {
                         Image(systemName: state.pinSymbol)
                             .foregroundStyle(state.pinColor)
                     }
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 }
             }
             .padding(.horizontal, 12)
@@ -155,9 +155,9 @@ struct MapSheet: View {
                 // 장소 이름을 붙였으면 와이파이 이름은 아랫줄로 내려간다
                 // (비밀번호 상태는 왼쪽 그림과 색이 이미 말한다)
                 Text(net.label == nil ? net.passwordState.title : net.ssid.bidiIsolated)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
-                    .lineLimit(1)
+                    .lineLimit(2)
                     .truncationMode(.middle)
             }
             Spacer(minLength: 8)
@@ -178,7 +178,7 @@ struct MapSheet: View {
                     qrNetwork = net
                 } label: {
                     Label("QR", systemImage: "qrcode")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                 }
                 .buttonStyle(.chipCompact)
                 .fixedSize()

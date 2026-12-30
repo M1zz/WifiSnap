@@ -111,7 +111,7 @@ struct ClipView: View {
                 VStack(spacing: 12) {
                     VStack(spacing: 4) {
                         Text("비밀번호")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                         Text(verbatim: invite.password)
                             .font(.title3.monospaced())
@@ -141,7 +141,7 @@ struct ClipView: View {
 
             if !invite.password.isEmpty {
                 Text("안 붙으면 비밀번호를 복사해 설정 › Wi-Fi 에서 이 이름을 골라 붙여 넣어 주세요.")
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
         }

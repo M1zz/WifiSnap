@@ -19,7 +19,7 @@ struct QRCodeSheet: View {
                         ProgressView()
                             .controlSize(.large)
                         Text("QR 만드는 중…")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                     }
                     .frame(maxWidth: .infinity, minHeight: 320)
@@ -39,7 +39,7 @@ struct QRCodeSheet: View {
                     VStack(spacing: 4) {
                         Text(ssid.bidiIsolated).font(.headline)
                         Text("카메라로 비추면 바로 연결돼요")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                     }
 

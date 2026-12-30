@@ -40,12 +40,12 @@ struct MacMenuBarPanel: View {
     @ViewBuilder
     private var currentSection: some View {
         Text("지금 연결됨")
-            .font(.caption.weight(.semibold))
+            .font(.body.weight(.semibold))
             .foregroundStyle(.secondary)
         if reader.needsPermission {
             VStack(alignment: .leading, spacing: 6) {
                 Text("와이파이 이름을 읽으려면 위치 접근을 허용해 주세요.")
-                    .font(.callout)
+                    .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("허용하기") { reader.requestPermission() }
             }
@@ -56,7 +56,7 @@ struct MacMenuBarPanel: View {
             MacAddNetworkForm(fixedSSID: ssid, canAdd: canAdd)
         } else {
             Text("연결된 와이파이가 없어요")
-                .font(.callout)
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
     }
@@ -70,11 +70,11 @@ struct MacMenuBarPanel: View {
         }
         if others.isEmpty {
             Text("아직 저장한 와이파이가 없어요")
-                .font(.callout)
+                .font(.body)
                 .foregroundStyle(.secondary)
         } else {
             Text("저장한 와이파이")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.secondary)
             ScrollView {
                 VStack(spacing: 2) {
@@ -144,7 +144,7 @@ struct MacAddNetworkForm: View {
             SecureField("비밀번호", text: $password)
                 .onSubmit(save)
             Text("맥은 비밀번호를 알려 주지 않아요. 한 번만 넣어 두면 기억해요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if canAdd {
@@ -153,7 +153,7 @@ struct MacAddNetworkForm: View {
                     .disabled(name.isEmpty)
             } else {
                 Text("무료로 저장할 수 있는 와이파이를 다 채웠어요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Color.warn)
             }
         }

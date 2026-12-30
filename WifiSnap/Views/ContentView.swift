@@ -822,8 +822,8 @@ struct ContentView: View {
 
     private var ssidCandidateChips: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("사진에서 읽은 이름 — 맞는 걸 골라주세요")
-                .font(.caption2)
+            Text("사진에서 읽은 이름 중 맞는 걸 골라주세요")
+                .font(.body)
                 .foregroundStyle(Color.subInk)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
@@ -837,7 +837,7 @@ struct ContentView: View {
                                 if isSelected { Image(systemName: "checkmark").accessibilityHidden(true) }
                                 Text(candidate).lineLimit(1)
                             }
-                            .font(.caption.weight(.medium))
+                            .font(.body.weight(.medium))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                             .padding(.vertical, 4)
@@ -930,7 +930,7 @@ struct ContentView: View {
                     HStack(spacing: 8) {
                         Label("내 안내판 (\(posterStore.designs.count))", systemImage: "doc.text.image")
                     .leeoRolling(posterStore.designs.count)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.ink)
                         Spacer(minLength: 8)
                         Image(systemName: "chevron.forward")
@@ -959,7 +959,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Label {
                     Text("와이파이 이름을 읽으려면 위치 접근을 허용해 주세요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
@@ -977,7 +977,7 @@ struct ContentView: View {
         case .offline:
             VStack(alignment: .leading, spacing: 12) {
                 Label("연결된 와이파이가 없어요", systemImage: "wifi.slash")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                 if let near = nearestSaved { nearbyGuide(near.network, distance: near.distance, others: near.others) }
             }
@@ -1009,7 +1009,7 @@ struct ContentView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("근처에 저장한 와이파이가 있어요")
-                            .font(.footnote.weight(.bold))
+                            .font(.body.weight(.bold))
                             .foregroundStyle(Color.signText)
                         Text(verbatim: "\(network.placeName.bidiIsolated) · \(MKDistanceFormatter().string(fromDistance: distance))"
                              + (others > 0 ? " · +\(others)" : ""))
@@ -1046,7 +1046,7 @@ struct ContentView: View {
                     .frame(width: 8, height: 8)
                     .accessibilityHidden(true)
                 Text("지금 연결됨")
-                    .font(.footnote.weight(.bold))
+                    .font(.body.weight(.bold))
                     .foregroundStyle(Color.signText)
             }
             Text(ssid.bidiIsolated)
@@ -1132,7 +1132,7 @@ struct ContentView: View {
                 Text(inputLooksLikeHotspot
                      ? String(localized: "핫스팟은 이 폰으로 연결할 수 없어요. QR을 만들어 상대에게 보여주세요.")
                      : String(localized: "QR만 만들면 이 폰은 연결하지 않고 저장만 해요. 비밀번호가 틀리면 QR도 연결되지 않으니 확인해 주세요."))
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
         }
@@ -1170,7 +1170,7 @@ struct ContentView: View {
                             hint: Text, apply: @escaping (String) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: icon)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             FlowLayout(spacing: 6) {
                 ForEach(values, id: \.self) { value in
@@ -1179,7 +1179,7 @@ struct ContentView: View {
                         connect()
                     } label: {
                         Text(highlightingChange(from: base, to: value))
-                            .font(.callout.monospaced())
+                            .font(.body.monospaced())
                             .foregroundStyle(Color.ink)
                             .padding(.horizontal, 12)
                             .frame(minHeight: 44)
@@ -1199,7 +1199,7 @@ struct ContentView: View {
         let originalChars = Array(original)
         return VStack(alignment: .leading, spacing: 6) {
             Label("글자를 눌러 대소문자를 바꿀 수 있어요", systemImage: "hand.tap")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
             FlowLayout(spacing: 3) {
                 ForEach(Array(credentials.ssid.enumerated()), id: \.offset) { index, character in
@@ -1242,7 +1242,7 @@ struct ContentView: View {
             let start = text.index(text.startIndex, offsetByCharacters: offset)
             let end = text.index(start, offsetByCharacters: 1)
             text[start..<end].foregroundColor = .signText
-            text[start..<end].font = .callout.monospaced().bold()
+            text[start..<end].font = .body.monospaced().bold()
             text[start..<end].underlineStyle = .single
         }
         return text
@@ -1331,7 +1331,7 @@ struct ContentView: View {
                 .foregroundStyle(Color.signText)
             }
         }
-        .font(.footnote.weight(.semibold))
+        .font(.body.weight(.semibold))
         .foregroundStyle(Color.subInk)
         .textCase(nil)
     }
@@ -1349,7 +1349,7 @@ struct ContentView: View {
                 .font(.headline)
                 .foregroundStyle(Color.ink)
             Text("이 폰을 연결하거나, 연결 없이 QR만 만들어요")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
         }
         .multilineTextAlignment(.center)
@@ -1378,7 +1378,7 @@ struct ContentView: View {
                 // 핫스팟은 위치 뱃지가 뜰 수 없으므로(앵커를 남기지 않는다) 자리를 다투지 않는다
                 if let tag = network.isHotspot == true ? String(localized: "📶 핫스팟") : nearbyTag(for: network) {
                     Text(tag)
-                        .font(.caption.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Color.ink)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Color.chip, in: Capsule())
@@ -1479,7 +1479,7 @@ struct ContentView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("📍 지금 연결됨")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.signText)
                         Text(network.ssid.bidiIsolated)
                             .font(.title3.weight(.bold))
@@ -1535,7 +1535,7 @@ struct ContentView: View {
                         .background(Color.chip, in: RoundedRectangle(cornerRadius: 9))
                         .accessibilityHidden(true)
                     Text("와이파이 추가")
-                        .font(.subheadline.weight(.bold))
+                        .font(.body.weight(.bold))
                         .foregroundStyle(Color.ink)
                     Spacer()
                     Image(systemName: "chevron.down")
@@ -1607,11 +1607,11 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Text("저장된 네트워크")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.ink)
                         if !store.networks.isEmpty {
                             Text("\(store.networks.count)")
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Color.subInk)
                                 .leeoRolling(store.networks.count)
                         }
@@ -1650,7 +1650,7 @@ struct ContentView: View {
 
                 if store.networks.isEmpty {
                     Text("저장된 네트워크 없음")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 8)

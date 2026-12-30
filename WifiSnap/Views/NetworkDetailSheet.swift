@@ -74,7 +74,7 @@ struct NetworkDetailSheet: View {
                         VStack(spacing: 4) {
                             if isConnected {
                                 Text("지금 연결됨")
-                                    .font(.footnote.weight(.bold))
+                                    .font(.body.weight(.bold))
                                     .foregroundStyle(Color.signText)
                             }
                             // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
@@ -159,7 +159,7 @@ struct NetworkDetailSheet: View {
             VStack(spacing: 12) {
                 ProgressView().controlSize(.large)
                 Text("QR 만드는 중…")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
             .frame(maxWidth: .infinity, minHeight: 300)
@@ -176,7 +176,7 @@ struct NetworkDetailSheet: View {
                     .accessibilityLabel(String(localized: "\(network.ssid) 연결용 QR 코드"))
 
                 Text("카메라로 비추면 바로 연결돼요")
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
             .transition(.leeoBlur)
@@ -249,14 +249,14 @@ struct NetworkDetailSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             Toggle(isOn: $isHotspot) {
                 Label("내 핫스팟", systemImage: "personalhotspot")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
             .tint(Color.signText)
             .onChange(of: isHotspot) { _, value in onSetHotspot(value) }
 
             if isHotspot {
                 Text("보여주기 전에 설정 > 개인용 핫스팟에서 ‘다른 사람의 연결 허용’을 켜 주세요. 꺼져 있으면 QR을 찍어도 네트워크를 찾지 못해요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -275,7 +275,7 @@ struct NetworkDetailSheet: View {
                 HStack(spacing: 10) {
                     Label(hasLocation ? String(localized: "지도에 표시됨") : String(localized: "지도에 없음"),
                           systemImage: hasLocation ? "mappin.circle.fill" : "mappin.slash")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                     Spacer(minLength: 8)
                     Button(hasLocation ? String(localized: "여기로 바꾸기") : String(localized: "지금 여기로 남기기")) {
                         let pinned = onPinHere()
@@ -305,7 +305,7 @@ struct NetworkDetailSheet: View {
                 }
                 if pinFailed {
                     Text("지금 위치를 알 수 없어요. 설정에서 위치 접근을 허용했는지 확인해 주세요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .fixedSize(horizontal: false, vertical: true)
                 }

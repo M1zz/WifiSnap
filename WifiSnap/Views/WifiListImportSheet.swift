@@ -62,7 +62,7 @@ struct WifiListImportSheet: View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 Text("아이폰 '설정 > Wi-Fi' 화면을 캡처한 뒤 그 사진을 고르면, 목록에 있는 이름을 읽어옵니다.")
-                    .font(.subheadline)
+                    .font(.body)
 
                 Button {
                     showPicker = true
@@ -84,7 +84,7 @@ struct WifiListImportSheet: View {
 
     private var emptyResultRow: some View {
         Text("이름을 찾지 못했어요. 목록이 잘 보이게 다시 캡처하거나, 아래에서 직접 적어 주세요.")
-            .font(.subheadline)
+            .font(.body)
             .foregroundStyle(Color.subInk)
     }
 
@@ -127,7 +127,7 @@ struct WifiListImportSheet: View {
                     store.add([manualName])
                     manualName = ""
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .disabled(manualName.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }
