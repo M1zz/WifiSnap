@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// '설정 > Wi-Fi' 화면 캡처에서 와이파이 이름을 가져오는 화면.
 ///
@@ -110,6 +111,7 @@ struct WifiListImportSheet: View {
             }
         } header: {
             Text("읽어낸 이름 \(candidates.count)개")
+                .leeoRolling(candidates.count)
         } footer: {
             Text("맞는 것만 켜 두고, 틀린 글자는 눌러서 고친 뒤 오른쪽 위 '추가'를 누르세요.")
         }
@@ -134,7 +136,7 @@ struct WifiListImportSheet: View {
     @ViewBuilder
     private var savedSection: some View {
         if !store.ssids.isEmpty {
-            Section("가져온 이름 \(store.ssids.count)개") {
+            Section {
                 ForEach(store.ssids, id: \.self) { ssid in
                     Text(ssid.bidiIsolated)
                         .lineLimit(1)
@@ -147,6 +149,9 @@ struct WifiListImportSheet: View {
                             }
                         }
                 }
+            } header: {
+                Text("가져온 이름 \(store.ssids.count)개")
+                    .leeoRolling(store.ssids.count)
             }
         }
     }

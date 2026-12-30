@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 저장된 네트워크의 연결용 QR을 보여주고 공유하는 시트
 struct QRCodeSheet: View {
@@ -33,6 +34,7 @@ struct QRCodeSheet: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .shadow(radius: 4)
                         .accessibilityLabel(String(localized: "\(ssid) 연결용 QR 코드"))
+                        .transition(.leeoBlur)
 
                     VStack(spacing: 4) {
                         Text(ssid.bidiIsolated).font(.headline)
@@ -65,6 +67,7 @@ struct QRCodeSheet: View {
                 }
             }
             .padding()
+            .animation(.easeOut(duration: 0.45), value: isGenerating)
             .navigationTitle("연결용 QR")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
