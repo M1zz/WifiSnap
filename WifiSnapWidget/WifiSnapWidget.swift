@@ -117,10 +117,10 @@ struct WifiQRWidgetView: View {
                     .font(.title2)
                     .foregroundStyle(Color.subInk)
                 Text("QR 위젯은 Pro")
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .multilineTextAlignment(.center)
                 Text("탭해서 알아보기")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .multilineTextAlignment(.center)
             }
@@ -139,47 +139,34 @@ struct WifiQRWidgetView: View {
             // 원형은 QR을 넣어도 읽을 수 없는 크기다 — 앱으로 가는 지름길로 쓴다
             ZStack {
                 AccessoryWidgetBackground()
-                VStack(spacing: 0) {
-                    Image(systemName: entry.hasNetwork ? "qrcode" : "wifi.slash")
-                        .font(.title3)
-                    Text("WiFi")
-                        .font(.system(size: 9, weight: .semibold))
-                }
+                Image(systemName: entry.hasNetwork ? "qrcode" : "wifi.slash")
+                    .font(.title2)
+                    .accessibilityLabel(Text("와이파이"))
             }
 
         case .accessoryRectangular:
             if entry.hasNetwork {
                 HStack(spacing: 8) {
                     accessoryQR
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(entry.ssid.bidiIsolated)
-                            .font(.headline)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                        Text("탭하면 큰 QR")
-                            .font(.caption2)
-                    }
+                    // 잠금 화면 칸은 좁아 본문 크기로는 이름만 들어간다. 이름을 두 줄까지 보인다.
+                    Text(entry.ssid.bidiIsolated)
+                        .font(.headline)
+                        .lineLimit(2)
                     Spacer(minLength: 0)
                 }
             } else {
                 Label("저장된 와이파이 없음", systemImage: "wifi.slash")
-                    .font(.caption)
+                    .font(.body)
             }
 
         case .systemMedium:
             if entry.hasNetwork {
                 HStack(spacing: 14) {
                     qr
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label(entry.isCurrent ? String(localized: "지금 연결됨") : String(localized: "와이파이"), systemImage: "wifi")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(entry.isCurrent ? Color.signText : Color.subInk)
-                        Text(entry.ssid.bidiIsolated)
-                            .font(.headline)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("카메라로 비추면 바로 연결")
-                            .font(.caption2)
-                            .foregroundStyle(Color.subInk)
+                    // 글이 본문 크기라, 이름이 길어 다 들어가지 않으면 안내 글부터 뺀다.
+                    ViewThatFits(in: .vertical) {
+                        mediumText(hint: true)
+                        mediumText(hint: false)
                     }
                     Spacer(minLength: 0)
                 }
@@ -192,7 +179,7 @@ struct WifiQRWidgetView: View {
                 VStack(spacing: 6) {
                     qr
                     Text(entry.ssid.bidiIsolated)
-                        .font(.caption2.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -238,20 +225,52 @@ struct WifiQRWidgetView: View {
         }
     }
 
+    /// 중간 위젯의 글 칸. 안내 글은 자리가 있을 때만 넣는다.
+    private func mediumText(hint: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(entry.isCurrent ? String(localized: "지금 연결됨") : String(localized: "와이파이"), systemImage: "wifi")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(entry.isCurrent ? Color.signText : Color.subInk)
+                .lineLimit(1)
+            Text(entry.ssid.bidiIsolated)
+                .font(.headline)
+                .lineLimit(hint ? 2 : 3)
+                .fixedSize(horizontal: false, vertical: true)
+            if hint {
+                Text("카메라로 비추면 바로 연결")
+                    .font(.body)
+                    .foregroundStyle(Color.subInk)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// 글이 본문 크기라 작은 위젯에는 설명까지 들어가지 않는다. 들어갈 때만 설명을 붙인다.
     private var emptyState: some View {
+        ViewThatFits(in: .vertical) {
+            emptyText(detail: true)
+            emptyText(detail: false)
+        }
+        .padding(4)
+    }
+
+    private func emptyText(detail: Bool) -> some View {
         VStack(spacing: 6) {
             Image(systemName: "wifi.slash")
                 .font(.title2)
                 .foregroundStyle(Color.subInk)
             Text("저장된 와이파이 없음")
-                .font(.caption2.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .multilineTextAlignment(.center)
-            Text("앱에서 한 번 연결하면 여기에 QR이 떠요")
-                .font(.caption2)
-                .foregroundStyle(Color.subInk)
-                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if detail {
+                Text("앱에서 한 번 연결하면 여기에 QR이 떠요")
+                    .font(.body)
+                    .foregroundStyle(Color.subInk)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .padding(4)
     }
 }
 
