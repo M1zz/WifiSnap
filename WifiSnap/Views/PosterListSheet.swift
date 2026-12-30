@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 만들어 둔 안내판 목록. 매장·자리마다 다른 안내판을 여러 장 두고 골라 쓴다.
 ///
@@ -47,6 +48,8 @@ struct PosterListSheet: View {
                 .listRowBackground(Color.card)
             }
             .scrollContentBackground(.hidden)
+            // 피사계 심도: 안내판 편집 · 요금제가 뜬 동안 목록이 뒤로 물러난다
+            .leeoDepth(editing != nil || paywall != nil)
             .background(Color.paper.ignoresSafeArea())
             .navigationTitle("내 안내판")
             .navigationBarTitleDisplayMode(.inline)
