@@ -87,6 +87,7 @@ struct NetworkDetailSheet: View {
                         .frame(maxWidth: .infinity)
                         .accessibilityElement(children: .combine)
                         qrArea
+                            .animation(.easeOut(duration: 0.45), value: isGenerating)
                         passwordRow
                         hotspotRow
                         locationRow
@@ -95,6 +96,7 @@ struct NetworkDetailSheet: View {
                         // 지금 짜임 (새 디자인을 켜지 않았을 때): QR 이 먼저, 단추는 모두 아래에 쌓는다.
                         // 새 디자인을 모두에게 내는 배포에서 이 갈래를 지운다.
                         qrArea
+                            .animation(.easeOut(duration: 0.45), value: isGenerating)
                         // 이름은 어떤 길이여도 온전히 — 줄바꿈은 허용, 말줄임은 금지
                         Text(network.ssid.bidiIsolated)
                             .font(.title3.weight(.bold))
@@ -177,6 +179,7 @@ struct NetworkDetailSheet: View {
                     .font(.footnote)
                     .foregroundStyle(Color.subInk)
             }
+            .transition(.leeoBlur)
         } else {
             ContentUnavailableView("QR 생성 실패",
                                    systemImage: "qrcode",

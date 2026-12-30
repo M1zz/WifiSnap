@@ -929,6 +929,7 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Label("내 안내판 (\(posterStore.designs.count))", systemImage: "doc.text.image")
+                    .leeoRolling(posterStore.designs.count)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.ink)
                         Spacer(minLength: 8)
@@ -1314,7 +1315,7 @@ struct ContentView: View {
             Text("저장한 와이파이")
             if !store.networks.isEmpty {
                 Text("\(store.networks.count)")
-                    .monospacedDigit()
+                    .leeoRolling(store.networks.count)
             }
             Spacer()
             // 지도에서 보기 (위치가 기록된 네트워크가 있을 때만)
@@ -1503,6 +1504,7 @@ struct ContentView: View {
                     activeSheet = .poster(network)
                 } label: {
                     Label("내 안내판 (\(posterStore.designs.count))", systemImage: "doc.text.image")
+                    .leeoRolling(posterStore.designs.count)
                 }
                 .buttonStyle(.chip)
             }
@@ -1611,6 +1613,7 @@ struct ContentView: View {
                             Text("\(store.networks.count)")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(Color.subInk)
+                                .leeoRolling(store.networks.count)
                         }
                         Image(systemName: "chevron.down")
                             .font(.caption.weight(.semibold))
@@ -2057,10 +2060,12 @@ private struct LegacyConnectedFlipCard: View {
                     .frame(width: 264, height: 264)
                     .padding(14)
                     .background(.white, in: RoundedRectangle(cornerRadius: 18))
+                    .transition(.leeoBlur)
             } else {
                 ProgressView().frame(width: 264, height: 264)
             }
         }
+        .animation(.easeOut(duration: 0.45), value: qrImage != nil)
     }
 
     /// 뒷면 — 안내판을 카드 폭에 꽉 채워 원본 크기로 보여준다
@@ -2072,10 +2077,12 @@ private struct LegacyConnectedFlipCard: View {
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+                    .transition(.leeoBlur)
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .animation(.easeOut(duration: 0.45), value: posterImage != nil)
     }
 
     /// 앞면 QR과 뒷면 안내판 이미지를 만든다. 안내판은 저장된 문구·테마로 렌더한다.
