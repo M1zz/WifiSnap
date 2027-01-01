@@ -7,7 +7,9 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### 앱스토어 (한국어)
 
-작던 글자를 키워 더 읽기 편해졌어요
+앱과 안내판 편집 화면의 글자가 더 커졌어요
+안내판을 내보낸 뒤 뜨는 제안을 바로 닫을 수 있어요
+위젯에서 와이파이 이름이 더 잘 보여요
 
 ### App Store (Arabic)
 
@@ -15,11 +17,15 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### App Store (en)
 
-Small text is now larger, easier to read
+Larger text in the app and sign editor
+Close the offer shown after exporting a sign
+Wi-Fi names are easier to read in widgets
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
+Larger text in the app and sign editor
+Close the offer shown after exporting a sign
+Wi-Fi names are easier to read in widgets
 
 ### App Store (zh-Hans)
 
